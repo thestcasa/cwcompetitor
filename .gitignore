@@ -1,0 +1,8 @@
+__pycache__/
+*.py[cod]
+.DS_Store
+.venv/
+site-deploy.tar.gz
+data/*.sqlite
+data/*.sqlite-*
+output/new-analysis.json

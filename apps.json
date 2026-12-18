@@ -1,0 +1,14 @@
+[
+  {"id":"6478287397","name":"Learna","vertical":"Language learning","codeway":true},
+  {"id":"1624701477","name":"Praktika","vertical":"Language learning","codeway":false},
+  {"id":"1286609883","name":"Speak","vertical":"Language learning","codeway":false},
+  {"id":"1552708303","name":"Loora","vertical":"Language learning","codeway":false},
+  {"id":"6466298983","name":"Retake","vertical":"AI photography","codeway":true},
+  {"id":"1180884341","name":"FaceApp","vertical":"AI photography","codeway":false},
+  {"id":"1470373330","name":"Remini","vertical":"AI photography","codeway":false},
+  {"id":"1149994032","name":"Facetune","vertical":"AI photography","codeway":false},
+  {"id":"1510944943","name":"Cleanup","vertical":"Storage utilities","codeway":true},
+  {"id":"1194582243","name":"Cleaner Kit","vertical":"Storage utilities","codeway":false},
+  {"id":"1666645584","name":"Clever Cleaner","vertical":"Storage utilities","codeway":false},
+  {"id":"1583884012","name":"Swipewipe","vertical":"Storage utilities","codeway":false}
+]

@@ -1,1 +1,73 @@
-# cwcompetitor
+# Cross-App Quality Intelligence
+
+An independent, evidence-led product-observability prototype for Codeway's Learna, Retake and Cleanup, with nine selected competitors. It is not an official Codeway product and has no access to internal company data.
+
+## Pilot results
+
+The archived December 18, 2026 pilot contains **4,479 distinct written-review observations**, 24 App Store listing snapshots, 96 successful RSS page fetches, 12 apps and two storefronts (US and UK).
+
+| Product / market | Negative written-review share | Equal-weight peer mean | Gap |
+|---|---:|---:|---:|
+| Learna US | 13/181 (7.2%) | Withheld | Insufficient peer sample |
+| Learna UK | 3/50 (6.0%) | Withheld | Insufficient peer sample |
+| Retake US | 24/84 (28.6%) | 50.5% | -21.9 pp |
+| Retake UK | 1/4 (25.0%) | Withheld | Insufficient sample |
+| Cleanup US | 40/187 (21.4%) | 19.1% | +2.2 pp |
+| Cleanup UK | 44/84 (52.4%) | 21.2% | +31.2 pp |
+
+These are matched-window written-review proportions, not estimates of user satisfaction or causal product quality. Each comparison uses its own common date range; comparisons across markets and categories have different samples. Cleanup UK's 28 billing-keyword matches among 44 negative reviews support an investigation of monetization friction, not a diagnosis.
+
+## Run locally
+
+Requires Python 3.11+ and Node.js for the optional static validation. No runtime third-party packages.
+
+```bash
+python scripts/restore_snapshot.py
+python -m unittest discover -s tests -v
+python -m quality_intel.analyze --run-id dbcd75768024
+node scripts/validate.mjs
+python -m http.server 8000 --directory dist
+```
+
+Open http://localhost:8000. The snapshot is frozen rather than refreshed automatically.
+
+To collect another research run (requires internet access; does not replace prior run observations):
+
+```bash
+python -m quality_intel.ingest --db data/raw.sqlite --countries us gb --pages 4 --workers 6
+python -m quality_intel.analyze --db data/raw.sqlite --run-id <new-run-id> --out output/new-analysis.json
+```
+
+Review quality and coverage before promoting a new snapshot. The dashboard and deployment checks are pinned to this pilot; update the visible date, validation expectations and reviewed findings for another run.
+
+## Architecture
+
+- `quality_intel/ingest.py`: Apple public review RSS and iTunes Lookup with retry/backoff, idempotent upserts, run lineage, and fetch status.
+- `data/pilot.sqlite.gz`: public, derived run observations with hashed IDs, ratings, version/date, precomputed keyword flags, and bounded, manually reviewed excerpts. Full original review text and original review IDs are not included. Decompress with the restore script. The original source database is retained in the private pilot project.
+- The collector can build a separate private raw database; raw databases are ignored by Git. Classification can be rerun on private raw text, while the public derivative reproduces aggregation from retained theme flags.
+- `quality_intel/analyze.py`: date-aligned comparisons, negative share and counts, Wilson intervals, theme counts, release-level summaries and selected bounded evidence.
+- `dist/`: responsive dependency-free dashboard with portfolio matrix, product/storefront navigation, peer profiles, review evidence filters and CSV export. No database or credentials are served publicly.
+- `tests/`: deterministic metric tests, SQLite integrity and snapshot consistency tests. `scripts/validate.mjs`: deploy-time asset validation.
+
+## Render deployment
+
+Use a **Static Site**, not an always-running web service. Configure branch `main`, build command `node --check dist/app.js && node scripts/validate.mjs`, and publish directory `dist`. Hash-based client navigation needs no rewrite rules. No secrets or environment variables are required. The repository is public; no raw review database, credentials, or internal Codeway data are included. The static publish directory contains only the dashboard and its derived snapshot.
+
+## Method and limitations
+
+Reviews are self-selected and can be edited. The feed is a bounded most-recent window, not a random sample. To compare products, the pipeline uses the intersection of full UTC dates observed in each feed, a 30-day cap, successful page fetches and a minimum of 20 reviews per product. The negative share is the fraction rated one or two stars, and the peer mean gives each of three peers equal weight. Wilson intervals describe binomial sampling uncertainty only, not selection bias. Themes use explainable regexes; overlaps are expected, unmatched reviews remain visible.
+
+App Store listing ratings are separate historical aggregates. Version group comparisons are observational and may reflect timing and reviewer selection. Public reviews cannot establish causation, internal user-level attribution, retention or revenue. The proposed internal experiments are hypotheses.
+
+## Research and provenance
+
+The original pilot from 18 December 2026 was recovered, including its source, run ID and private database. The public derivative removes raw text and keeps only manually inspected, bounded excerpts and derived theme flags; aggregation remains reproducible but full-text classification cannot be audited from the public artifact alone. The redesign rebuilt the presentation rather than inventing additional review data. Product context draws from:
+
+- [Codeway: Six companies, one HQ](https://www.codeway.co/blog/six-companies-one-hq)
+- [Codeway: Shared data and platform infrastructure](https://www.codeway.co/blog/six-weeks-to-a-launch-the-platform-underneath)
+- [ElevenLabs: Learna voice A/B experiment](https://elevenlabs.io/blog/codeway)
+- [Codeway: Learna and Retake product strategies](https://www.codeway.co/productmeetup)
+- [Codeway: Cleanup attribution](https://www.codeway.co/blog/what-unified-attribution-changed-about-scaling-cleanup)
+- [Apple Search API](https://performance-partners.apple.com/search-api) and [example RSS feed](https://itunes.apple.com/us/rss/customerreviews/page=1/id=6478287397/sortby=mostrecent/json)
+
+Peer product positioning is based on public App Store listings, linked in the interface. Company and partner claims are attributed and not independently replicated. App icons identify products and remain the property of their respective owners.
