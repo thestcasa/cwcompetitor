@@ -152,7 +152,7 @@ function setRoute(){
 function render(){
   const p=state.page,g=p==="product"?group():null;
   $("#breadcrumb").textContent=p==="product"?`Products / ${state.app} / ${marketName(state.country)}`:p==="methodology"?"Data & methodology":"Portfolio overview";
-  $("#products").innerHTML=Object.entries(APP_META).map(([name,a])=>`<button class="nav-link ${p==="product"&&state.app===name?"active":""}" data-app="${name}" aria-current="${p==="product"&&state.app===name?"page":"false"}">${icon({id:a.id,name})}<span>${e(name)}<small class="nav-meta">${e(a.vertical.split(" · ")[0])}</small></span></button>`).join("");
+  $("#products").innerHTML=Object.entries(APP_META).map(([name,a])=>`<button class="nav-link ${p==="product"&&state.app===name?"active":""}" data-app="${name}" aria-current="${p==="product"&&state.app===name?"page":"false"}">${icon({id:a.id,name})}<span>${e(name)}<small class="nav-meta">${e(name==="Learna"?"Language learning":a.vertical.split(" · ")[0])}</small></span></button>`).join("");
   document.querySelectorAll("[data-page]").forEach(b=>{b.classList.toggle("active",b.dataset.page===p);b.setAttribute("aria-current",b.dataset.page===p?"page":"false");});
   $("#content").innerHTML=p==="portfolio"?portfolio():p==="methodology"?methodology():product(g);
   $("#export").disabled=p==="methodology";
