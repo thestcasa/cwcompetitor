@@ -6,6 +6,7 @@ import json
 import math
 import pathlib
 import re
+from statistics import NormalDist
 from .ingest import ROOT, connect
 
 # Multiple themes may match one review. These are keyword signals, not inferred causes.
@@ -37,9 +38,9 @@ def themes(review, vertical):
         matches.append("Billing / subscription")
     return matches
 
-def wilson(k,n):
+def wilson(k,n,z=1.96):
     if not n:return None
-    z=1.96;p=k/n;den=1+z*z/n
+    p=k/n;den=1+z*z/n
     center=(p+z*z/(2*n))/den
     margin=z*math.sqrt(p*(1-p)/n+z*z/(4*n*n))/den
     return [max(0,center-margin), min(1,center+margin)]
@@ -63,6 +64,80 @@ def snippet(row):
     return {"review_id":row["review_id"],"date":str(date(row)),"rating":row["rating"],
           "version":row["version"],"snippet":row.get("evidence_excerpt") or (" ".join(words[:20])+("…" if len(words)>20 else "")),
           "url":row["source_url"]}
+
+def combine_summaries(summaries):
+    """Combine disjoint storefront observations, never listing aggregates."""
+    n=sum(s["n"] for s in summaries)
+    k=sum(s["negative"] for s in summaries)
+    counts=collections.Counter()
+    stars=collections.Counter()
+    for s in summaries:
+        counts.update(s["themes"])
+        stars.update(s["stars"])
+    return {"n":n,"negative":k,"rate":k/n if n else None,"ci":wilson(k,n),
+            "mean":sum(s["n"]*(s["mean"] or 0) for s in summaries)/n if n else None,
+            "themes":dict(counts),"unclassified":sum(s["unclassified"] for s in summaries),
+            "stars":dict(stars)}
+
+def pool_groups(groups):
+    """Direct standardization against the target's observed storefront mix.
+
+    Each storefront keeps its own contemporaneous matched window. A peer with
+    a different storefront mix is evaluated at the target's fixed weights.
+    Bounds combine simultaneous Bonferroni-adjusted Wilson intervals; these
+    are descriptive, approximate, and do not account for review selection.
+    """
+    combined=[]
+    for vertical in dict.fromkeys(g["vertical"] for g in groups):
+        strata=[g for g in groups if g["vertical"]==vertical]
+        if len(strata)<2:
+            continue
+        targets=[next(m for m in g["members"] if m["codeway"]) for g in strata]
+        total=sum(m["matched"]["n"] for m in targets)
+        weights={g["country"]:m["matched"]["n"]/total if total else 0 for g,m in zip(strata,targets)}
+        z=NormalDist().inv_cdf(1-0.05/(2*len(strata)))
+        members=[]
+        for base in strata[0]["members"]:
+            parts=[next(m for m in g["members"] if m["id"]==base["id"]) for g in strata]
+            matched=combine_summaries([m["matched"] for m in parts])
+            daily=collections.defaultdict(lambda:{"n":0,"negative":0})
+            versions=collections.defaultdict(list)
+            examples=collections.defaultdict(list)
+            adjusted=None
+            if total and all(m["matched"]["n"]>0 for m in parts):
+                bounds=[wilson(m["matched"]["negative"],m["matched"]["n"],z) for m in parts]
+                w=list(weights.values())
+                adjusted={"rate":sum(a*m["matched"]["rate"] for a,m in zip(w,parts)),
+                          "ci":[sum(a*b[i] for a,b in zip(w,bounds)) for i in (0,1)]}
+            for g,m in zip(strata,parts):
+                for d in m["daily"]:
+                    for k in ("n","negative"):
+                        daily[d["date"]][k]+=d[k]
+                for v in m["versions"]:
+                    versions[v["version"]].append(v)
+                for item in m["evidence"]:
+                    examples[item["theme"]].extend(r|{"country":g["country"]} for r in item["reviews"])
+            members.append(base|{"listing":None,"coverage_start":None,"coverage_end":None,
+                "fetch_complete":all(m["fetch_complete"] for m in parts),"matched":matched,
+                "full":combine_summaries([m["full"] for m in parts]),"adjusted":adjusted,
+                "daily":[{"date":d,**v} for d,v in sorted(daily.items())],
+                "versions":sorted([{"version":v,**combine_summaries(rr)} for v,rr in versions.items()],key=lambda x:-x["n"]),
+                "evidence":[{"theme":theme,"matched_count":count,"reviews":examples[theme]}
+                            for theme,count in sorted(matched["themes"].items(),key=lambda x:-x[1])],
+                "markets":[{"country":g["country"],**{k:m[k] for k in ("matched","full","listing","coverage_start","coverage_end","fetch_complete")}}
+                           for g,m in zip(strata,parts)]})
+        target=next(m for m in members if m["codeway"])
+        sufficient=bool(total and all(g["window_start"] for g in strata) and
+                        all(m["matched"]["n"]>=20 and m["adjusted"] is not None and m["fetch_complete"] for m in members))
+        peers=[m for m in members if not m["codeway"]]
+        peer_mean=sum(m["adjusted"]["rate"] for m in peers)/len(peers) if sufficient else None
+        sparse=any(m["matched"]["n"]<20 for g in strata for m in g["members"])
+        combined.append({"vertical":vertical,"country":"all","name":target["name"],
+            "window_start":None,"window_end":strata[0]["window_end"],
+            "market_windows":[{"country":g["country"],"start":g["window_start"],"end":g["window_end"],"weight":weights[g["country"]]} for g in strata],
+            "sparse":sparse,"sufficient":sufficient,"peer_mean":peer_mean,
+            "gap":target["adjusted"]["rate"]-peer_mean if sufficient else None,"members":members})
+    return combined
 
 def analyze(db, apps, run_id=None):
     con=connect(db)
@@ -119,6 +194,7 @@ def analyze(db, apps, run_id=None):
             groups.append({"vertical":vertical,"country":country,"name":target["name"],"window_start":str(start) if valid_window else None,
                            "window_end":str(end),"sufficient":sufficient,"peer_mean":peer_rate,
                            "gap":target["matched"]["rate"]-peer_rate if sufficient else None,"members":members})
+    groups.extend(pool_groups(groups))
     stats=dict(con.execute("""SELECT COUNT(*) AS pages,SUM(status='ok') AS ok,SUM(record_count) AS returned FROM fetch_log WHERE run_id=?""",(rid,)).fetchone())
     stats["observations"]=con.execute("SELECT COUNT(*) FROM review_observations WHERE run_id=?",(rid,)).fetchone()[0]
     stats["listing_snapshots"]=con.execute("SELECT COUNT(*) FROM listing_snapshot WHERE run_id=?",(rid,)).fetchone()[0]

@@ -3,15 +3,45 @@ import assert from "node:assert/strict";
 const files=["dist/index.html","dist/app.js","dist/styles.css","dist/analysis.json"];
 files.forEach(f=>assert(existsSync(f),f+" missing"));
 const d=JSON.parse(readFileSync("dist/analysis.json","utf8"));
-assert(d.groups.length===6);
+assert(d.groups.length===9);
 assert(d.stats.ok===d.stats.pages && d.stats.observations===4479);
 for(const g of d.groups){
   assert(g.members.length===4 && g.members.filter(m=>m.codeway).length===1);
-  assert(g.sufficient===g.members.every(m=>m.matched.n>=20&&m.fetch_complete));
+  assert(g.sufficient===g.members.every(m=>m.matched.n>=20&&m.fetch_complete&&(g.country!=="all"||m.adjusted!==null)));
   assert(g.sufficient?Number.isFinite(g.gap):g.gap===null);
+  if(g.country==="all"){
+    assert(Math.abs(g.market_windows.reduce((s,w)=>s+w.weight,0)-1)<1e-8);
+    assert(g.members.every(m=>m.markets.length===2&&m.listing===null));
+    assert(g.members.every(m=>m.matched.n===m.markets.reduce((s,x)=>s+x.matched.n,0)));
+  }
   for(const m of g.members){
     assert(m.matched.negative<=m.matched.n);
     assert(Object.values(m.matched.stars).reduce((a,b)=>a+b,0)===m.matched.n);
   }
 }
 console.log("Validated deployable research snapshot and static assets.");
+
+import vm from "node:vm";
+const nodes=new Map();
+const eventHandlers={};
+const doc={
+  querySelector(id){if(!nodes.has(id))nodes.set(id,{});return nodes.get(id);},
+  querySelectorAll(){return []},
+  addEventListener(name,fn){eventHandlers[name]=fn},
+};
+const sandbox={document:doc,window:{addEventListener(){},scrollTo(){}},location:{hash:""},URL,console};
+vm.createContext(sandbox);
+vm.runInContext(readFileSync("dist/app.js","utf8").replace(/\binit\(\);\s*$/,""),sandbox);
+sandbox.snapshot=d;
+vm.runInContext("state.data=snapshot",sandbox);
+const routes=["portfolio/all","portfolio/us","portfolio/gb","methodology",
+  ...["Learna","Retake","Cleanup"].flatMap(app=>["all","us","gb"].flatMap(market=>["overview","competitors","reviews","experiments"].map(tab=>[app,market,tab].join("/"))))];
+for(const route of routes){
+  sandbox.location.hash="#"+route;
+  vm.runInContext("setRoute();render()",sandbox);
+  const html=nodes.get("#content").innerHTML;
+  assert(html.length>100 && !html.includes("undefined") && !html.includes("NaN"),route);
+  if(route!=="methodology")for(const market of ["all","us","gb"])assert(html.includes('data-market="'+market+'"'),route);
+  if(route.includes("/all/") && /overview|competitors/.test(route))assert(html.includes("Market breakdown"),route);
+}
+console.log("Validated "+routes.length+" portfolio, product and methodology routes.");

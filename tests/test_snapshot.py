@@ -21,18 +21,18 @@ class SnapshotTests(unittest.TestCase):
         con=sqlite3.connect(ROOT/"data/reviews.sqlite")
         self.assertEqual(con.execute("PRAGMA integrity_check").fetchone()[0],"ok")
         self.assertEqual(self.snapshot["stats"],dict(pages=96,ok=96,returned=4479,observations=4479,listing_snapshots=24))
-        self.assertEqual(len(self.groups),6)
+        self.assertEqual(len(self.groups),9)
         self.assertEqual(len({m["id"] for g in self.groups.values() for m in g["members"]}),12)
         con.close()
 
     def test_benchmark_gating(self):
         for g in self.groups.values():
-            self.assertEqual(g["sufficient"],all(m["matched"]["n"]>=20 and m["fetch_complete"] for m in g["members"]))
+            self.assertEqual(g["sufficient"],all(m["matched"]["n"]>=20 and m["fetch_complete"] and (g["country"]!="all" or m["adjusted"] is not None) for m in g["members"]))
             if not g["sufficient"]:
                 self.assertIsNone(g["gap"])
                 self.assertIsNone(g["peer_mean"])
             else:
-                peer_rates=[m["matched"]["rate"] for m in g["members"] if not m["codeway"]]
+                peer_rates=[m["adjusted" if g["country"]=="all" else "matched"]["rate"] for m in g["members"] if not m["codeway"]]
                 self.assertAlmostEqual(g["peer_mean"],sum(peer_rates)/len(peer_rates))
 
     def test_key_findings(self):
@@ -44,6 +44,29 @@ class SnapshotTests(unittest.TestCase):
         self.assertAlmostEqual(uk["gap"],.31203890006706914)
         self.assertAlmostEqual(us["gap"],.02243909685086154)
         self.assertEqual(uk["members"][0]["matched"]["themes"]["Billing / subscription"],28)
+
+    def test_overall_standardization(self):
+        for name in ("Learna","Retake","Cleanup"):
+            g=self.groups[name,"all"]
+            weights={w["country"]:w["weight"] for w in g["market_windows"]}
+            self.assertAlmostEqual(sum(weights.values()),1)
+            t=next(m for m in g["members"] if m["codeway"])
+            self.assertAlmostEqual(t["adjusted"]["rate"],t["matched"]["rate"])
+            for m in g["members"]:
+                original=[next(x for x in self.groups[name,c]["members"] if x["id"]==m["id"]) for c in ("us","gb")]
+                self.assertEqual(m["matched"]["n"],sum(x["matched"]["n"] for x in original))
+                self.assertEqual(m["matched"]["negative"],sum(x["matched"]["negative"] for x in original))
+                self.assertAlmostEqual(m["adjusted"]["rate"],sum(weights[c]*x["matched"]["rate"] for c,x in zip(("us","gb"),original)))
+                self.assertIsNone(m["listing"])
+                self.assertTrue(m["adjusted"]["ci"][0]<=m["adjusted"]["rate"]<=m["adjusted"]["ci"][1])
+                self.assertTrue(all(r["country"] in weights for item in m["evidence"] for r in item["reviews"]))
+            for w in g["market_windows"]:
+                self.assertEqual(w["start"],self.groups[name,w["country"]]["window_start"])
+        self.assertFalse(self.groups["Learna","all"]["sufficient"])
+        self.assertTrue(self.groups["Retake","all"]["sparse"])
+        self.assertFalse(self.groups["Cleanup","all"]["sparse"])
+        self.assertAlmostEqual(self.groups["Retake","all"]["gap"],-.22532339994461215)
+        self.assertAlmostEqual(self.groups["Cleanup","all"]["gap"],.11220434950828384)
 
     def test_consistent_counts_and_rates(self):
         for g in self.groups.values():

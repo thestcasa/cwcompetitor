@@ -8,6 +8,9 @@ The archived December 18, 2026 pilot contains **4,479 distinct written-review ob
 
 | Product / market | Negative written-review share | Equal-weight peer mean | Gap |
 |---|---:|---:|---:|
+| Learna overall (US + UK) | 16/231 (6.9%) | Withheld | Insufficient peer sample |
+| Retake overall (US + UK) | 25/88 (28.4%) | 50.9% | -22.5 pp (sparse UK) |
+| Cleanup overall (US + UK) | 84/271 (31.0%) | 19.8% | +11.2 pp |
 | Learna US | 13/181 (7.2%) | Withheld | Insufficient peer sample |
 | Learna UK | 3/50 (6.0%) | Withheld | Insufficient peer sample |
 | Retake US | 24/84 (28.6%) | 50.5% | -21.9 pp |
@@ -15,7 +18,7 @@ The archived December 18, 2026 pilot contains **4,479 distinct written-review ob
 | Cleanup US | 40/187 (21.4%) | 19.1% | +2.2 pp |
 | Cleanup UK | 44/84 (52.4%) | 21.2% | +31.2 pp |
 
-These are matched-window written-review proportions, not estimates of user satisfaction or causal product quality. Each comparison uses its own common date range; comparisons across markets and categories have different samples. Cleanup UK's 28 billing-keyword matches among 44 negative reviews support an investigation of monetization friction, not a diagnosis.
+Overall peer means are standardized to each target’s observed country mix; the US and UK rows are unadjusted within-market benchmarks. These are matched-window written-review proportions, not estimates of user satisfaction or causal product quality. Each comparison uses its own common date range; comparisons across markets and categories have different samples. Cleanup UK's 28 billing-keyword matches among 44 negative reviews support an investigation of monetization friction, not a diagnosis.
 
 ## Run locally
 
@@ -46,7 +49,7 @@ Review quality and coverage before promoting a new snapshot. The dashboard and d
 - `data/pilot.sqlite.gz`: public, derived run observations with hashed IDs, ratings, version/date, precomputed keyword flags, and bounded, manually reviewed excerpts. Full original review text and original review IDs are not included. Decompress with the restore script. The original source database is retained in the private pilot project.
 - The collector can build a separate private raw database; raw databases are ignored by Git. Classification can be rerun on private raw text, while the public derivative reproduces aggregation from retained theme flags.
 - `quality_intel/analyze.py`: date-aligned comparisons, negative share and counts, Wilson intervals, theme counts, release-level summaries and selected bounded evidence.
-- `dist/`: responsive dependency-free dashboard with portfolio matrix, product/storefront navigation, peer profiles, review evidence filters and CSV export. No database or credentials are served publicly.
+- `dist/`: responsive dependency-free dashboard with portfolio matrix, product/storefront navigation (overall, US and UK), peer profiles, review evidence filters and CSV export. No database or credentials are served publicly.
 - `tests/`: deterministic metric tests, SQLite integrity and snapshot consistency tests. `scripts/validate.mjs`: deploy-time asset validation.
 
 ## Render deployment
@@ -55,7 +58,7 @@ Use a **Static Site**, not an always-running web service. Configure branch `main
 
 ## Method and limitations
 
-Reviews are self-selected and can be edited. The feed is a bounded most-recent window, not a random sample. To compare products, the pipeline uses the intersection of full UTC dates observed in each feed, a 30-day cap, successful page fetches and a minimum of 20 reviews per product. The negative share is the fraction rated one or two stars, and the peer mean gives each of three peers equal weight. Wilson intervals describe binomial sampling uncertainty only, not selection bias. Themes use explainable regexes; overlaps are expected, unmatched reviews remain visible.
+Reviews are self-selected and can be edited. The feed is a bounded most-recent window, not a random sample. To compare products, the pipeline uses the intersection of full UTC dates observed in each feed, a 30-day cap, successful page fetches and a minimum of 20 reviews per product. The negative share is the fraction rated one or two stars, and the peer mean gives each of three peers equal weight. The default overall view pools the disjoint US and UK observations in their own matched windows. Peer rates are directly standardized using the target's observed market shares as fixed weights (e.g. Cleanup 69.0% US and 31.0% UK). The target's pooled rate equals its standardized rate. The equal-product-weight mean then averages standardized peer rates, not pooled raw peer proportions. Overall eligibility requires complete, nonempty market strata and at least 20 combined reviews per product. Any stratum below 20 is flagged as sparse. The chart uses weighted bounds from approximate Bonferroni-adjusted Wilson intervals for the strata, while single-market estimates use ordinary 95% Wilson intervals. These bounds describe sampling uncertainty only, not selection bias, and are not formal significance tests. Overall is not a global estimate. Themes use explainable regexes; overlaps are expected, unmatched reviews remain visible.
 
 App Store listing ratings are separate historical aggregates. Version group comparisons are observational and may reflect timing and reviewer selection. Public reviews cannot establish causation, internal user-level attribution, retention or revenue. The proposed internal experiments are hypotheses.
 
