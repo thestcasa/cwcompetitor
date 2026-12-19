@@ -19,6 +19,10 @@ class AnalysisTests(unittest.TestCase):
         review = {"title": "Trial", "body": "I cancelled but was still charged weekly."}
         self.assertIn("Billing / subscription", themes(review, "AI photography"))
 
+    def test_multilingual_and_card_billing(self):
+        for body in ["No es gratis", "Tengo que pagar", "It asks for card information", "u need pro for everything"]:
+            self.assertIn("Billing / subscription",themes({"title":"","body":body},"AI photography"))
+
     def test_summary_counts_negative_reviews(self):
         rows = [
             {"rating": 1, "title": "Crash", "body": "Not working"},

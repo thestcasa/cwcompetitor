@@ -18,7 +18,7 @@ The archived December 18, 2026 pilot contains **4,479 distinct written-review ob
 | Cleanup US | 40/187 (21.4%) | 19.1% | +2.2 pp |
 | Cleanup UK | 44/84 (52.4%) | 21.2% | +31.2 pp |
 
-Overall peer means are standardized to each target’s observed country mix; the US and UK rows are unadjusted within-market benchmarks. These are matched-window written-review proportions, not estimates of user satisfaction or causal product quality. Each comparison uses its own common date range; comparisons across markets and categories have different samples. Cleanup UK's 28 billing-keyword matches among 44 negative reviews support an investigation of monetization friction, not a diagnosis.
+Overall peer means are standardized to each target’s observed country mix; the US and UK rows are unadjusted within-market benchmarks. These are matched-window written-review proportions, not estimates of user satisfaction or causal product quality. Each comparison uses its own common date range; comparisons across markets and categories have different samples. With the refined keyword rules, Cleanup UK's 29 billing-keyword matches among 44 negative reviews support an investigation of monetization friction, not a diagnosis. The broadly matched UK gap is +31.2 pp, but the UK target has only 10 reviews on the exact six US dates; the equal-date UK peer benchmark is therefore withheld. Overall gap bounds span zero, so the positive observed gap is directional.
 
 ## Run locally
 
@@ -41,7 +41,15 @@ python -m quality_intel.ingest --db data/raw.sqlite --countries us gb --pages 4 
 python -m quality_intel.analyze --db data/raw.sqlite --run-id <new-run-id> --out output/new-analysis.json
 ```
 
-Review quality and coverage before promoting a new snapshot. The dashboard and deployment checks are pinned to this pilot; update the visible date, validation expectations and reviewed findings for another run.
+Review quality and coverage before promoting a new snapshot. The dashboard and deployment checks are pinned to this pilot; update the visible date, validation expectations and reviewed findings for another run. A private candidate refresh runner supports daily scheduling without automatic promotion:
+
+```bash
+python scripts/refresh_candidate.py --private-db /private/reviews.sqlite --candidate-dir /private/candidates
+# Example scheduler: daily at 04:00 UTC on a persistent private machine.
+# 0 4 * * * cd /path/to/cwcompetitor && python scripts/refresh_candidate.py --private-db /private/reviews.sqlite --candidate-dir /private/candidates
+```
+
+The runner persists incremental raw observations, archives a candidate and run manifest, quarantines incomplete fetches/listing coverage, and never modifies the deployed pilot. A scheduled worker has not been enabled; repeated history is not yet available. Run with `--pages 8` for broader coverage where the feed supports it. The analysis CLI supports `--window-days 1..30`, while the UI presents the pilot matched window and same-date country sensitivity.
 
 ## Architecture
 
@@ -49,7 +57,7 @@ Review quality and coverage before promoting a new snapshot. The dashboard and d
 - `data/pilot.sqlite.gz`: public, derived run observations with hashed IDs, ratings, version/date, precomputed keyword flags, and bounded, manually reviewed excerpts. Full original review text and original review IDs are not included. Decompress with the restore script. The original source database is retained in the private pilot project.
 - The collector can build a separate private raw database; raw databases are ignored by Git. Classification can be rerun on private raw text, while the public derivative reproduces aggregation from retained theme flags.
 - `quality_intel/analyze.py`: date-aligned comparisons, negative share and counts, Wilson intervals, theme counts, release-level summaries and selected bounded evidence.
-- `dist/`: responsive dependency-free dashboard with portfolio matrix, product/storefront navigation (overall, US and UK), peer profiles, review evidence filters and CSV export. No database or credentials are served publicly.
+- `dist/`: responsive dependency-free dashboard with portfolio matrix, product/storefront navigation (overall, US and UK), peer profiles, competitive friction, gap uncertainty, peer-selection sensitivity, review-date timeline, review evidence filters, and CSV export. No database or credentials are served publicly.
 - `tests/`: deterministic metric tests, SQLite integrity and snapshot consistency tests. `scripts/validate.mjs`: deploy-time asset validation.
 
 ## Render deployment
@@ -61,6 +69,20 @@ Use a **Static Site**, not an always-running web service. Configure branch `main
 Reviews are self-selected and can be edited. The feed is a bounded most-recent window, not a random sample. To compare products, the pipeline uses the intersection of full UTC dates observed in each feed, a 30-day cap, successful page fetches and a minimum of 20 reviews per product. The negative share is the fraction rated one or two stars, and the peer mean gives each of three peers equal weight. The default overall view pools the disjoint US and UK observations in their own matched windows. Peer rates are directly standardized using the target's observed market shares as fixed weights (e.g. Cleanup 69.0% US and 31.0% UK). The target's pooled rate equals its standardized rate. The equal-product-weight mean then averages standardized peer rates, not pooled raw peer proportions. Overall eligibility requires complete, nonempty market strata and at least 20 combined reviews per product. Any stratum below 20 is flagged as sparse. The chart uses weighted bounds from approximate Bonferroni-adjusted Wilson intervals for the strata, while single-market estimates use ordinary 95% Wilson intervals. These bounds describe sampling uncertainty only, not selection bias, and are not formal significance tests. Overall is not a global estimate. Themes use explainable regexes; overlaps are expected, unmatched reviews remain visible.
 
 App Store listing ratings are separate historical aggregates. Version group comparisons are observational and may reflect timing and reviewer selection. Public reviews cannot establish causation, internal user-level attribution, retention or revenue. The proposed internal experiments are hypotheses.
+
+## Benchmark diagnostics
+
+- Issue incidence = 1–2 star reviews matching a theme / all matched written reviews; overall rates are directly standardized using target market weights, while counts remain pooled.
+- Approximate joint 95% gap bounds combine Bonferroni-adjusted Wilson intervals across all app-market cells using fixed target weights. They are conservative and conditional on a binomial sampling model. Selection bias is not corrected.
+- Leave-one-peer-out analysis reports the gap against each alternative two-peer mean.
+- Same-date market sensitivity restricts both countries to their common full dates. If any app has fewer than 20 reviews, the country-specific peer benchmark is withheld. This is intentionally not a new global estimate.
+- Calendar timeline uses only observations in the matched window. A day without captured reviews is not proof of no actual reviews. This is not monitoring across ingestion runs.
+
+## Classification audit
+
+The billing keyword rule was extended to recognize additional language and paid-feature expressions. A stratified random 36-review development sample and disjoint 34-review holdout were annotated by a single AI-assisted reviewer for explicit billing/subscription mentions (not human gold labels). Held-out rule v2 precision was 12/13 = 92.3%, recall 12/17 = 70.6%, versus 11/12 = 91.7% and 11/17 = 64.7% for v1. The reference does not validate the other themes; remaining false negatives and selection bias are explicit limitations. The hashed sample IDs, reference labels and predictions are in `data/classification_audit.json`. No original full text is published. `scripts/reclassify_snapshot.py` recomputes flags from the separately retained private database without altering reviewed snippets; individual evidence cards display all matching labels, not just the themes for which an example was selected.
+
+The Experiments views include controlled hands-on evaluation protocols; these are proposed exercises, not completed app tests. Cleanup's two design changes are separated to avoid confounding.
 
 ## Research and provenance
 

@@ -43,5 +43,9 @@ for(const route of routes){
   assert(html.length>100 && !html.includes("undefined") && !html.includes("NaN"),route);
   if(route!=="methodology")for(const market of ["all","us","gb"])assert(html.includes('data-market="'+market+'"'),route);
   if(route.includes("/all/") && /overview|competitors/.test(route))assert(html.includes("Market breakdown"),route);
+  if(route.startsWith("portfolio/"))assert(html.includes("Market signal matrix"),route);
+  if(/overview|competitors|reviews/.test(route)&&route.includes("/"))assert(html.includes("Competitive friction matrix"),route);
+  if(route.endsWith("experiments"))assert(html.includes("Hands-on comparison protocol"),route);
+  if(route==="methodology")assert(html.includes("Classification quality check"),route);
 }
 console.log("Validated "+routes.length+" portfolio, product and methodology routes.");

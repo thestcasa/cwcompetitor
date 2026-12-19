@@ -11,7 +11,7 @@ from .ingest import ROOT, connect
 
 # Multiple themes may match one review. These are keyword signals, not inferred causes.
 COMMON={
-    "Billing / subscription":r"\b(subscriptions?|subscrib(?:e|ed|er|ers|ing)|cancel(?:led|ed|ling|ing|lation)?|refund(?:s|ed)?|charg(?:e|ed|ing|es)|billing|paywall|payments?|price|pricing|expensive|money|trial|weekly|yearly|annual|pay|paid|purchase|not free|free trial|rip.off)\b",
+    "Billing / subscription":r"\b(subscriptions?|subscrib(?:e|ed|er|ers|ing)|cancel(?:led|ed|ling|ing|lation)?|refund(?:s|ed)?|charg(?:e|ed|ing|es)|billing|paywall|payments?|price|pricing|expensive|money|trial|weekly|yearly|annual|pay|paid|purchase|not free|free trial|rip.off|card (?:details|information|number)|debit(?:ed|s)?|overpriced|no es gratis|no es gratuito|pagar|pago(?:s)?|dinero|suscripci[oó]n|abonnement|facturation|pas gratuit|pagamento|abbonamento|non è gratis)\b",
     "Technical reliability":r"\b(crash(?:es|ed|ing)?|freez(?:e|es|ing)|frozen|bugs?|glitch|errors?|not working|doesn.t work|never (?:once )?worked|stopped working|black screen|won.t load|failed|failure|loading|stuck|slow|lag)\b",
     "Usability / access":r"\b(sign.?in|log.?in|account|restore|permission|access|interface|confusing|navigation|onboarding|hard to use|can.t use|unable to use|difficult to use|locked out|daily limit|usage limit|reached your limit|limited to|quota)\b",
     "Privacy / trust":r"\b(privacy|personal data|data collection|permission|unauthorized|security|delete my account|delete my data|misleading)\b",
@@ -34,7 +34,7 @@ def themes(review, vertical):
     text=(review["title"]+" "+review["body"]).replace("’","'")
     patterns=COMMON|VERTICAL[vertical]
     matches=[name for name,pattern in patterns.items() if re.search(pattern,text,re.I)]
-    if re.search(r"[$£€]\s*\d",text) and "Billing / subscription" not in matches:
+    if re.search(r"[$£€]\s*\d|\d+\s*[$£€]|\b(?:need|require|requires|must (?:buy|get)) (?:the )?pro\b",text,re.I) and "Billing / subscription" not in matches:
         matches.append("Billing / subscription")
     return matches
 
@@ -63,7 +63,7 @@ def snippet(row):
     words=row["body"].split()
     return {"review_id":row["review_id"],"date":str(date(row)),"rating":row["rating"],
           "version":row["version"],"snippet":row.get("evidence_excerpt") or (" ".join(words[:20])+("…" if len(words)>20 else "")),
-          "url":row["source_url"]}
+          "url":row["source_url"],"theme_flags":json.loads(row["theme_flags"]) if row.get("theme_flags") is not None else None}
 
 def combine_summaries(summaries):
     """Combine disjoint storefront observations, never listing aggregates."""
@@ -139,14 +139,79 @@ def pool_groups(groups):
             "gap":target["adjusted"]["rate"]-peer_mean if sufficient else None,"members":members})
     return combined
 
-def analyze(db, apps, run_id=None):
+
+def add_diagnostics(g):
+    """Theme incidence uses all matched reviews; only 1–2 star rows contribute.
+    Joint interval combines Bonferroni-adjusted Wilson bounds across all
+    app-market cells, treating target market weights as fixed.
+    """
+    overall=g["country"]=="all"
+    weights=[w["weight"] for w in g["market_windows"]] if overall else [1.0]
+    z=NormalDist().inv_cdf(1-0.05/(2*len(g["members"])*len(weights)))
+    labels=list(COMMON|VERTICAL[g["vertical"]])
+    for m in g["members"]:
+        parts=[x["matched"] for x in m["markets"]] if overall else [m["matched"]]
+        m["friction"]={}
+        for label in labels:
+            count=sum(p["themes"].get(label,0) for p in parts)
+            rate=sum(w*p["themes"].get(label,0)/p["n"] for w,p in zip(weights,parts)) if all(p["n"] for p in parts) else None
+            m["friction"][label]={"count":count,"rate":rate}
+    if not g["sufficient"]:
+        g["diagnostics"]=None
+        return
+    bounds={}
+    for m in g["members"]:
+        parts=[x["matched"] for x in m["markets"]] if overall else [m["matched"]]
+        ci=[wilson(p["negative"],p["n"],z) for p in parts]
+        bounds[m["id"]]=[sum(w*c[i] for w,c in zip(weights,ci)) for i in (0,1)]
+    t=next(m for m in g["members"] if m["codeway"])
+    peers=[m for m in g["members"] if not m["codeway"]]
+    rates=[(m["adjusted"] if overall else m["matched"])["rate"] for m in peers]
+    t_rate=(t["adjusted"] if overall else t["matched"])["rate"]
+    loo=[{"excluded":m["name"],"gap":t_rate-sum(r for j,r in enumerate(rates) if j!=i)/(len(peers)-1)} for i,m in enumerate(peers)]
+    g["diagnostics"]={"gap_bounds":[bounds[t["id"]][0]-sum(bounds[m["id"]][1] for m in peers)/len(peers),
+                                      bounds[t["id"]][1]-sum(bounds[m["id"]][0] for m in peers)/len(peers)],
+                       "leave_one_out":loo}
+
+def common_window(g,groups):
+    """Same full dates in BOTH markets, separate country-specific estimates.
+    Restrict existing aligned daily counts; do not infer missing dates.
+    """
+    parts=[x for x in groups if x["name"]==g["name"] and x["country"]!="all"]
+    if not all(x["window_start"] for x in parts):
+        return None
+    start=max(x["window_start"] for x in parts)
+    end=min(x["window_end"] for x in parts)
+    if start>end:return None
+    markets=[]
+    for p in parts:
+        counts=[]
+        for m in p["members"]:
+            rows=[r for r in m["daily"] if start<=r["date"]<=end]
+            n=sum(r["n"] for r in rows); k=sum(r["negative"] for r in rows)
+            counts.append({"name":m["name"],"target":m["codeway"],"n":n,"negative":k,"rate":k/n if n else None})
+        t=next(m for m in counts if m["target"])
+        eligible=all(m["n"]>=20 for m in counts)
+        peer=sum(m["rate"] for m in counts if not m["target"])/3 if eligible else None
+        markets.append({"country":p["country"],"members":counts,"target_rate":t["rate"],"target_n":t["n"],"sufficient":eligible,"peer_mean":peer,"gap":t["rate"]-peer if eligible else None})
+    return {"start":start,"end":end,"markets":markets}
+
+def analyze(db, apps, run_id=None, window_days=30, audit=None):
     con=connect(db)
     if run_id is None:
         run=con.execute("SELECT * FROM runs WHERE finished_at IS NOT NULL ORDER BY started_at DESC LIMIT 1").fetchone()
     else:
         run=con.execute("SELECT * FROM runs WHERE run_id=? AND finished_at IS NOT NULL",(run_id,)).fetchone()
     if not run:raise ValueError("No complete ingestion run found")
-    run=dict(run); rid=run["run_id"]; end=dt.date.fromisoformat(run["started_at"][:10])-dt.timedelta(days=1)
+    run=dict(run); rid=run["run_id"]
+    audit_path=ROOT/"data/classification_audit.json"
+    if audit is None and audit_path.exists():
+        audit=json.loads(audit_path.read_text())
+    if audit and audit.get("run_id")!=rid:
+        audit=None
+    if audit:
+        audit={k:v for k,v in audit.items() if k!="sets"}|{"sets":{k:{"n":v["n"],"metrics":v["metrics"]} for k,v in audit["sets"].items()}}
+    end=dt.date.fromisoformat(run["started_at"][:10])-dt.timedelta(days=1)
     groups=[]
     countries=run["storefronts"].split(",")
     for country in countries:
@@ -159,7 +224,7 @@ def analyze(db, apps, run_id=None):
                 records[a["id"]]=rows
             # Exclude first (possibly partially truncated) date for each feed.
             all_have=all(records[a["id"]] for a in selected)
-            start=max([end-dt.timedelta(days=29)]+[min(date(r) for r in records[a["id"]])+dt.timedelta(days=1) for a in selected if records[a["id"]]]) if all_have else None
+            start=max([end-dt.timedelta(days=window_days-1)]+[min(date(r) for r in records[a["id"]])+dt.timedelta(days=1) for a in selected if records[a["id"]]]) if all_have else None
             complete_logs={}
             for a in selected:
                 logs=con.execute("SELECT status,record_count FROM fetch_log WHERE run_id=? AND app_id=? AND storefront=?",(rid,a["id"],country)).fetchall()
@@ -185,7 +250,7 @@ def analyze(db, apps, run_id=None):
                       "coverage_end":str(max(map(date,rows))) if rows else None,"fetch_complete":complete_logs[a["id"]],
                       "matched":metric,"full":full,"daily":daily,"versions":version_stats,"evidence":[{
                           "theme":theme,"matched_count":metric["themes"].get(theme,0),
-                          "reviews":[snippet(r) for r in aligned if r["rating"]<=2 and theme in themes(r,vertical)][:2]
+                          "reviews":[snippet(r)|{"theme_flags":themes(r,vertical)} for r in aligned if r["rating"]<=2 and theme in themes(r,vertical) and r.get("evidence_excerpt")][:2]
                       } for theme,_ in sorted(metric["themes"].items(),key=lambda x:-x[1])]})
             target=next(a for a in members if a["codeway"])
             peers=[a for a in members if not a["codeway"]]
@@ -195,19 +260,25 @@ def analyze(db, apps, run_id=None):
                            "window_end":str(end),"sufficient":sufficient,"peer_mean":peer_rate,
                            "gap":target["matched"]["rate"]-peer_rate if sufficient else None,"members":members})
     groups.extend(pool_groups(groups))
+    for g in groups:
+        add_diagnostics(g)
+        if g["country"]=="all":
+            g["common_window"]=common_window(g,groups)
     stats=dict(con.execute("""SELECT COUNT(*) AS pages,SUM(status='ok') AS ok,SUM(record_count) AS returned FROM fetch_log WHERE run_id=?""",(rid,)).fetchone())
     stats["observations"]=con.execute("SELECT COUNT(*) FROM review_observations WHERE run_id=?",(rid,)).fetchone()[0]
     stats["listing_snapshots"]=con.execute("SELECT COUNT(*) FROM listing_snapshot WHERE run_id=?",(rid,)).fetchone()[0]
     con.close()
-    return {"run":run,"stats":stats,"groups":groups}
+    return {"run":run,"stats":stats,"groups":groups,"classification_audit":audit,"window_days":window_days}
 
 if __name__=="__main__":
     p=argparse.ArgumentParser()
     p.add_argument("--db",type=pathlib.Path,default=ROOT/"data/reviews.sqlite")
     p.add_argument("--run-id")
     p.add_argument("--out",type=pathlib.Path,default=ROOT/"dist/analysis.json")
+    p.add_argument("--window-days",type=int,choices=range(1,31),default=30)
+    p.add_argument("--audit",type=pathlib.Path,default=ROOT/"data/classification_audit.json")
     args=p.parse_args()
-    out=analyze(args.db,json.loads((ROOT/"apps.json").read_text()),args.run_id)
+    out=analyze(args.db,json.loads((ROOT/"apps.json").read_text()),args.run_id,args.window_days,json.loads(args.audit.read_text()) if args.audit.exists() else None)
     args.out.parent.mkdir(parents=True,exist_ok=True)
     args.out.write_text(json.dumps(out,indent=2,ensure_ascii=False))
     print(json.dumps(out["stats"],indent=2))

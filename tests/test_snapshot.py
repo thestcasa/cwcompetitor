@@ -43,7 +43,7 @@ class SnapshotTests(unittest.TestCase):
         us=self.groups["Cleanup","us"]
         self.assertAlmostEqual(uk["gap"],.31203890006706914)
         self.assertAlmostEqual(us["gap"],.02243909685086154)
-        self.assertEqual(uk["members"][0]["matched"]["themes"]["Billing / subscription"],28)
+        self.assertEqual(uk["members"][0]["matched"]["themes"]["Billing / subscription"],29)
 
     def test_overall_standardization(self):
         for name in ("Learna","Retake","Cleanup"):
@@ -67,6 +67,43 @@ class SnapshotTests(unittest.TestCase):
         self.assertFalse(self.groups["Cleanup","all"]["sparse"])
         self.assertAlmostEqual(self.groups["Retake","all"]["gap"],-.22532339994461215)
         self.assertAlmostEqual(self.groups["Cleanup","all"]["gap"],.11220434950828384)
+
+    def test_friction_and_sensitivity(self):
+        for g in self.groups.values():
+            for m in g["members"]:
+                for label,x in m["friction"].items():
+                    self.assertEqual(x["count"],m["matched"]["themes"].get(label,0))
+                    self.assertLessEqual(x["count"],m["matched"]["negative"])
+                    if g["country"]!="all" and m["matched"]["n"]:
+                        self.assertAlmostEqual(x["rate"],x["count"]/m["matched"]["n"])
+            if g["sufficient"]:
+                low,high=g["diagnostics"]["gap_bounds"]
+                self.assertLessEqual(low,g["gap"]);self.assertGreaterEqual(high,g["gap"])
+                self.assertEqual(len(g["diagnostics"]["leave_one_out"]),3)
+            else:
+                self.assertIsNone(g["diagnostics"])
+        cleanup=self.groups["Cleanup","all"]["common_window"]
+        self.assertEqual(cleanup["start"],"2026-12-12")
+        uk=next(x for x in cleanup["markets"] if x["country"]=="gb")
+        self.assertEqual(uk["target_n"],10)
+        self.assertFalse(uk["sufficient"])
+
+    def test_public_excerpt_labels_are_complete(self):
+        con=sqlite3.connect(ROOT/"data/reviews.sqlite")
+        self.assertEqual(con.execute("select count(*) from review_observations where title!='' or body!=''").fetchone()[0],0)
+        con.close()
+        for g in self.groups.values():
+            for m in g["members"]:
+                for cat in m["evidence"]:
+                    for r in cat["reviews"]:
+                        self.assertTrue(r["snippet"])
+                        self.assertIn(cat["theme"],r["theme_flags"])
+
+    def test_audit_summary(self):
+        a=self.snapshot["classification_audit"]
+        self.assertEqual(a["sets"]["held_out"]["n"],34)
+        self.assertEqual(a["sets"]["held_out"]["metrics"]["v2"]["tp"],12)
+        self.assertNotIn("records",a["sets"]["held_out"])
 
     def test_consistent_counts_and_rates(self):
         for g in self.groups.values():

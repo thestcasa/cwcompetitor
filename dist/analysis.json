@@ -56,9 +56,9 @@
             "mean": 4.6353591160221,
             "themes": {
               "Tutor / speech quality": 1,
-              "Billing / subscription": 4
+              "Billing / subscription": 5
             },
-            "unclassified": 8,
+            "unclassified": 7,
             "stars": {
               "1": 8,
               "2": 5,
@@ -78,9 +78,9 @@
             "mean": 4.645,
             "themes": {
               "Tutor / speech quality": 1,
-              "Billing / subscription": 4
+              "Billing / subscription": 5
             },
-            "unclassified": 9,
+            "unclassified": 8,
             "stars": {
               "1": 9,
               "2": 5,
@@ -143,9 +143,9 @@
               ],
               "mean": 4.656488549618321,
               "themes": {
-                "Billing / subscription": 3
+                "Billing / subscription": 4
               },
-              "unclassified": 7,
+              "unclassified": 6,
               "stars": {
                 "1": 7,
                 "2": 3,
@@ -181,7 +181,7 @@
           "evidence": [
             {
               "theme": "Billing / subscription",
-              "matched_count": 4,
+              "matched_count": 5,
               "reviews": [
                 {
                   "review_id": "c577a363b0a6ac56b232",
@@ -189,7 +189,10 @@
                   "rating": 2,
                   "version": "4.4.0",
                   "snippet": "Totally different saying from the ad. Want to try but toooo expensive tho. Bummer",
-                  "url": "https://itunes.apple.com/us/rss/customerreviews/page=1/id=6478287397/sortby=mostrecent/json"
+                  "url": "https://itunes.apple.com/us/rss/customerreviews/page=1/id=6478287397/sortby=mostrecent/json",
+                  "theme_flags": [
+                    "Billing / subscription"
+                  ]
                 },
                 {
                   "review_id": "10661faf5f1af432b944",
@@ -197,7 +200,10 @@
                   "rating": 1,
                   "version": "4.3.0",
                   "snippet": "If it’s free, it should be free",
-                  "url": "https://itunes.apple.com/us/rss/customerreviews/page=2/id=6478287397/sortby=mostrecent/json"
+                  "url": "https://itunes.apple.com/us/rss/customerreviews/page=2/id=6478287397/sortby=mostrecent/json",
+                  "theme_flags": [
+                    "Billing / subscription"
+                  ]
                 }
               ]
             },
@@ -211,11 +217,36 @@
                   "rating": 1,
                   "version": "4.4.0",
                   "snippet": "I literally just hold the recording button without saying a word and they congratulate me on a great job, claiming…",
-                  "url": "https://itunes.apple.com/us/rss/customerreviews/page=1/id=6478287397/sortby=mostrecent/json"
+                  "url": "https://itunes.apple.com/us/rss/customerreviews/page=1/id=6478287397/sortby=mostrecent/json",
+                  "theme_flags": [
+                    "Tutor / speech quality"
+                  ]
                 }
               ]
             }
-          ]
+          ],
+          "friction": {
+            "Billing / subscription": {
+              "count": 5,
+              "rate": 0.027624309392265192
+            },
+            "Technical reliability": {
+              "count": 0,
+              "rate": 0.0
+            },
+            "Usability / access": {
+              "count": 0,
+              "rate": 0.0
+            },
+            "Privacy / trust": {
+              "count": 0,
+              "rate": 0.0
+            },
+            "Tutor / speech quality": {
+              "count": 1,
+              "rate": 0.0055248618784530384
+            }
+          }
         },
         {
           "id": "1624701477",
@@ -272,13 +303,13 @@
             ],
             "mean": 2.7,
             "themes": {
-              "Billing / subscription": 54,
+              "Billing / subscription": 55,
               "Tutor / speech quality": 25,
               "Technical reliability": 17,
               "Usability / access": 13,
               "Privacy / trust": 4
             },
-            "unclassified": 33,
+            "unclassified": 32,
             "stars": {
               "1": 87,
               "2": 25,
@@ -351,10 +382,10 @@
               ],
               "mean": 2.857142857142857,
               "themes": {
-                "Billing / subscription": 1,
+                "Billing / subscription": 2,
                 "Privacy / trust": 1
               },
-              "unclassified": 6,
+              "unclassified": 5,
               "stars": {
                 "1": 6,
                 "2": 2,
@@ -445,7 +476,10 @@
                   "rating": 1,
                   "version": "4.49.0",
                   "snippet": "★☆☆☆☆ — No Actual Hands-Free Conversation The commercial shows someone practicing while washing dishes, but the app still requires tapping…",
-                  "url": "https://itunes.apple.com/us/rss/customerreviews/page=1/id=1624701477/sortby=mostrecent/json"
+                  "url": "https://itunes.apple.com/us/rss/customerreviews/page=1/id=1624701477/sortby=mostrecent/json",
+                  "theme_flags": [
+                    "Tutor / speech quality"
+                  ]
                 },
                 {
                   "review_id": "794ea824ef2a8be3ae4e",
@@ -453,7 +487,10 @@
                   "rating": 2,
                   "version": "4.48.0",
                   "snippet": "The animation of the AI speaker illustrates just how bad the Uncanny Valley can be. It is very annoying. When…",
-                  "url": "https://itunes.apple.com/us/rss/customerreviews/page=1/id=1624701477/sortby=mostrecent/json"
+                  "url": "https://itunes.apple.com/us/rss/customerreviews/page=1/id=1624701477/sortby=mostrecent/json",
+                  "theme_flags": [
+                    "Tutor / speech quality"
+                  ]
                 }
               ]
             },
@@ -467,7 +504,10 @@
                   "rating": 2,
                   "version": "4.49.0",
                   "snippet": "I like it so far I do, but they don’t have a single month payment option so each payment has…",
-                  "url": "https://itunes.apple.com/us/rss/customerreviews/page=1/id=1624701477/sortby=mostrecent/json"
+                  "url": "https://itunes.apple.com/us/rss/customerreviews/page=1/id=1624701477/sortby=mostrecent/json",
+                  "theme_flags": [
+                    "Billing / subscription"
+                  ]
                 },
                 {
                   "review_id": "7651409a85f54110911c",
@@ -475,7 +515,10 @@
                   "rating": 1,
                   "version": "4.49.0",
                   "snippet": "It was extremely difficult to cancel my subscription.",
-                  "url": "https://itunes.apple.com/us/rss/customerreviews/page=1/id=1624701477/sortby=mostrecent/json"
+                  "url": "https://itunes.apple.com/us/rss/customerreviews/page=1/id=1624701477/sortby=mostrecent/json",
+                  "theme_flags": [
+                    "Billing / subscription"
+                  ]
                 }
               ]
             },
@@ -489,7 +532,11 @@
                   "rating": 2,
                   "version": "4.48.0",
                   "snippet": "The pronunciation is great, it’s great to hear natural sounding Japanese that can evolve quickly as the conversation unfolds. However…",
-                  "url": "https://itunes.apple.com/us/rss/customerreviews/page=1/id=1624701477/sortby=mostrecent/json"
+                  "url": "https://itunes.apple.com/us/rss/customerreviews/page=1/id=1624701477/sortby=mostrecent/json",
+                  "theme_flags": [
+                    "Technical reliability",
+                    "Tutor / speech quality"
+                  ]
                 }
               ]
             },
@@ -503,11 +550,36 @@
                   "rating": 2,
                   "version": "4.48.0",
                   "snippet": "Poorly designed workflow and user interface",
-                  "url": "https://itunes.apple.com/us/rss/customerreviews/page=1/id=1624701477/sortby=mostrecent/json"
+                  "url": "https://itunes.apple.com/us/rss/customerreviews/page=1/id=1624701477/sortby=mostrecent/json",
+                  "theme_flags": [
+                    "Usability / access"
+                  ]
                 }
               ]
             }
-          ]
+          ],
+          "friction": {
+            "Billing / subscription": {
+              "count": 3,
+              "rate": 0.1875
+            },
+            "Technical reliability": {
+              "count": 1,
+              "rate": 0.0625
+            },
+            "Usability / access": {
+              "count": 1,
+              "rate": 0.0625
+            },
+            "Privacy / trust": {
+              "count": 0,
+              "rate": 0.0
+            },
+            "Tutor / speech quality": {
+              "count": 4,
+              "rate": 0.25
+            }
+          }
         },
         {
           "id": "1286609883",
@@ -725,7 +797,11 @@
                   "rating": 1,
                   "version": "4.78.0",
                   "snippet": "After the first unit the vocab tab circle has stopped filling up and updating that I’ve completed a lesson. I’ve…",
-                  "url": "https://itunes.apple.com/us/rss/customerreviews/page=1/id=1286609883/sortby=mostrecent/json"
+                  "url": "https://itunes.apple.com/us/rss/customerreviews/page=1/id=1286609883/sortby=mostrecent/json",
+                  "theme_flags": [
+                    "Billing / subscription",
+                    "Technical reliability"
+                  ]
                 }
               ]
             },
@@ -739,7 +815,11 @@
                   "rating": 1,
                   "version": "4.78.0",
                   "snippet": "After the first unit the vocab tab circle has stopped filling up and updating that I’ve completed a lesson. I’ve…",
-                  "url": "https://itunes.apple.com/us/rss/customerreviews/page=1/id=1286609883/sortby=mostrecent/json"
+                  "url": "https://itunes.apple.com/us/rss/customerreviews/page=1/id=1286609883/sortby=mostrecent/json",
+                  "theme_flags": [
+                    "Billing / subscription",
+                    "Technical reliability"
+                  ]
                 }
               ]
             },
@@ -753,11 +833,36 @@
                   "rating": 1,
                   "version": "4.78.0",
                   "snippet": "i used to use this app a while back while i was living abroad in italy. it was effective and…",
-                  "url": "https://itunes.apple.com/us/rss/customerreviews/page=1/id=1286609883/sortby=mostrecent/json"
+                  "url": "https://itunes.apple.com/us/rss/customerreviews/page=1/id=1286609883/sortby=mostrecent/json",
+                  "theme_flags": [
+                    "Tutor / speech quality"
+                  ]
                 }
               ]
             }
-          ]
+          ],
+          "friction": {
+            "Billing / subscription": {
+              "count": 1,
+              "rate": 0.1
+            },
+            "Technical reliability": {
+              "count": 1,
+              "rate": 0.1
+            },
+            "Usability / access": {
+              "count": 0,
+              "rate": 0.0
+            },
+            "Privacy / trust": {
+              "count": 0,
+              "rate": 0.0
+            },
+            "Tutor / speech quality": {
+              "count": 1,
+              "rate": 0.1
+            }
+          }
         },
         {
           "id": "1552708303",
@@ -809,12 +914,12 @@
             ],
             "mean": 4.475,
             "themes": {
-              "Billing / subscription": 10,
+              "Billing / subscription": 14,
               "Tutor / speech quality": 2,
               "Usability / access": 3,
               "Privacy / trust": 1
             },
-            "unclassified": 13,
+            "unclassified": 9,
             "stars": {
               "1": 21,
               "2": 3,
@@ -897,9 +1002,32 @@
               }
             }
           ],
-          "evidence": []
+          "evidence": [],
+          "friction": {
+            "Billing / subscription": {
+              "count": 0,
+              "rate": 0.0
+            },
+            "Technical reliability": {
+              "count": 0,
+              "rate": 0.0
+            },
+            "Usability / access": {
+              "count": 0,
+              "rate": 0.0
+            },
+            "Privacy / trust": {
+              "count": 0,
+              "rate": 0.0
+            },
+            "Tutor / speech quality": {
+              "count": 0,
+              "rate": 0.0
+            }
+          }
         }
-      ]
+      ],
+      "diagnostics": null
     },
     {
       "vertical": "AI photography",
@@ -1250,7 +1378,10 @@
                   "rating": 1,
                   "version": "4.2.7",
                   "snippet": "Paid , but I couldn’t use it, it never open",
-                  "url": "https://itunes.apple.com/us/rss/customerreviews/page=1/id=6466298983/sortby=mostrecent/json"
+                  "url": "https://itunes.apple.com/us/rss/customerreviews/page=1/id=6466298983/sortby=mostrecent/json",
+                  "theme_flags": [
+                    "Billing / subscription"
+                  ]
                 },
                 {
                   "review_id": "0dcd96baa1454ab8233a",
@@ -1258,7 +1389,10 @@
                   "rating": 1,
                   "version": "4.2.7",
                   "snippet": "I never intended to subscribe. This app charged me $200 in subscription that I never knew existed.",
-                  "url": "https://itunes.apple.com/us/rss/customerreviews/page=1/id=6466298983/sortby=mostrecent/json"
+                  "url": "https://itunes.apple.com/us/rss/customerreviews/page=1/id=6466298983/sortby=mostrecent/json",
+                  "theme_flags": [
+                    "Billing / subscription"
+                  ]
                 }
               ]
             },
@@ -1272,7 +1406,11 @@
                   "rating": 1,
                   "version": "4.2.7",
                   "snippet": "A SCAM DISGUISED AS AN APP. This app is a flat-out ripoff. They sell it as free or a \"trial,\"…",
-                  "url": "https://itunes.apple.com/us/rss/customerreviews/page=1/id=6466298983/sortby=mostrecent/json"
+                  "url": "https://itunes.apple.com/us/rss/customerreviews/page=1/id=6466298983/sortby=mostrecent/json",
+                  "theme_flags": [
+                    "Billing / subscription",
+                    "Usability / access"
+                  ]
                 },
                 {
                   "review_id": "2389ec172924ebaa1d7b",
@@ -1280,7 +1418,11 @@
                   "rating": 2,
                   "version": "4.2.4",
                   "snippet": "Paying $14 a WEEK to subscribe and being cut off, saying “you’ve reached your limit, good results take time, come…",
-                  "url": "https://itunes.apple.com/us/rss/customerreviews/page=2/id=6466298983/sortby=mostrecent/json"
+                  "url": "https://itunes.apple.com/us/rss/customerreviews/page=2/id=6466298983/sortby=mostrecent/json",
+                  "theme_flags": [
+                    "Billing / subscription",
+                    "Usability / access"
+                  ]
                 }
               ]
             },
@@ -1294,7 +1436,10 @@
                   "rating": 1,
                   "version": "4.2.6",
                   "snippet": "It’s flagging every picture as n ude Help",
-                  "url": "https://itunes.apple.com/us/rss/customerreviews/page=1/id=6466298983/sortby=mostrecent/json"
+                  "url": "https://itunes.apple.com/us/rss/customerreviews/page=1/id=6466298983/sortby=mostrecent/json",
+                  "theme_flags": [
+                    "Technical reliability"
+                  ]
                 }
               ]
             },
@@ -1308,11 +1453,37 @@
                   "rating": 1,
                   "version": "4.2.4",
                   "snippet": "I selected ten photos of me to just change my expression in a photoshoot and all of the images it…",
-                  "url": "https://itunes.apple.com/us/rss/customerreviews/page=2/id=6466298983/sortby=mostrecent/json"
+                  "url": "https://itunes.apple.com/us/rss/customerreviews/page=2/id=6466298983/sortby=mostrecent/json",
+                  "theme_flags": [
+                    "Billing / subscription",
+                    "Image output quality"
+                  ]
                 }
               ]
             }
-          ]
+          ],
+          "friction": {
+            "Billing / subscription": {
+              "count": 12,
+              "rate": 0.14285714285714285
+            },
+            "Technical reliability": {
+              "count": 1,
+              "rate": 0.011904761904761904
+            },
+            "Usability / access": {
+              "count": 3,
+              "rate": 0.03571428571428571
+            },
+            "Privacy / trust": {
+              "count": 0,
+              "rate": 0.0
+            },
+            "Image output quality": {
+              "count": 1,
+              "rate": 0.011904761904761904
+            }
+          }
         },
         {
           "id": "1180884341",
@@ -1345,7 +1516,7 @@
             ],
             "mean": 3.3181818181818183,
             "themes": {
-              "Billing / subscription": 19,
+              "Billing / subscription": 20,
               "Image output quality": 4,
               "Usability / access": 4,
               "Technical reliability": 1
@@ -1369,7 +1540,7 @@
             ],
             "mean": 2.92,
             "themes": {
-              "Billing / subscription": 40,
+              "Billing / subscription": 41,
               "Image output quality": 11,
               "Usability / access": 8,
               "Technical reliability": 1
@@ -1517,7 +1688,7 @@
               ],
               "mean": 3.328358208955224,
               "themes": {
-                "Billing / subscription": 14,
+                "Billing / subscription": 15,
                 "Image output quality": 3,
                 "Usability / access": 4,
                 "Technical reliability": 1
@@ -1580,7 +1751,7 @@
           "evidence": [
             {
               "theme": "Billing / subscription",
-              "matched_count": 19,
+              "matched_count": 20,
               "reviews": [
                 {
                   "review_id": "057f5cb422493bce1885",
@@ -1588,7 +1759,10 @@
                   "rating": 2,
                   "version": "27.0.0",
                   "snippet": "Since you changed the format of video editing, i will not renew my subscription.",
-                  "url": "https://itunes.apple.com/us/rss/customerreviews/page=1/id=1180884341/sortby=mostrecent/json"
+                  "url": "https://itunes.apple.com/us/rss/customerreviews/page=1/id=1180884341/sortby=mostrecent/json",
+                  "theme_flags": [
+                    "Billing / subscription"
+                  ]
                 },
                 {
                   "review_id": "ef162103a06969a0af71",
@@ -1596,7 +1770,11 @@
                   "rating": 1,
                   "version": "27.0.1",
                   "snippet": "The update made to the video editing is so awful and disappointing. I’ve loved this for years and now it…",
-                  "url": "https://itunes.apple.com/us/rss/customerreviews/page=1/id=1180884341/sortby=mostrecent/json"
+                  "url": "https://itunes.apple.com/us/rss/customerreviews/page=1/id=1180884341/sortby=mostrecent/json",
+                  "theme_flags": [
+                    "Billing / subscription",
+                    "Image output quality"
+                  ]
                 }
               ]
             },
@@ -1610,7 +1788,11 @@
                   "rating": 1,
                   "version": "27.0.1",
                   "snippet": "The update made to the video editing is so awful and disappointing. I’ve loved this for years and now it…",
-                  "url": "https://itunes.apple.com/us/rss/customerreviews/page=1/id=1180884341/sortby=mostrecent/json"
+                  "url": "https://itunes.apple.com/us/rss/customerreviews/page=1/id=1180884341/sortby=mostrecent/json",
+                  "theme_flags": [
+                    "Billing / subscription",
+                    "Image output quality"
+                  ]
                 },
                 {
                   "review_id": "8d0d619650ebf6ad47a4",
@@ -1618,7 +1800,10 @@
                   "rating": 2,
                   "version": "26.10.0",
                   "snippet": "When using the hair lush feature, it will fail to do the whole head of hair and will just do…",
-                  "url": "https://itunes.apple.com/us/rss/customerreviews/page=1/id=1180884341/sortby=mostrecent/json"
+                  "url": "https://itunes.apple.com/us/rss/customerreviews/page=1/id=1180884341/sortby=mostrecent/json",
+                  "theme_flags": [
+                    "Image output quality"
+                  ]
                 }
               ]
             },
@@ -1632,7 +1817,10 @@
                   "rating": 1,
                   "version": "26.10.0",
                   "snippet": "Not sure what happened now, but I can’t edit anything unless I give the full access to all my photos…",
-                  "url": "https://itunes.apple.com/us/rss/customerreviews/page=1/id=1180884341/sortby=mostrecent/json"
+                  "url": "https://itunes.apple.com/us/rss/customerreviews/page=1/id=1180884341/sortby=mostrecent/json",
+                  "theme_flags": [
+                    "Usability / access"
+                  ]
                 },
                 {
                   "review_id": "6b2f75a99e242a3a5738",
@@ -1640,7 +1828,10 @@
                   "rating": 2,
                   "version": "26.10.0",
                   "snippet": "Once you provide access to photos, there is no option to remove them from the app. For example if access…",
-                  "url": "https://itunes.apple.com/us/rss/customerreviews/page=2/id=1180884341/sortby=mostrecent/json"
+                  "url": "https://itunes.apple.com/us/rss/customerreviews/page=2/id=1180884341/sortby=mostrecent/json",
+                  "theme_flags": [
+                    "Usability / access"
+                  ]
                 }
               ]
             },
@@ -1654,11 +1845,37 @@
                   "rating": 1,
                   "version": "26.10.0",
                   "snippet": "I liked this app a lot until it stopped working! Very disappointing considering I pay for this app as well.…",
-                  "url": "https://itunes.apple.com/us/rss/customerreviews/page=2/id=1180884341/sortby=mostrecent/json"
+                  "url": "https://itunes.apple.com/us/rss/customerreviews/page=2/id=1180884341/sortby=mostrecent/json",
+                  "theme_flags": [
+                    "Billing / subscription",
+                    "Technical reliability"
+                  ]
                 }
               ]
             }
-          ]
+          ],
+          "friction": {
+            "Billing / subscription": {
+              "count": 20,
+              "rate": 0.22727272727272727
+            },
+            "Technical reliability": {
+              "count": 1,
+              "rate": 0.011363636363636364
+            },
+            "Usability / access": {
+              "count": 4,
+              "rate": 0.045454545454545456
+            },
+            "Privacy / trust": {
+              "count": 0,
+              "rate": 0.0
+            },
+            "Image output quality": {
+              "count": 4,
+              "rate": 0.045454545454545456
+            }
+          }
         },
         {
           "id": "1470373330",
@@ -2119,7 +2336,10 @@
                   "rating": 2,
                   "version": "2.10.232",
                   "snippet": "Doesn’t deliver like you would want to be charging for it",
-                  "url": "https://itunes.apple.com/us/rss/customerreviews/page=1/id=1470373330/sortby=mostrecent/json"
+                  "url": "https://itunes.apple.com/us/rss/customerreviews/page=1/id=1470373330/sortby=mostrecent/json",
+                  "theme_flags": [
+                    "Billing / subscription"
+                  ]
                 },
                 {
                   "review_id": "2742a8d7d6a8c195feb8",
@@ -2127,7 +2347,10 @@
                   "rating": 1,
                   "version": "2.10.231",
                   "snippet": "Had to watch a total of 6 minutes of advertising just to use the app for 20 seconds . That…",
-                  "url": "https://itunes.apple.com/us/rss/customerreviews/page=1/id=1470373330/sortby=mostrecent/json"
+                  "url": "https://itunes.apple.com/us/rss/customerreviews/page=1/id=1470373330/sortby=mostrecent/json",
+                  "theme_flags": [
+                    "Billing / subscription"
+                  ]
                 }
               ]
             },
@@ -2141,7 +2364,11 @@
                   "rating": 1,
                   "version": "2.10.228",
                   "snippet": "Crashing & not free at all .",
-                  "url": "https://itunes.apple.com/us/rss/customerreviews/page=2/id=1470373330/sortby=mostrecent/json"
+                  "url": "https://itunes.apple.com/us/rss/customerreviews/page=2/id=1470373330/sortby=mostrecent/json",
+                  "theme_flags": [
+                    "Billing / subscription",
+                    "Technical reliability"
+                  ]
                 },
                 {
                   "review_id": "4ef170b424b7bdb0ea27",
@@ -2149,7 +2376,10 @@
                   "rating": 1,
                   "version": "2.10.228",
                   "snippet": "this app doesn’t open on my iPhone 14 Pro.connect issue",
-                  "url": "https://itunes.apple.com/us/rss/customerreviews/page=2/id=1470373330/sortby=mostrecent/json"
+                  "url": "https://itunes.apple.com/us/rss/customerreviews/page=2/id=1470373330/sortby=mostrecent/json",
+                  "theme_flags": [
+                    "Technical reliability"
+                  ]
                 }
               ]
             },
@@ -2163,7 +2393,10 @@
                   "rating": 1,
                   "version": "2.10.231",
                   "snippet": "The only thing I can seem to do with this app is make the item sharper and nicer because I…",
-                  "url": "https://itunes.apple.com/us/rss/customerreviews/page=1/id=1470373330/sortby=mostrecent/json"
+                  "url": "https://itunes.apple.com/us/rss/customerreviews/page=1/id=1470373330/sortby=mostrecent/json",
+                  "theme_flags": [
+                    "Usability / access"
+                  ]
                 },
                 {
                   "review_id": "61ea1b2f91dceeeb990d",
@@ -2171,7 +2404,12 @@
                   "rating": 1,
                   "version": "2.10.228",
                   "snippet": "App is ridiculously expensive for the lack of quality features. I download the app again and can’t even click continue…",
-                  "url": "https://itunes.apple.com/us/rss/customerreviews/page=2/id=1470373330/sortby=mostrecent/json"
+                  "url": "https://itunes.apple.com/us/rss/customerreviews/page=2/id=1470373330/sortby=mostrecent/json",
+                  "theme_flags": [
+                    "Billing / subscription",
+                    "Usability / access",
+                    "Image output quality"
+                  ]
                 }
               ]
             },
@@ -2185,11 +2423,38 @@
                   "rating": 1,
                   "version": "2.10.228",
                   "snippet": "App is ridiculously expensive for the lack of quality features. I download the app again and can’t even click continue…",
-                  "url": "https://itunes.apple.com/us/rss/customerreviews/page=2/id=1470373330/sortby=mostrecent/json"
+                  "url": "https://itunes.apple.com/us/rss/customerreviews/page=2/id=1470373330/sortby=mostrecent/json",
+                  "theme_flags": [
+                    "Billing / subscription",
+                    "Usability / access",
+                    "Image output quality"
+                  ]
                 }
               ]
             }
-          ]
+          ],
+          "friction": {
+            "Billing / subscription": {
+              "count": 13,
+              "rate": 0.16049382716049382
+            },
+            "Technical reliability": {
+              "count": 4,
+              "rate": 0.04938271604938271
+            },
+            "Usability / access": {
+              "count": 3,
+              "rate": 0.037037037037037035
+            },
+            "Privacy / trust": {
+              "count": 0,
+              "rate": 0.0
+            },
+            "Image output quality": {
+              "count": 1,
+              "rate": 0.012345679012345678
+            }
+          }
         },
         {
           "id": "1149994032",
@@ -2545,7 +2810,11 @@
                   "rating": 1,
                   "version": "26.42",
                   "snippet": "I strongly advise against signing up for this app. I tried it on the first day and was extremely disappointed.…",
-                  "url": "https://itunes.apple.com/us/rss/customerreviews/page=1/id=1149994032/sortby=mostrecent/json"
+                  "url": "https://itunes.apple.com/us/rss/customerreviews/page=1/id=1149994032/sortby=mostrecent/json",
+                  "theme_flags": [
+                    "Billing / subscription",
+                    "Privacy / trust"
+                  ]
                 },
                 {
                   "review_id": "7206cce80e2881971a73",
@@ -2553,7 +2822,10 @@
                   "rating": 2,
                   "version": "26.42",
                   "snippet": "I'd pay 5 or even 10 outright but at the subscription rate this makes this wicked expensive",
-                  "url": "https://itunes.apple.com/us/rss/customerreviews/page=1/id=1149994032/sortby=mostrecent/json"
+                  "url": "https://itunes.apple.com/us/rss/customerreviews/page=1/id=1149994032/sortby=mostrecent/json",
+                  "theme_flags": [
+                    "Billing / subscription"
+                  ]
                 }
               ]
             },
@@ -2567,7 +2839,11 @@
                   "rating": 1,
                   "version": "26.42",
                   "snippet": "I strongly advise against signing up for this app. I tried it on the first day and was extremely disappointed.…",
-                  "url": "https://itunes.apple.com/us/rss/customerreviews/page=1/id=1149994032/sortby=mostrecent/json"
+                  "url": "https://itunes.apple.com/us/rss/customerreviews/page=1/id=1149994032/sortby=mostrecent/json",
+                  "theme_flags": [
+                    "Billing / subscription",
+                    "Privacy / trust"
+                  ]
                 },
                 {
                   "review_id": "7ca38ebf35664715c2d9",
@@ -2575,7 +2851,11 @@
                   "rating": 1,
                   "version": "26.41",
                   "snippet": "After subscribing for years; I have cancelled my subscription due to their forced privacy agreement that I ran through grok.…",
-                  "url": "https://itunes.apple.com/us/rss/customerreviews/page=1/id=1149994032/sortby=mostrecent/json"
+                  "url": "https://itunes.apple.com/us/rss/customerreviews/page=1/id=1149994032/sortby=mostrecent/json",
+                  "theme_flags": [
+                    "Billing / subscription",
+                    "Privacy / trust"
+                  ]
                 }
               ]
             },
@@ -2589,7 +2869,10 @@
                   "rating": 1,
                   "version": "26.38",
                   "snippet": "Literally can’t even use the app it freezes immediately",
-                  "url": "https://itunes.apple.com/us/rss/customerreviews/page=1/id=1149994032/sortby=mostrecent/json"
+                  "url": "https://itunes.apple.com/us/rss/customerreviews/page=1/id=1149994032/sortby=mostrecent/json",
+                  "theme_flags": [
+                    "Technical reliability"
+                  ]
                 },
                 {
                   "review_id": "844a633e1f120ea65707",
@@ -2597,7 +2880,10 @@
                   "rating": 2,
                   "version": "26.38",
                   "snippet": "When I try to edit a video, the app literally just freezes",
-                  "url": "https://itunes.apple.com/us/rss/customerreviews/page=1/id=1149994032/sortby=mostrecent/json"
+                  "url": "https://itunes.apple.com/us/rss/customerreviews/page=1/id=1149994032/sortby=mostrecent/json",
+                  "theme_flags": [
+                    "Technical reliability"
+                  ]
                 }
               ]
             },
@@ -2611,7 +2897,10 @@
                   "rating": 1,
                   "version": "26.42",
                   "snippet": "I discovered the original FaceTune when it first came out. It was not only free, but, was also a much,…",
-                  "url": "https://itunes.apple.com/us/rss/customerreviews/page=1/id=1149994032/sortby=mostrecent/json"
+                  "url": "https://itunes.apple.com/us/rss/customerreviews/page=1/id=1149994032/sortby=mostrecent/json",
+                  "theme_flags": [
+                    "Image output quality"
+                  ]
                 }
               ]
             },
@@ -2625,13 +2914,59 @@
                   "rating": 1,
                   "version": "26.39",
                   "snippet": "DO NOT GET THIS APP! IT STEALS FROM YOU!! this app did not do it for me. especially after i…",
-                  "url": "https://itunes.apple.com/us/rss/customerreviews/page=1/id=1149994032/sortby=mostrecent/json"
+                  "url": "https://itunes.apple.com/us/rss/customerreviews/page=1/id=1149994032/sortby=mostrecent/json",
+                  "theme_flags": [
+                    "Billing / subscription",
+                    "Usability / access"
+                  ]
                 }
               ]
             }
-          ]
+          ],
+          "friction": {
+            "Billing / subscription": {
+              "count": 23,
+              "rate": 0.5111111111111111
+            },
+            "Technical reliability": {
+              "count": 3,
+              "rate": 0.06666666666666667
+            },
+            "Usability / access": {
+              "count": 1,
+              "rate": 0.022222222222222223
+            },
+            "Privacy / trust": {
+              "count": 3,
+              "rate": 0.06666666666666667
+            },
+            "Image output quality": {
+              "count": 1,
+              "rate": 0.022222222222222223
+            }
+          }
         }
-      ]
+      ],
+      "diagnostics": {
+        "gap_bounds": [
+          -0.45911381169012194,
+          0.0586838806244952
+        ],
+        "leave_one_out": [
+          {
+            "excluded": "FaceApp",
+            "gap": -0.2611992945326279
+          },
+          {
+            "excluded": "Remini",
+            "gap": -0.28006854256854263
+          },
+          {
+            "excluded": "Facetune",
+            "gap": -0.11587101170434505
+          }
+        ]
+      }
     },
     {
       "vertical": "Storage utilities",
@@ -2675,11 +3010,11 @@
             "mean": 4.016042780748663,
             "themes": {
               "Cleaning effectiveness": 9,
-              "Billing / subscription": 20,
+              "Billing / subscription": 22,
               "Usability / access": 5,
               "Technical reliability": 5
             },
-            "unclassified": 11,
+            "unclassified": 9,
             "stars": {
               "1": 31,
               "2": 9,
@@ -2699,11 +3034,11 @@
             "mean": 3.98,
             "themes": {
               "Cleaning effectiveness": 12,
-              "Billing / subscription": 24,
+              "Billing / subscription": 26,
               "Usability / access": 5,
               "Technical reliability": 5
             },
-            "unclassified": 11,
+            "unclassified": 9,
             "stars": {
               "1": 34,
               "2": 11,
@@ -2756,12 +3091,12 @@
               ],
               "mean": 4.0,
               "themes": {
-                "Billing / subscription": 19,
+                "Billing / subscription": 21,
                 "Technical reliability": 5,
                 "Cleaning effectiveness": 10,
                 "Usability / access": 3
               },
-              "unclassified": 10,
+              "unclassified": 8,
               "stars": {
                 "1": 27,
                 "2": 11,
@@ -2798,7 +3133,7 @@
           "evidence": [
             {
               "theme": "Billing / subscription",
-              "matched_count": 20,
+              "matched_count": 22,
               "reviews": [
                 {
                   "review_id": "cad1a64f2a645f0fb35e",
@@ -2806,7 +3141,11 @@
                   "rating": 1,
                   "version": "6.29.0",
                   "snippet": "it only lets you delete 50 photos a day if you don’t buy the subscription",
-                  "url": "https://itunes.apple.com/us/rss/customerreviews/page=1/id=1510944943/sortby=mostrecent/json"
+                  "url": "https://itunes.apple.com/us/rss/customerreviews/page=1/id=1510944943/sortby=mostrecent/json",
+                  "theme_flags": [
+                    "Billing / subscription",
+                    "Cleaning effectiveness"
+                  ]
                 },
                 {
                   "review_id": "3c0fe1a011d5fe8a2d72",
@@ -2814,7 +3153,11 @@
                   "rating": 1,
                   "version": "6.29.0",
                   "snippet": "This app is hard to navigate and if you no longer wish to use it, it is impossible to find…",
-                  "url": "https://itunes.apple.com/us/rss/customerreviews/page=1/id=1510944943/sortby=mostrecent/json"
+                  "url": "https://itunes.apple.com/us/rss/customerreviews/page=1/id=1510944943/sortby=mostrecent/json",
+                  "theme_flags": [
+                    "Billing / subscription",
+                    "Usability / access"
+                  ]
                 }
               ]
             },
@@ -2828,7 +3171,10 @@
                   "rating": 1,
                   "version": "6.29.0",
                   "snippet": "This app was used in the middle of a story. Evan after watching the video pitch, I couldn't get rid…",
-                  "url": "https://itunes.apple.com/us/rss/customerreviews/page=1/id=1510944943/sortby=mostrecent/json"
+                  "url": "https://itunes.apple.com/us/rss/customerreviews/page=1/id=1510944943/sortby=mostrecent/json",
+                  "theme_flags": [
+                    "Cleaning effectiveness"
+                  ]
                 },
                 {
                   "review_id": "cad1a64f2a645f0fb35e",
@@ -2836,7 +3182,11 @@
                   "rating": 1,
                   "version": "6.29.0",
                   "snippet": "it only lets you delete 50 photos a day if you don’t buy the subscription",
-                  "url": "https://itunes.apple.com/us/rss/customerreviews/page=1/id=1510944943/sortby=mostrecent/json"
+                  "url": "https://itunes.apple.com/us/rss/customerreviews/page=1/id=1510944943/sortby=mostrecent/json",
+                  "theme_flags": [
+                    "Billing / subscription",
+                    "Cleaning effectiveness"
+                  ]
                 }
               ]
             },
@@ -2850,7 +3200,11 @@
                   "rating": 1,
                   "version": "6.29.0",
                   "snippet": "This app is hard to navigate and if you no longer wish to use it, it is impossible to find…",
-                  "url": "https://itunes.apple.com/us/rss/customerreviews/page=1/id=1510944943/sortby=mostrecent/json"
+                  "url": "https://itunes.apple.com/us/rss/customerreviews/page=1/id=1510944943/sortby=mostrecent/json",
+                  "theme_flags": [
+                    "Billing / subscription",
+                    "Usability / access"
+                  ]
                 },
                 {
                   "review_id": "cc473853009792d43e53",
@@ -2858,7 +3212,11 @@
                   "rating": 1,
                   "version": "6.29.0",
                   "snippet": "Keeps billing me when I have been emailing. I never got to use the trial or sign in. Can’t cancel…",
-                  "url": "https://itunes.apple.com/us/rss/customerreviews/page=1/id=1510944943/sortby=mostrecent/json"
+                  "url": "https://itunes.apple.com/us/rss/customerreviews/page=1/id=1510944943/sortby=mostrecent/json",
+                  "theme_flags": [
+                    "Billing / subscription",
+                    "Usability / access"
+                  ]
                 }
               ]
             },
@@ -2872,7 +3230,11 @@
                   "rating": 1,
                   "version": "6.28.0",
                   "snippet": "I paid for it for over three months and could never get it to work once it did absolutely nothing…",
-                  "url": "https://itunes.apple.com/us/rss/customerreviews/page=1/id=1510944943/sortby=mostrecent/json"
+                  "url": "https://itunes.apple.com/us/rss/customerreviews/page=1/id=1510944943/sortby=mostrecent/json",
+                  "theme_flags": [
+                    "Billing / subscription",
+                    "Technical reliability"
+                  ]
                 },
                 {
                   "review_id": "3cea4dbba09e11b0103b",
@@ -2880,11 +3242,37 @@
                   "rating": 2,
                   "version": "6.28.0",
                   "snippet": "This app costs too much and it actually doesn’t work. Hope that helps.",
-                  "url": "https://itunes.apple.com/us/rss/customerreviews/page=2/id=1510944943/sortby=mostrecent/json"
+                  "url": "https://itunes.apple.com/us/rss/customerreviews/page=2/id=1510944943/sortby=mostrecent/json",
+                  "theme_flags": [
+                    "Billing / subscription",
+                    "Technical reliability"
+                  ]
                 }
               ]
             }
-          ]
+          ],
+          "friction": {
+            "Billing / subscription": {
+              "count": 22,
+              "rate": 0.11764705882352941
+            },
+            "Technical reliability": {
+              "count": 5,
+              "rate": 0.026737967914438502
+            },
+            "Usability / access": {
+              "count": 5,
+              "rate": 0.026737967914438502
+            },
+            "Privacy / trust": {
+              "count": 0,
+              "rate": 0.0
+            },
+            "Cleaning effectiveness": {
+              "count": 9,
+              "rate": 0.0481283422459893
+            }
+          }
         },
         {
           "id": "1194582243",
@@ -3046,7 +3434,11 @@
                   "rating": 1,
                   "version": "5.37",
                   "snippet": "You lied and took up my storage! (i still have some left) but other than that, i hate hiw you…",
-                  "url": "https://itunes.apple.com/us/rss/customerreviews/page=1/id=1194582243/sortby=mostrecent/json"
+                  "url": "https://itunes.apple.com/us/rss/customerreviews/page=1/id=1194582243/sortby=mostrecent/json",
+                  "theme_flags": [
+                    "Billing / subscription",
+                    "Cleaning effectiveness"
+                  ]
                 },
                 {
                   "review_id": "02e73dbf57af9219c923",
@@ -3054,7 +3446,10 @@
                   "rating": 1,
                   "version": "5.37",
                   "snippet": "Forces you to get a subscription",
-                  "url": "https://itunes.apple.com/us/rss/customerreviews/page=1/id=1194582243/sortby=mostrecent/json"
+                  "url": "https://itunes.apple.com/us/rss/customerreviews/page=1/id=1194582243/sortby=mostrecent/json",
+                  "theme_flags": [
+                    "Billing / subscription"
+                  ]
                 }
               ]
             },
@@ -3068,7 +3463,11 @@
                   "rating": 1,
                   "version": "5.37",
                   "snippet": "You lied and took up my storage! (i still have some left) but other than that, i hate hiw you…",
-                  "url": "https://itunes.apple.com/us/rss/customerreviews/page=1/id=1194582243/sortby=mostrecent/json"
+                  "url": "https://itunes.apple.com/us/rss/customerreviews/page=1/id=1194582243/sortby=mostrecent/json",
+                  "theme_flags": [
+                    "Billing / subscription",
+                    "Cleaning effectiveness"
+                  ]
                 },
                 {
                   "review_id": "3623718159f4a214d78f",
@@ -3076,7 +3475,11 @@
                   "rating": 1,
                   "version": "5.37",
                   "snippet": "I delete and then I see them back again. I also don’t see where you can delete the app so…",
-                  "url": "https://itunes.apple.com/us/rss/customerreviews/page=2/id=1194582243/sortby=mostrecent/json"
+                  "url": "https://itunes.apple.com/us/rss/customerreviews/page=2/id=1194582243/sortby=mostrecent/json",
+                  "theme_flags": [
+                    "Billing / subscription",
+                    "Cleaning effectiveness"
+                  ]
                 }
               ]
             },
@@ -3090,11 +3493,36 @@
                   "rating": 2,
                   "version": "5.37",
                   "snippet": "I’ve been using the app on and off throughout the day, but haven’t seen zero improvement. In fact, I feel…",
-                  "url": "https://itunes.apple.com/us/rss/customerreviews/page=1/id=1194582243/sortby=mostrecent/json"
+                  "url": "https://itunes.apple.com/us/rss/customerreviews/page=1/id=1194582243/sortby=mostrecent/json",
+                  "theme_flags": [
+                    "Technical reliability"
+                  ]
                 }
               ]
             }
-          ]
+          ],
+          "friction": {
+            "Billing / subscription": {
+              "count": 5,
+              "rate": 0.056818181818181816
+            },
+            "Technical reliability": {
+              "count": 1,
+              "rate": 0.011363636363636364
+            },
+            "Usability / access": {
+              "count": 0,
+              "rate": 0.0
+            },
+            "Privacy / trust": {
+              "count": 0,
+              "rate": 0.0
+            },
+            "Cleaning effectiveness": {
+              "count": 2,
+              "rate": 0.022727272727272728
+            }
+          }
         },
         {
           "id": "1666645584",
@@ -3277,7 +3705,12 @@
                   "rating": 1,
                   "version": "3.7",
                   "snippet": "This app doesn’t work! It has taken over an hour to reach 2% of the scan and over night it…",
-                  "url": "https://itunes.apple.com/us/rss/customerreviews/page=1/id=1666645584/sortby=mostrecent/json"
+                  "url": "https://itunes.apple.com/us/rss/customerreviews/page=1/id=1666645584/sortby=mostrecent/json",
+                  "theme_flags": [
+                    "Billing / subscription",
+                    "Technical reliability",
+                    "Cleaning effectiveness"
+                  ]
                 },
                 {
                   "review_id": "558b6949bebe8e9b102d",
@@ -3285,7 +3718,10 @@
                   "rating": 1,
                   "version": "3.7",
                   "snippet": "When I delete photos on the app, it doesn’t delete in my actual photos and it just stays there so…",
-                  "url": "https://itunes.apple.com/us/rss/customerreviews/page=1/id=1666645584/sortby=mostrecent/json"
+                  "url": "https://itunes.apple.com/us/rss/customerreviews/page=1/id=1666645584/sortby=mostrecent/json",
+                  "theme_flags": [
+                    "Cleaning effectiveness"
+                  ]
                 }
               ]
             },
@@ -3299,7 +3735,12 @@
                   "rating": 1,
                   "version": "3.7",
                   "snippet": "This app doesn’t work! It has taken over an hour to reach 2% of the scan and over night it…",
-                  "url": "https://itunes.apple.com/us/rss/customerreviews/page=1/id=1666645584/sortby=mostrecent/json"
+                  "url": "https://itunes.apple.com/us/rss/customerreviews/page=1/id=1666645584/sortby=mostrecent/json",
+                  "theme_flags": [
+                    "Billing / subscription",
+                    "Technical reliability",
+                    "Cleaning effectiveness"
+                  ]
                 }
               ]
             },
@@ -3313,11 +3754,38 @@
                   "rating": 1,
                   "version": "3.7",
                   "snippet": "This app doesn’t work! It has taken over an hour to reach 2% of the scan and over night it…",
-                  "url": "https://itunes.apple.com/us/rss/customerreviews/page=1/id=1666645584/sortby=mostrecent/json"
+                  "url": "https://itunes.apple.com/us/rss/customerreviews/page=1/id=1666645584/sortby=mostrecent/json",
+                  "theme_flags": [
+                    "Billing / subscription",
+                    "Technical reliability",
+                    "Cleaning effectiveness"
+                  ]
                 }
               ]
             }
-          ]
+          ],
+          "friction": {
+            "Billing / subscription": {
+              "count": 1,
+              "rate": 0.013333333333333334
+            },
+            "Technical reliability": {
+              "count": 1,
+              "rate": 0.013333333333333334
+            },
+            "Usability / access": {
+              "count": 0,
+              "rate": 0.0
+            },
+            "Privacy / trust": {
+              "count": 0,
+              "rate": 0.0
+            },
+            "Cleaning effectiveness": {
+              "count": 2,
+              "rate": 0.02666666666666667
+            }
+          }
         },
         {
           "id": "1583884012",
@@ -3577,7 +4045,10 @@
                   "rating": 1,
                   "version": "3.5.10",
                   "snippet": "so bad and 75% you lose all progress because it does not delete photos one by one and you have…",
-                  "url": "https://itunes.apple.com/us/rss/customerreviews/page=1/id=1583884012/sortby=mostrecent/json"
+                  "url": "https://itunes.apple.com/us/rss/customerreviews/page=1/id=1583884012/sortby=mostrecent/json",
+                  "theme_flags": [
+                    "Cleaning effectiveness"
+                  ]
                 },
                 {
                   "review_id": "a88d538f4f7d0ee9824b",
@@ -3585,7 +4056,11 @@
                   "rating": 1,
                   "version": "3.5.10",
                   "snippet": "Makes no sense to me why you would pay more for an app that deletes photos then you probably already…",
-                  "url": "https://itunes.apple.com/us/rss/customerreviews/page=1/id=1583884012/sortby=mostrecent/json"
+                  "url": "https://itunes.apple.com/us/rss/customerreviews/page=1/id=1583884012/sortby=mostrecent/json",
+                  "theme_flags": [
+                    "Billing / subscription",
+                    "Cleaning effectiveness"
+                  ]
                 }
               ]
             },
@@ -3599,7 +4074,10 @@
                   "rating": 2,
                   "version": "3.5.10",
                   "snippet": "Downloaded this app maybe 3 years ago to help with storage. Yes it does that just fine with a fee.…",
-                  "url": "https://itunes.apple.com/us/rss/customerreviews/page=1/id=1583884012/sortby=mostrecent/json"
+                  "url": "https://itunes.apple.com/us/rss/customerreviews/page=1/id=1583884012/sortby=mostrecent/json",
+                  "theme_flags": [
+                    "Billing / subscription"
+                  ]
                 },
                 {
                   "review_id": "a88d538f4f7d0ee9824b",
@@ -3607,7 +4085,11 @@
                   "rating": 1,
                   "version": "3.5.10",
                   "snippet": "Makes no sense to me why you would pay more for an app that deletes photos then you probably already…",
-                  "url": "https://itunes.apple.com/us/rss/customerreviews/page=1/id=1583884012/sortby=mostrecent/json"
+                  "url": "https://itunes.apple.com/us/rss/customerreviews/page=1/id=1583884012/sortby=mostrecent/json",
+                  "theme_flags": [
+                    "Billing / subscription",
+                    "Cleaning effectiveness"
+                  ]
                 }
               ]
             },
@@ -3621,7 +4103,11 @@
                   "rating": 2,
                   "version": "3.5.10",
                   "snippet": "Have always loved this app but the delete function doesn’t work at all anymore. Even after I watch an ad…",
-                  "url": "https://itunes.apple.com/us/rss/customerreviews/page=1/id=1583884012/sortby=mostrecent/json"
+                  "url": "https://itunes.apple.com/us/rss/customerreviews/page=1/id=1583884012/sortby=mostrecent/json",
+                  "theme_flags": [
+                    "Technical reliability",
+                    "Cleaning effectiveness"
+                  ]
                 },
                 {
                   "review_id": "900abaccd6b6dc6ba2db",
@@ -3629,13 +4115,58 @@
                   "rating": 1,
                   "version": "3.5.8",
                   "snippet": "This app crashes every 5 min. You’ll be 100 photos in and it. CRashes and u lost all that progress.…",
-                  "url": "https://itunes.apple.com/us/rss/customerreviews/page=1/id=1583884012/sortby=mostrecent/json"
+                  "url": "https://itunes.apple.com/us/rss/customerreviews/page=1/id=1583884012/sortby=mostrecent/json",
+                  "theme_flags": [
+                    "Technical reliability"
+                  ]
                 }
               ]
             }
-          ]
+          ],
+          "friction": {
+            "Billing / subscription": {
+              "count": 6,
+              "rate": 0.17142857142857143
+            },
+            "Technical reliability": {
+              "count": 2,
+              "rate": 0.05714285714285714
+            },
+            "Usability / access": {
+              "count": 0,
+              "rate": 0.0
+            },
+            "Privacy / trust": {
+              "count": 0,
+              "rate": 0.0
+            },
+            "Cleaning effectiveness": {
+              "count": 7,
+              "rate": 0.2
+            }
+          }
         }
-      ]
+      ],
+      "diagnostics": {
+        "gap_bounds": [
+          -0.18182569561460682,
+          0.19531211806887772
+        ],
+        "leave_one_out": [
+          {
+            "excluded": "Cleaner Kit",
+            "gap": 0.0005704099821746689
+          },
+          {
+            "excluded": "Clever Cleaner",
+            "gap": -0.05995989304812835
+          },
+          {
+            "excluded": "Swipewipe",
+            "gap": 0.12670677361853833
+          }
+        ]
+      }
     },
     {
       "vertical": "Language learning",
@@ -3699,10 +4230,10 @@
             ],
             "mean": 4.33,
             "themes": {
-              "Billing / subscription": 14,
+              "Billing / subscription": 15,
               "Tutor / speech quality": 3
             },
-            "unclassified": 10,
+            "unclassified": 9,
             "stars": {
               "1": 22,
               "2": 5,
@@ -3940,7 +4471,10 @@
                   "rating": 1,
                   "version": "4.3.0",
                   "snippet": "Unable to unsubscribe with all different way emailed the developer company, no response keeps trying to charge me !!!",
-                  "url": "https://itunes.apple.com/gb/rss/customerreviews/page=1/id=6478287397/sortby=mostrecent/json"
+                  "url": "https://itunes.apple.com/gb/rss/customerreviews/page=1/id=6478287397/sortby=mostrecent/json",
+                  "theme_flags": [
+                    "Billing / subscription"
+                  ]
                 },
                 {
                   "review_id": "90253faf99e42e0336a5",
@@ -3948,11 +4482,36 @@
                   "rating": 1,
                   "version": "4.2.3",
                   "snippet": "They say it’s free, but it’s not free. I just tried it for one minute and I needed to pay…",
-                  "url": "https://itunes.apple.com/gb/rss/customerreviews/page=1/id=6478287397/sortby=mostrecent/json"
+                  "url": "https://itunes.apple.com/gb/rss/customerreviews/page=1/id=6478287397/sortby=mostrecent/json",
+                  "theme_flags": [
+                    "Billing / subscription"
+                  ]
                 }
               ]
             }
-          ]
+          ],
+          "friction": {
+            "Billing / subscription": {
+              "count": 2,
+              "rate": 0.04
+            },
+            "Technical reliability": {
+              "count": 0,
+              "rate": 0.0
+            },
+            "Usability / access": {
+              "count": 0,
+              "rate": 0.0
+            },
+            "Privacy / trust": {
+              "count": 0,
+              "rate": 0.0
+            },
+            "Tutor / speech quality": {
+              "count": 0,
+              "rate": 0.0
+            }
+          }
         },
         {
           "id": "1624701477",
@@ -4179,7 +4738,10 @@
                   "rating": 1,
                   "version": "4.49.0",
                   "snippet": "Multiple choice questions where every answer is correct, but it marks them as wrong because it wasn't the arbitrary answer…",
-                  "url": "https://itunes.apple.com/gb/rss/customerreviews/page=1/id=1624701477/sortby=mostrecent/json"
+                  "url": "https://itunes.apple.com/gb/rss/customerreviews/page=1/id=1624701477/sortby=mostrecent/json",
+                  "theme_flags": [
+                    "Billing / subscription"
+                  ]
                 },
                 {
                   "review_id": "3b105d88bdc36da3e92c",
@@ -4187,7 +4749,10 @@
                   "rating": 1,
                   "version": "4.49.0",
                   "snippet": "I loved the app previously, but the last few updates have caused nightmares. Every time I try to go back…",
-                  "url": "https://itunes.apple.com/gb/rss/customerreviews/page=1/id=1624701477/sortby=mostrecent/json"
+                  "url": "https://itunes.apple.com/gb/rss/customerreviews/page=1/id=1624701477/sortby=mostrecent/json",
+                  "theme_flags": [
+                    "Billing / subscription"
+                  ]
                 }
               ]
             },
@@ -4201,7 +4766,11 @@
                   "rating": 2,
                   "version": "4.49.0",
                   "snippet": "It has an excellent premise and isn’t entirely faulty however their voice recognition to transcription function is overwhelmingly subpar. It…",
-                  "url": "https://itunes.apple.com/gb/rss/customerreviews/page=1/id=1624701477/sortby=mostrecent/json"
+                  "url": "https://itunes.apple.com/gb/rss/customerreviews/page=1/id=1624701477/sortby=mostrecent/json",
+                  "theme_flags": [
+                    "Technical reliability",
+                    "Tutor / speech quality"
+                  ]
                 }
               ]
             },
@@ -4215,11 +4784,37 @@
                   "rating": 2,
                   "version": "4.49.0",
                   "snippet": "It has an excellent premise and isn’t entirely faulty however their voice recognition to transcription function is overwhelmingly subpar. It…",
-                  "url": "https://itunes.apple.com/gb/rss/customerreviews/page=1/id=1624701477/sortby=mostrecent/json"
+                  "url": "https://itunes.apple.com/gb/rss/customerreviews/page=1/id=1624701477/sortby=mostrecent/json",
+                  "theme_flags": [
+                    "Technical reliability",
+                    "Tutor / speech quality"
+                  ]
                 }
               ]
             }
-          ]
+          ],
+          "friction": {
+            "Billing / subscription": {
+              "count": 3,
+              "rate": 0.3
+            },
+            "Technical reliability": {
+              "count": 1,
+              "rate": 0.1
+            },
+            "Usability / access": {
+              "count": 0,
+              "rate": 0.0
+            },
+            "Privacy / trust": {
+              "count": 0,
+              "rate": 0.0
+            },
+            "Tutor / speech quality": {
+              "count": 1,
+              "rate": 0.1
+            }
+          }
         },
         {
           "id": "1286609883",
@@ -4363,7 +4958,29 @@
               }
             }
           ],
-          "evidence": []
+          "evidence": [],
+          "friction": {
+            "Billing / subscription": {
+              "count": 0,
+              "rate": 0.0
+            },
+            "Technical reliability": {
+              "count": 0,
+              "rate": 0.0
+            },
+            "Usability / access": {
+              "count": 0,
+              "rate": 0.0
+            },
+            "Privacy / trust": {
+              "count": 0,
+              "rate": 0.0
+            },
+            "Tutor / speech quality": {
+              "count": 0,
+              "rate": 0.0
+            }
+          }
         },
         {
           "id": "1552708303",
@@ -4507,9 +5124,32 @@
               }
             }
           ],
-          "evidence": []
+          "evidence": [],
+          "friction": {
+            "Billing / subscription": {
+              "count": 0,
+              "rate": 0.0
+            },
+            "Technical reliability": {
+              "count": 0,
+              "rate": 0.0
+            },
+            "Usability / access": {
+              "count": 0,
+              "rate": 0.0
+            },
+            "Privacy / trust": {
+              "count": 0,
+              "rate": 0.0
+            },
+            "Tutor / speech quality": {
+              "count": 0,
+              "rate": 0.0
+            }
+          }
         }
-      ]
+      ],
+      "diagnostics": null
     },
     {
       "vertical": "AI photography",
@@ -4687,7 +5327,11 @@
                   "rating": 2,
                   "version": "4.2.5",
                   "snippet": "It doesn’t look super natural but £9.99 a week price is crazy",
-                  "url": "https://itunes.apple.com/gb/rss/customerreviews/page=1/id=6466298983/sortby=mostrecent/json"
+                  "url": "https://itunes.apple.com/gb/rss/customerreviews/page=1/id=6466298983/sortby=mostrecent/json",
+                  "theme_flags": [
+                    "Billing / subscription",
+                    "Image output quality"
+                  ]
                 }
               ]
             },
@@ -4701,11 +5345,37 @@
                   "rating": 2,
                   "version": "4.2.5",
                   "snippet": "It doesn’t look super natural but £9.99 a week price is crazy",
-                  "url": "https://itunes.apple.com/gb/rss/customerreviews/page=1/id=6466298983/sortby=mostrecent/json"
+                  "url": "https://itunes.apple.com/gb/rss/customerreviews/page=1/id=6466298983/sortby=mostrecent/json",
+                  "theme_flags": [
+                    "Billing / subscription",
+                    "Image output quality"
+                  ]
                 }
               ]
             }
-          ]
+          ],
+          "friction": {
+            "Billing / subscription": {
+              "count": 1,
+              "rate": 0.25
+            },
+            "Technical reliability": {
+              "count": 0,
+              "rate": 0.0
+            },
+            "Usability / access": {
+              "count": 0,
+              "rate": 0.0
+            },
+            "Privacy / trust": {
+              "count": 0,
+              "rate": 0.0
+            },
+            "Image output quality": {
+              "count": 1,
+              "rate": 0.25
+            }
+          }
         },
         {
           "id": "1180884341",
@@ -4737,8 +5407,10 @@
               0.6993639475573634
             ],
             "mean": 3.5,
-            "themes": {},
-            "unclassified": 1,
+            "themes": {
+              "Billing / subscription": 1
+            },
+            "unclassified": 0,
             "stars": {
               "1": 1,
               "2": 0,
@@ -4757,13 +5429,13 @@
             ],
             "mean": 3.16,
             "themes": {
-              "Billing / subscription": 45,
+              "Billing / subscription": 46,
               "Technical reliability": 5,
               "Usability / access": 6,
               "Image output quality": 10,
               "Privacy / trust": 1
             },
-            "unclassified": 29,
+            "unclassified": 28,
             "stars": {
               "1": 73,
               "2": 12,
@@ -4800,8 +5472,10 @@
                 0.6993639475573634
               ],
               "mean": 3.5,
-              "themes": {},
-              "unclassified": 1,
+              "themes": {
+                "Billing / subscription": 1
+              },
+              "unclassified": 0,
               "stars": {
                 "1": 1,
                 "2": 0,
@@ -4811,7 +5485,35 @@
               }
             }
           ],
-          "evidence": []
+          "evidence": [
+            {
+              "theme": "Billing / subscription",
+              "matched_count": 1,
+              "reviews": []
+            }
+          ],
+          "friction": {
+            "Billing / subscription": {
+              "count": 1,
+              "rate": 0.25
+            },
+            "Technical reliability": {
+              "count": 0,
+              "rate": 0.0
+            },
+            "Usability / access": {
+              "count": 0,
+              "rate": 0.0
+            },
+            "Privacy / trust": {
+              "count": 0,
+              "rate": 0.0
+            },
+            "Image output quality": {
+              "count": 0,
+              "rate": 0.0
+            }
+          }
         },
         {
           "id": "1470373330",
@@ -5029,7 +5731,11 @@
                   "rating": 1,
                   "version": "2.10.231",
                   "snippet": "Before we can edit 3-4 pictures but now there isn’t any option for it",
-                  "url": "https://itunes.apple.com/gb/rss/customerreviews/page=1/id=1470373330/sortby=mostrecent/json"
+                  "url": "https://itunes.apple.com/gb/rss/customerreviews/page=1/id=1470373330/sortby=mostrecent/json",
+                  "theme_flags": [
+                    "Billing / subscription",
+                    "Usability / access"
+                  ]
                 }
               ]
             },
@@ -5043,11 +5749,37 @@
                   "rating": 1,
                   "version": "2.10.231",
                   "snippet": "Before we can edit 3-4 pictures but now there isn’t any option for it",
-                  "url": "https://itunes.apple.com/gb/rss/customerreviews/page=1/id=1470373330/sortby=mostrecent/json"
+                  "url": "https://itunes.apple.com/gb/rss/customerreviews/page=1/id=1470373330/sortby=mostrecent/json",
+                  "theme_flags": [
+                    "Billing / subscription",
+                    "Usability / access"
+                  ]
                 }
               ]
             }
-          ]
+          ],
+          "friction": {
+            "Billing / subscription": {
+              "count": 1,
+              "rate": 0.14285714285714285
+            },
+            "Technical reliability": {
+              "count": 0,
+              "rate": 0.0
+            },
+            "Usability / access": {
+              "count": 1,
+              "rate": 0.14285714285714285
+            },
+            "Privacy / trust": {
+              "count": 0,
+              "rate": 0.0
+            },
+            "Image output quality": {
+              "count": 0,
+              "rate": 0.0
+            }
+          }
         },
         {
           "id": "1149994032",
@@ -5080,10 +5812,10 @@
             ],
             "mean": 1.0,
             "themes": {
-              "Billing / subscription": 5,
+              "Billing / subscription": 6,
               "Usability / access": 1
             },
-            "unclassified": 2,
+            "unclassified": 1,
             "stars": {
               "1": 7,
               "2": 0,
@@ -5102,13 +5834,13 @@
             ],
             "mean": 1.56,
             "themes": {
-              "Billing / subscription": 141,
+              "Billing / subscription": 143,
               "Usability / access": 26,
               "Image output quality": 18,
               "Technical reliability": 7,
               "Privacy / trust": 1
             },
-            "unclassified": 23,
+            "unclassified": 21,
             "stars": {
               "1": 151,
               "2": 20,
@@ -5178,9 +5910,9 @@
               ],
               "mean": 1.0,
               "themes": {
-                "Billing / subscription": 1
+                "Billing / subscription": 2
               },
-              "unclassified": 1,
+              "unclassified": 0,
               "stars": {
                 "1": 2,
                 "2": 0,
@@ -5238,7 +5970,7 @@
           "evidence": [
             {
               "theme": "Billing / subscription",
-              "matched_count": 5,
+              "matched_count": 6,
               "reviews": [
                 {
                   "review_id": "c186357441d65b456e4b",
@@ -5246,7 +5978,10 @@
                   "rating": 1,
                   "version": "26.41",
                   "snippet": "Subscription payment still came out for two months despite cancelling through Apple subscription within minutes of downloading. Two payments of…",
-                  "url": "https://itunes.apple.com/gb/rss/customerreviews/page=1/id=1149994032/sortby=mostrecent/json"
+                  "url": "https://itunes.apple.com/gb/rss/customerreviews/page=1/id=1149994032/sortby=mostrecent/json",
+                  "theme_flags": [
+                    "Billing / subscription"
+                  ]
                 },
                 {
                   "review_id": "996dae72a87c0da93fae",
@@ -5254,7 +5989,11 @@
                   "rating": 1,
                   "version": "26.40",
                   "snippet": "Take care when cancelling in free trial-I had following their guidelines but was still debited. I have been arguing (by…",
-                  "url": "https://itunes.apple.com/gb/rss/customerreviews/page=1/id=1149994032/sortby=mostrecent/json"
+                  "url": "https://itunes.apple.com/gb/rss/customerreviews/page=1/id=1149994032/sortby=mostrecent/json",
+                  "theme_flags": [
+                    "Billing / subscription",
+                    "Usability / access"
+                  ]
                 }
               ]
             },
@@ -5268,13 +6007,40 @@
                   "rating": 1,
                   "version": "26.40",
                   "snippet": "Take care when cancelling in free trial-I had following their guidelines but was still debited. I have been arguing (by…",
-                  "url": "https://itunes.apple.com/gb/rss/customerreviews/page=1/id=1149994032/sortby=mostrecent/json"
+                  "url": "https://itunes.apple.com/gb/rss/customerreviews/page=1/id=1149994032/sortby=mostrecent/json",
+                  "theme_flags": [
+                    "Billing / subscription",
+                    "Usability / access"
+                  ]
                 }
               ]
             }
-          ]
+          ],
+          "friction": {
+            "Billing / subscription": {
+              "count": 6,
+              "rate": 0.8571428571428571
+            },
+            "Technical reliability": {
+              "count": 0,
+              "rate": 0.0
+            },
+            "Usability / access": {
+              "count": 1,
+              "rate": 0.14285714285714285
+            },
+            "Privacy / trust": {
+              "count": 0,
+              "rate": 0.0
+            },
+            "Image output quality": {
+              "count": 0,
+              "rate": 0.0
+            }
+          }
         }
-      ]
+      ],
+      "diagnostics": null
     },
     {
       "vertical": "Storage utilities",
@@ -5319,11 +6085,11 @@
             "themes": {
               "Technical reliability": 4,
               "Cleaning effectiveness": 9,
-              "Billing / subscription": 28,
+              "Billing / subscription": 29,
               "Usability / access": 4,
               "Privacy / trust": 1
             },
-            "unclassified": 11,
+            "unclassified": 10,
             "stars": {
               "1": 41,
               "2": 3,
@@ -5344,11 +6110,11 @@
             "themes": {
               "Technical reliability": 7,
               "Cleaning effectiveness": 29,
-              "Billing / subscription": 59,
+              "Billing / subscription": 60,
               "Usability / access": 5,
               "Privacy / trust": 3
             },
-            "unclassified": 21,
+            "unclassified": 20,
             "stars": {
               "1": 84,
               "2": 10,
@@ -5512,11 +6278,11 @@
               "mean": 2.824561403508772,
               "themes": {
                 "Cleaning effectiveness": 7,
-                "Billing / subscription": 18,
+                "Billing / subscription": 19,
                 "Usability / access": 3,
                 "Technical reliability": 1
               },
-              "unclassified": 9,
+              "unclassified": 8,
               "stars": {
                 "1": 29,
                 "2": 1,
@@ -5577,7 +6343,7 @@
           "evidence": [
             {
               "theme": "Billing / subscription",
-              "matched_count": 28,
+              "matched_count": 29,
               "reviews": [
                 {
                   "review_id": "10b375d1d58d8259b2b1",
@@ -5585,7 +6351,11 @@
                   "rating": 1,
                   "version": "6.28.0",
                   "snippet": "States free. Not exactly honest. Yes free to download. Then have to set up regular weekly payment before being able…",
-                  "url": "https://itunes.apple.com/gb/rss/customerreviews/page=1/id=1510944943/sortby=mostrecent/json"
+                  "url": "https://itunes.apple.com/gb/rss/customerreviews/page=1/id=1510944943/sortby=mostrecent/json",
+                  "theme_flags": [
+                    "Billing / subscription",
+                    "Usability / access"
+                  ]
                 },
                 {
                   "review_id": "2e4f0b9a40d80bb659df",
@@ -5593,7 +6363,11 @@
                   "rating": 1,
                   "version": "6.28.0",
                   "snippet": "It’s a waste of time I had fourteen thousand emails cleanup said they were deleted as soon as I cancelled…",
-                  "url": "https://itunes.apple.com/gb/rss/customerreviews/page=1/id=1510944943/sortby=mostrecent/json"
+                  "url": "https://itunes.apple.com/gb/rss/customerreviews/page=1/id=1510944943/sortby=mostrecent/json",
+                  "theme_flags": [
+                    "Billing / subscription",
+                    "Cleaning effectiveness"
+                  ]
                 }
               ]
             },
@@ -5607,7 +6381,10 @@
                   "rating": 1,
                   "version": "6.28.0",
                   "snippet": "I am now going through all my recently deleted photos and videos to recover them! This is a mallet to…",
-                  "url": "https://itunes.apple.com/gb/rss/customerreviews/page=1/id=1510944943/sortby=mostrecent/json"
+                  "url": "https://itunes.apple.com/gb/rss/customerreviews/page=1/id=1510944943/sortby=mostrecent/json",
+                  "theme_flags": [
+                    "Cleaning effectiveness"
+                  ]
                 },
                 {
                   "review_id": "2e4f0b9a40d80bb659df",
@@ -5615,7 +6392,11 @@
                   "rating": 1,
                   "version": "6.28.0",
                   "snippet": "It’s a waste of time I had fourteen thousand emails cleanup said they were deleted as soon as I cancelled…",
-                  "url": "https://itunes.apple.com/gb/rss/customerreviews/page=1/id=1510944943/sortby=mostrecent/json"
+                  "url": "https://itunes.apple.com/gb/rss/customerreviews/page=1/id=1510944943/sortby=mostrecent/json",
+                  "theme_flags": [
+                    "Billing / subscription",
+                    "Cleaning effectiveness"
+                  ]
                 }
               ]
             },
@@ -5629,7 +6410,10 @@
                   "rating": 2,
                   "version": "6.29.0",
                   "snippet": "The app keeps crashing, impossible to use it",
-                  "url": "https://itunes.apple.com/gb/rss/customerreviews/page=1/id=1510944943/sortby=mostrecent/json"
+                  "url": "https://itunes.apple.com/gb/rss/customerreviews/page=1/id=1510944943/sortby=mostrecent/json",
+                  "theme_flags": [
+                    "Technical reliability"
+                  ]
                 },
                 {
                   "review_id": "d24d36af12c33b3b1402",
@@ -5637,7 +6421,11 @@
                   "rating": 1,
                   "version": "6.28.0",
                   "snippet": "After 10 minutes waiting I had to shut down the app as the deletion of 2 videos (as a test)…",
-                  "url": "https://itunes.apple.com/gb/rss/customerreviews/page=1/id=1510944943/sortby=mostrecent/json"
+                  "url": "https://itunes.apple.com/gb/rss/customerreviews/page=1/id=1510944943/sortby=mostrecent/json",
+                  "theme_flags": [
+                    "Technical reliability",
+                    "Cleaning effectiveness"
+                  ]
                 }
               ]
             },
@@ -5651,7 +6439,11 @@
                   "rating": 1,
                   "version": "6.28.0",
                   "snippet": "States free. Not exactly honest. Yes free to download. Then have to set up regular weekly payment before being able…",
-                  "url": "https://itunes.apple.com/gb/rss/customerreviews/page=1/id=1510944943/sortby=mostrecent/json"
+                  "url": "https://itunes.apple.com/gb/rss/customerreviews/page=1/id=1510944943/sortby=mostrecent/json",
+                  "theme_flags": [
+                    "Billing / subscription",
+                    "Usability / access"
+                  ]
                 },
                 {
                   "review_id": "fc34403a31c537228778",
@@ -5659,7 +6451,11 @@
                   "rating": 1,
                   "version": "6.28.0",
                   "snippet": "Started trial and took money from my account. Apple said it is not viable for refund.",
-                  "url": "https://itunes.apple.com/gb/rss/customerreviews/page=1/id=1510944943/sortby=mostrecent/json"
+                  "url": "https://itunes.apple.com/gb/rss/customerreviews/page=1/id=1510944943/sortby=mostrecent/json",
+                  "theme_flags": [
+                    "Billing / subscription",
+                    "Usability / access"
+                  ]
                 }
               ]
             },
@@ -5673,11 +6469,38 @@
                   "rating": 1,
                   "version": "6.27.0",
                   "snippet": "I am very disappointed with this app. After the free trial ended, I was charged £9.99 every week. I did…",
-                  "url": "https://itunes.apple.com/gb/rss/customerreviews/page=2/id=1510944943/sortby=mostrecent/json"
+                  "url": "https://itunes.apple.com/gb/rss/customerreviews/page=2/id=1510944943/sortby=mostrecent/json",
+                  "theme_flags": [
+                    "Billing / subscription",
+                    "Usability / access",
+                    "Privacy / trust"
+                  ]
                 }
               ]
             }
-          ]
+          ],
+          "friction": {
+            "Billing / subscription": {
+              "count": 29,
+              "rate": 0.34523809523809523
+            },
+            "Technical reliability": {
+              "count": 4,
+              "rate": 0.047619047619047616
+            },
+            "Usability / access": {
+              "count": 4,
+              "rate": 0.047619047619047616
+            },
+            "Privacy / trust": {
+              "count": 1,
+              "rate": 0.011904761904761904
+            },
+            "Cleaning effectiveness": {
+              "count": 9,
+              "rate": 0.10714285714285714
+            }
+          }
         },
         {
           "id": "1194582243",
@@ -5910,7 +6733,10 @@
                   "rating": 1,
                   "version": "5.37",
                   "snippet": "Makes you believe you have a 7 day trial and then locks you into 12 months at £15 with no…",
-                  "url": "https://itunes.apple.com/gb/rss/customerreviews/page=1/id=1194582243/sortby=mostrecent/json"
+                  "url": "https://itunes.apple.com/gb/rss/customerreviews/page=1/id=1194582243/sortby=mostrecent/json",
+                  "theme_flags": [
+                    "Billing / subscription"
+                  ]
                 },
                 {
                   "review_id": "7d259340fa788531899e",
@@ -5918,7 +6744,11 @@
                   "rating": 1,
                   "version": "5.37",
                   "snippet": "Thought I was signing up for a 7 day trial and they lock you in to a 12 month plan…",
-                  "url": "https://itunes.apple.com/gb/rss/customerreviews/page=1/id=1194582243/sortby=mostrecent/json"
+                  "url": "https://itunes.apple.com/gb/rss/customerreviews/page=1/id=1194582243/sortby=mostrecent/json",
+                  "theme_flags": [
+                    "Billing / subscription",
+                    "Technical reliability"
+                  ]
                 }
               ]
             },
@@ -5932,7 +6762,11 @@
                   "rating": 1,
                   "version": "5.37",
                   "snippet": "Said free 7 day trial then signed me up for 12 months with no way of cancelling keep well clear.…",
-                  "url": "https://itunes.apple.com/gb/rss/customerreviews/page=1/id=1194582243/sortby=mostrecent/json"
+                  "url": "https://itunes.apple.com/gb/rss/customerreviews/page=1/id=1194582243/sortby=mostrecent/json",
+                  "theme_flags": [
+                    "Billing / subscription",
+                    "Cleaning effectiveness"
+                  ]
                 },
                 {
                   "review_id": "630e88cdfc7426fb2b62",
@@ -5940,7 +6774,11 @@
                   "rating": 1,
                   "version": "5.36",
                   "snippet": "Creates the illusion that you NEED to pay to use the app upon starting up, there is a very tiny…",
-                  "url": "https://itunes.apple.com/gb/rss/customerreviews/page=1/id=1194582243/sortby=mostrecent/json"
+                  "url": "https://itunes.apple.com/gb/rss/customerreviews/page=1/id=1194582243/sortby=mostrecent/json",
+                  "theme_flags": [
+                    "Billing / subscription",
+                    "Cleaning effectiveness"
+                  ]
                 }
               ]
             },
@@ -5954,11 +6792,37 @@
                   "rating": 1,
                   "version": "5.37",
                   "snippet": "Thought I was signing up for a 7 day trial and they lock you in to a 12 month plan…",
-                  "url": "https://itunes.apple.com/gb/rss/customerreviews/page=1/id=1194582243/sortby=mostrecent/json"
+                  "url": "https://itunes.apple.com/gb/rss/customerreviews/page=1/id=1194582243/sortby=mostrecent/json",
+                  "theme_flags": [
+                    "Billing / subscription",
+                    "Technical reliability"
+                  ]
                 }
               ]
             }
-          ]
+          ],
+          "friction": {
+            "Billing / subscription": {
+              "count": 6,
+              "rate": 0.14285714285714285
+            },
+            "Technical reliability": {
+              "count": 1,
+              "rate": 0.023809523809523808
+            },
+            "Usability / access": {
+              "count": 0,
+              "rate": 0.0
+            },
+            "Privacy / trust": {
+              "count": 0,
+              "rate": 0.0
+            },
+            "Cleaning effectiveness": {
+              "count": 2,
+              "rate": 0.047619047619047616
+            }
+          }
         },
         {
           "id": "1666645584",
@@ -6218,7 +7082,11 @@
                   "rating": 1,
                   "version": "3.7",
                   "snippet": "£6.99 a month I think if you download this - not sure how to get out of it now??? Proceed…",
-                  "url": "https://itunes.apple.com/gb/rss/customerreviews/page=1/id=1666645584/sortby=mostrecent/json"
+                  "url": "https://itunes.apple.com/gb/rss/customerreviews/page=1/id=1666645584/sortby=mostrecent/json",
+                  "theme_flags": [
+                    "Cleaning effectiveness",
+                    "Billing / subscription"
+                  ]
                 },
                 {
                   "review_id": "4fed5ba3f7350e24a8b8",
@@ -6226,7 +7094,11 @@
                   "rating": 1,
                   "version": "3.6",
                   "snippet": "I wanted to delete all photos off the device because doing it through finder doesn’t work. More undocumented features from…",
-                  "url": "https://itunes.apple.com/gb/rss/customerreviews/page=1/id=1666645584/sortby=mostrecent/json"
+                  "url": "https://itunes.apple.com/gb/rss/customerreviews/page=1/id=1666645584/sortby=mostrecent/json",
+                  "theme_flags": [
+                    "Technical reliability",
+                    "Cleaning effectiveness"
+                  ]
                 }
               ]
             },
@@ -6240,7 +7112,11 @@
                   "rating": 1,
                   "version": "3.7",
                   "snippet": "£6.99 a month I think if you download this - not sure how to get out of it now??? Proceed…",
-                  "url": "https://itunes.apple.com/gb/rss/customerreviews/page=1/id=1666645584/sortby=mostrecent/json"
+                  "url": "https://itunes.apple.com/gb/rss/customerreviews/page=1/id=1666645584/sortby=mostrecent/json",
+                  "theme_flags": [
+                    "Cleaning effectiveness",
+                    "Billing / subscription"
+                  ]
                 }
               ]
             },
@@ -6254,11 +7130,37 @@
                   "rating": 1,
                   "version": "3.6",
                   "snippet": "I wanted to delete all photos off the device because doing it through finder doesn’t work. More undocumented features from…",
-                  "url": "https://itunes.apple.com/gb/rss/customerreviews/page=1/id=1666645584/sortby=mostrecent/json"
+                  "url": "https://itunes.apple.com/gb/rss/customerreviews/page=1/id=1666645584/sortby=mostrecent/json",
+                  "theme_flags": [
+                    "Technical reliability",
+                    "Cleaning effectiveness"
+                  ]
                 }
               ]
             }
-          ]
+          ],
+          "friction": {
+            "Billing / subscription": {
+              "count": 1,
+              "rate": 0.014084507042253521
+            },
+            "Technical reliability": {
+              "count": 1,
+              "rate": 0.014084507042253521
+            },
+            "Usability / access": {
+              "count": 0,
+              "rate": 0.0
+            },
+            "Privacy / trust": {
+              "count": 0,
+              "rate": 0.0
+            },
+            "Cleaning effectiveness": {
+              "count": 2,
+              "rate": 0.028169014084507043
+            }
+          }
         },
         {
           "id": "1583884012",
@@ -6555,7 +7457,11 @@
                   "rating": 1,
                   "version": "3.5.10",
                   "snippet": "I’ve had this app for years and before you could go through so many pictures, there would be a few…",
-                  "url": "https://itunes.apple.com/gb/rss/customerreviews/page=1/id=1583884012/sortby=mostrecent/json"
+                  "url": "https://itunes.apple.com/gb/rss/customerreviews/page=1/id=1583884012/sortby=mostrecent/json",
+                  "theme_flags": [
+                    "Billing / subscription",
+                    "Cleaning effectiveness"
+                  ]
                 },
                 {
                   "review_id": "313acd7dc5a85f71f74e",
@@ -6563,7 +7469,11 @@
                   "rating": 1,
                   "version": "3.5.8",
                   "snippet": "i’ve had this app for years, put countless friends and family onto it to bcs it was so convenient and…",
-                  "url": "https://itunes.apple.com/gb/rss/customerreviews/page=1/id=1583884012/sortby=mostrecent/json"
+                  "url": "https://itunes.apple.com/gb/rss/customerreviews/page=1/id=1583884012/sortby=mostrecent/json",
+                  "theme_flags": [
+                    "Technical reliability",
+                    "Cleaning effectiveness"
+                  ]
                 }
               ]
             },
@@ -6577,7 +7487,11 @@
                   "rating": 1,
                   "version": "3.5.10",
                   "snippet": "I’ve had this app for years and before you could go through so many pictures, there would be a few…",
-                  "url": "https://itunes.apple.com/gb/rss/customerreviews/page=1/id=1583884012/sortby=mostrecent/json"
+                  "url": "https://itunes.apple.com/gb/rss/customerreviews/page=1/id=1583884012/sortby=mostrecent/json",
+                  "theme_flags": [
+                    "Billing / subscription",
+                    "Cleaning effectiveness"
+                  ]
                 },
                 {
                   "review_id": "9d66c1d533ef212ae97c",
@@ -6585,7 +7499,11 @@
                   "rating": 1,
                   "version": "3.2.45",
                   "snippet": "I am really annoyed how you have to pay to delete photos it’s ridiculous! It should be for free! I…",
-                  "url": "https://itunes.apple.com/gb/rss/customerreviews/page=1/id=1583884012/sortby=mostrecent/json"
+                  "url": "https://itunes.apple.com/gb/rss/customerreviews/page=1/id=1583884012/sortby=mostrecent/json",
+                  "theme_flags": [
+                    "Billing / subscription",
+                    "Cleaning effectiveness"
+                  ]
                 }
               ]
             },
@@ -6599,7 +7517,11 @@
                   "rating": 1,
                   "version": "3.5.8",
                   "snippet": "i’ve had this app for years, put countless friends and family onto it to bcs it was so convenient and…",
-                  "url": "https://itunes.apple.com/gb/rss/customerreviews/page=1/id=1583884012/sortby=mostrecent/json"
+                  "url": "https://itunes.apple.com/gb/rss/customerreviews/page=1/id=1583884012/sortby=mostrecent/json",
+                  "theme_flags": [
+                    "Technical reliability",
+                    "Cleaning effectiveness"
+                  ]
                 }
               ]
             },
@@ -6613,7 +7535,12 @@
                   "rating": 1,
                   "version": "3.5.5",
                   "snippet": "While downloading the app itself is free, every function within the app requires a subscription. Why not put the price…",
-                  "url": "https://itunes.apple.com/gb/rss/customerreviews/page=1/id=1583884012/sortby=mostrecent/json"
+                  "url": "https://itunes.apple.com/gb/rss/customerreviews/page=1/id=1583884012/sortby=mostrecent/json",
+                  "theme_flags": [
+                    "Billing / subscription",
+                    "Usability / access",
+                    "Privacy / trust"
+                  ]
                 }
               ]
             },
@@ -6627,13 +7554,60 @@
                   "rating": 1,
                   "version": "3.5.5",
                   "snippet": "While downloading the app itself is free, every function within the app requires a subscription. Why not put the price…",
-                  "url": "https://itunes.apple.com/gb/rss/customerreviews/page=1/id=1583884012/sortby=mostrecent/json"
+                  "url": "https://itunes.apple.com/gb/rss/customerreviews/page=1/id=1583884012/sortby=mostrecent/json",
+                  "theme_flags": [
+                    "Billing / subscription",
+                    "Usability / access",
+                    "Privacy / trust"
+                  ]
                 }
               ]
             }
-          ]
+          ],
+          "friction": {
+            "Billing / subscription": {
+              "count": 4,
+              "rate": 0.16666666666666666
+            },
+            "Technical reliability": {
+              "count": 1,
+              "rate": 0.041666666666666664
+            },
+            "Usability / access": {
+              "count": 1,
+              "rate": 0.041666666666666664
+            },
+            "Privacy / trust": {
+              "count": 1,
+              "rate": 0.041666666666666664
+            },
+            "Cleaning effectiveness": {
+              "count": 5,
+              "rate": 0.20833333333333334
+            }
+          }
         }
-      ]
+      ],
+      "diagnostics": {
+        "gap_bounds": [
+          0.003322945685855172,
+          0.5539081618652165
+        ],
+        "leave_one_out": [
+          {
+            "excluded": "Cleaner Kit",
+            "gap": 0.30139168343393696
+          },
+          {
+            "excluded": "Clever Cleaner",
+            "gap": 0.22023809523809523
+          },
+          {
+            "excluded": "Swipewipe",
+            "gap": 0.4144869215291751
+          }
+        ]
+      }
     },
     {
       "vertical": "Language learning",
@@ -6680,9 +7654,9 @@
             "mean": 4.632034632034632,
             "themes": {
               "Tutor / speech quality": 1,
-              "Billing / subscription": 6
+              "Billing / subscription": 7
             },
-            "unclassified": 9,
+            "unclassified": 8,
             "stars": {
               "1": 11,
               "2": 5,
@@ -6702,9 +7676,9 @@
             "mean": 4.4875,
             "themes": {
               "Tutor / speech quality": 4,
-              "Billing / subscription": 18
+              "Billing / subscription": 20
             },
-            "unclassified": 19,
+            "unclassified": 17,
             "stars": {
               "1": 31,
               "2": 10,
@@ -6867,9 +7841,9 @@
               ],
               "mean": 4.620689655172414,
               "themes": {
-                "Billing / subscription": 4
+                "Billing / subscription": 5
               },
-              "unclassified": 8,
+              "unclassified": 7,
               "stars": {
                 "1": 9,
                 "2": 3,
@@ -6947,7 +7921,7 @@
           "evidence": [
             {
               "theme": "Billing / subscription",
-              "matched_count": 6,
+              "matched_count": 7,
               "reviews": [
                 {
                   "review_id": "c577a363b0a6ac56b232",
@@ -6956,6 +7930,9 @@
                   "version": "4.4.0",
                   "snippet": "Totally different saying from the ad. Want to try but toooo expensive tho. Bummer",
                   "url": "https://itunes.apple.com/us/rss/customerreviews/page=1/id=6478287397/sortby=mostrecent/json",
+                  "theme_flags": [
+                    "Billing / subscription"
+                  ],
                   "country": "us"
                 },
                 {
@@ -6965,6 +7942,9 @@
                   "version": "4.3.0",
                   "snippet": "If it’s free, it should be free",
                   "url": "https://itunes.apple.com/us/rss/customerreviews/page=2/id=6478287397/sortby=mostrecent/json",
+                  "theme_flags": [
+                    "Billing / subscription"
+                  ],
                   "country": "us"
                 },
                 {
@@ -6974,6 +7954,9 @@
                   "version": "4.3.0",
                   "snippet": "Unable to unsubscribe with all different way emailed the developer company, no response keeps trying to charge me !!!",
                   "url": "https://itunes.apple.com/gb/rss/customerreviews/page=1/id=6478287397/sortby=mostrecent/json",
+                  "theme_flags": [
+                    "Billing / subscription"
+                  ],
                   "country": "gb"
                 },
                 {
@@ -6983,6 +7966,9 @@
                   "version": "4.2.3",
                   "snippet": "They say it’s free, but it’s not free. I just tried it for one minute and I needed to pay…",
                   "url": "https://itunes.apple.com/gb/rss/customerreviews/page=1/id=6478287397/sortby=mostrecent/json",
+                  "theme_flags": [
+                    "Billing / subscription"
+                  ],
                   "country": "gb"
                 }
               ]
@@ -6998,6 +7984,9 @@
                   "version": "4.4.0",
                   "snippet": "I literally just hold the recording button without saying a word and they congratulate me on a great job, claiming…",
                   "url": "https://itunes.apple.com/us/rss/customerreviews/page=1/id=6478287397/sortby=mostrecent/json",
+                  "theme_flags": [
+                    "Tutor / speech quality"
+                  ],
                   "country": "us"
                 }
               ]
@@ -7024,9 +8013,9 @@
                 "mean": 4.6353591160221,
                 "themes": {
                   "Tutor / speech quality": 1,
-                  "Billing / subscription": 4
+                  "Billing / subscription": 5
                 },
-                "unclassified": 8,
+                "unclassified": 7,
                 "stars": {
                   "1": 8,
                   "2": 5,
@@ -7046,9 +8035,9 @@
                 "mean": 4.645,
                 "themes": {
                   "Tutor / speech quality": 1,
-                  "Billing / subscription": 4
+                  "Billing / subscription": 5
                 },
-                "unclassified": 9,
+                "unclassified": 8,
                 "stars": {
                   "1": 9,
                   "2": 5,
@@ -7107,10 +8096,10 @@
                 ],
                 "mean": 4.33,
                 "themes": {
-                  "Billing / subscription": 14,
+                  "Billing / subscription": 15,
                   "Tutor / speech quality": 3
                 },
-                "unclassified": 10,
+                "unclassified": 9,
                 "stars": {
                   "1": 22,
                   "2": 5,
@@ -7136,7 +8125,29 @@
               "coverage_end": "2026-12-16",
               "fetch_complete": true
             }
-          ]
+          ],
+          "friction": {
+            "Billing / subscription": {
+              "count": 7,
+              "rate": 0.030303030303030304
+            },
+            "Technical reliability": {
+              "count": 0,
+              "rate": 0.0
+            },
+            "Usability / access": {
+              "count": 0,
+              "rate": 0.0
+            },
+            "Privacy / trust": {
+              "count": 0,
+              "rate": 0.0
+            },
+            "Tutor / speech quality": {
+              "count": 1,
+              "rate": 0.004329004329004329
+            }
+          }
         },
         {
           "id": "1624701477",
@@ -7181,13 +8192,13 @@
             ],
             "mean": 2.675,
             "themes": {
-              "Billing / subscription": 116,
+              "Billing / subscription": 117,
               "Tutor / speech quality": 49,
               "Technical reliability": 36,
               "Usability / access": 27,
               "Privacy / trust": 7
             },
-            "unclassified": 65,
+            "unclassified": 64,
             "stars": {
               "1": 180,
               "2": 48,
@@ -7285,10 +8296,10 @@
               ],
               "mean": 3.0,
               "themes": {
-                "Billing / subscription": 1,
+                "Billing / subscription": 2,
                 "Privacy / trust": 1
               },
-              "unclassified": 6,
+              "unclassified": 5,
               "stars": {
                 "1": 6,
                 "2": 2,
@@ -7381,6 +8392,9 @@
                   "version": "4.49.0",
                   "snippet": "I like it so far I do, but they don’t have a single month payment option so each payment has…",
                   "url": "https://itunes.apple.com/us/rss/customerreviews/page=1/id=1624701477/sortby=mostrecent/json",
+                  "theme_flags": [
+                    "Billing / subscription"
+                  ],
                   "country": "us"
                 },
                 {
@@ -7390,6 +8404,9 @@
                   "version": "4.49.0",
                   "snippet": "It was extremely difficult to cancel my subscription.",
                   "url": "https://itunes.apple.com/us/rss/customerreviews/page=1/id=1624701477/sortby=mostrecent/json",
+                  "theme_flags": [
+                    "Billing / subscription"
+                  ],
                   "country": "us"
                 },
                 {
@@ -7399,6 +8416,9 @@
                   "version": "4.49.0",
                   "snippet": "Multiple choice questions where every answer is correct, but it marks them as wrong because it wasn't the arbitrary answer…",
                   "url": "https://itunes.apple.com/gb/rss/customerreviews/page=1/id=1624701477/sortby=mostrecent/json",
+                  "theme_flags": [
+                    "Billing / subscription"
+                  ],
                   "country": "gb"
                 },
                 {
@@ -7408,6 +8428,9 @@
                   "version": "4.49.0",
                   "snippet": "I loved the app previously, but the last few updates have caused nightmares. Every time I try to go back…",
                   "url": "https://itunes.apple.com/gb/rss/customerreviews/page=1/id=1624701477/sortby=mostrecent/json",
+                  "theme_flags": [
+                    "Billing / subscription"
+                  ],
                   "country": "gb"
                 }
               ]
@@ -7423,6 +8446,9 @@
                   "version": "4.49.0",
                   "snippet": "★☆☆☆☆ — No Actual Hands-Free Conversation The commercial shows someone practicing while washing dishes, but the app still requires tapping…",
                   "url": "https://itunes.apple.com/us/rss/customerreviews/page=1/id=1624701477/sortby=mostrecent/json",
+                  "theme_flags": [
+                    "Tutor / speech quality"
+                  ],
                   "country": "us"
                 },
                 {
@@ -7432,6 +8458,9 @@
                   "version": "4.48.0",
                   "snippet": "The animation of the AI speaker illustrates just how bad the Uncanny Valley can be. It is very annoying. When…",
                   "url": "https://itunes.apple.com/us/rss/customerreviews/page=1/id=1624701477/sortby=mostrecent/json",
+                  "theme_flags": [
+                    "Tutor / speech quality"
+                  ],
                   "country": "us"
                 },
                 {
@@ -7441,6 +8470,10 @@
                   "version": "4.49.0",
                   "snippet": "It has an excellent premise and isn’t entirely faulty however their voice recognition to transcription function is overwhelmingly subpar. It…",
                   "url": "https://itunes.apple.com/gb/rss/customerreviews/page=1/id=1624701477/sortby=mostrecent/json",
+                  "theme_flags": [
+                    "Technical reliability",
+                    "Tutor / speech quality"
+                  ],
                   "country": "gb"
                 }
               ]
@@ -7456,6 +8489,10 @@
                   "version": "4.48.0",
                   "snippet": "The pronunciation is great, it’s great to hear natural sounding Japanese that can evolve quickly as the conversation unfolds. However…",
                   "url": "https://itunes.apple.com/us/rss/customerreviews/page=1/id=1624701477/sortby=mostrecent/json",
+                  "theme_flags": [
+                    "Technical reliability",
+                    "Tutor / speech quality"
+                  ],
                   "country": "us"
                 },
                 {
@@ -7465,6 +8502,10 @@
                   "version": "4.49.0",
                   "snippet": "It has an excellent premise and isn’t entirely faulty however their voice recognition to transcription function is overwhelmingly subpar. It…",
                   "url": "https://itunes.apple.com/gb/rss/customerreviews/page=1/id=1624701477/sortby=mostrecent/json",
+                  "theme_flags": [
+                    "Technical reliability",
+                    "Tutor / speech quality"
+                  ],
                   "country": "gb"
                 }
               ]
@@ -7480,6 +8521,9 @@
                   "version": "4.48.0",
                   "snippet": "Poorly designed workflow and user interface",
                   "url": "https://itunes.apple.com/us/rss/customerreviews/page=1/id=1624701477/sortby=mostrecent/json",
+                  "theme_flags": [
+                    "Usability / access"
+                  ],
                   "country": "us"
                 }
               ]
@@ -7529,13 +8573,13 @@
                 ],
                 "mean": 2.7,
                 "themes": {
-                  "Billing / subscription": 54,
+                  "Billing / subscription": 55,
                   "Tutor / speech quality": 25,
                   "Technical reliability": 17,
                   "Usability / access": 13,
                   "Privacy / trust": 4
                 },
-                "unclassified": 33,
+                "unclassified": 32,
                 "stars": {
                   "1": 87,
                   "2": 25,
@@ -7628,7 +8672,29 @@
               "coverage_end": "2026-12-16",
               "fetch_complete": true
             }
-          ]
+          ],
+          "friction": {
+            "Billing / subscription": {
+              "count": 6,
+              "rate": 0.21185064935064934
+            },
+            "Technical reliability": {
+              "count": 2,
+              "rate": 0.07061688311688312
+            },
+            "Usability / access": {
+              "count": 1,
+              "rate": 0.04897186147186147
+            },
+            "Privacy / trust": {
+              "count": 0,
+              "rate": 0.0
+            },
+            "Tutor / speech quality": {
+              "count": 5,
+              "rate": 0.21753246753246752
+            }
+          }
         },
         {
           "id": "1286609883",
@@ -7850,6 +8916,10 @@
                   "version": "4.78.0",
                   "snippet": "After the first unit the vocab tab circle has stopped filling up and updating that I’ve completed a lesson. I’ve…",
                   "url": "https://itunes.apple.com/us/rss/customerreviews/page=1/id=1286609883/sortby=mostrecent/json",
+                  "theme_flags": [
+                    "Billing / subscription",
+                    "Technical reliability"
+                  ],
                   "country": "us"
                 }
               ]
@@ -7865,6 +8935,10 @@
                   "version": "4.78.0",
                   "snippet": "After the first unit the vocab tab circle has stopped filling up and updating that I’ve completed a lesson. I’ve…",
                   "url": "https://itunes.apple.com/us/rss/customerreviews/page=1/id=1286609883/sortby=mostrecent/json",
+                  "theme_flags": [
+                    "Billing / subscription",
+                    "Technical reliability"
+                  ],
                   "country": "us"
                 }
               ]
@@ -7880,6 +8954,9 @@
                   "version": "4.78.0",
                   "snippet": "i used to use this app a while back while i was living abroad in italy. it was effective and…",
                   "url": "https://itunes.apple.com/us/rss/customerreviews/page=1/id=1286609883/sortby=mostrecent/json",
+                  "theme_flags": [
+                    "Tutor / speech quality"
+                  ],
                   "country": "us"
                 }
               ]
@@ -8021,7 +9098,29 @@
               "coverage_end": "2026-12-06",
               "fetch_complete": true
             }
-          ]
+          ],
+          "friction": {
+            "Billing / subscription": {
+              "count": 1,
+              "rate": 0.07835497835497836
+            },
+            "Technical reliability": {
+              "count": 1,
+              "rate": 0.07835497835497836
+            },
+            "Usability / access": {
+              "count": 0,
+              "rate": 0.0
+            },
+            "Privacy / trust": {
+              "count": 0,
+              "rate": 0.0
+            },
+            "Tutor / speech quality": {
+              "count": 1,
+              "rate": 0.07835497835497836
+            }
+          }
         },
         {
           "id": "1552708303",
@@ -8061,13 +9160,13 @@
             ],
             "mean": 4.45,
             "themes": {
-              "Billing / subscription": 17,
+              "Billing / subscription": 21,
               "Tutor / speech quality": 3,
               "Usability / access": 3,
               "Privacy / trust": 1,
               "Technical reliability": 1
             },
-            "unclassified": 17,
+            "unclassified": 13,
             "stars": {
               "1": 31,
               "2": 4,
@@ -8220,12 +9319,12 @@
                 ],
                 "mean": 4.475,
                 "themes": {
-                  "Billing / subscription": 10,
+                  "Billing / subscription": 14,
                   "Tutor / speech quality": 2,
                   "Usability / access": 3,
                   "Privacy / trust": 1
                 },
-                "unclassified": 13,
+                "unclassified": 9,
                 "stars": {
                   "1": 21,
                   "2": 3,
@@ -8312,9 +9411,114 @@
               "coverage_end": "2026-12-11",
               "fetch_complete": true
             }
-          ]
+          ],
+          "friction": {
+            "Billing / subscription": {
+              "count": 0,
+              "rate": 0.0
+            },
+            "Technical reliability": {
+              "count": 0,
+              "rate": 0.0
+            },
+            "Usability / access": {
+              "count": 0,
+              "rate": 0.0
+            },
+            "Privacy / trust": {
+              "count": 0,
+              "rate": 0.0
+            },
+            "Tutor / speech quality": {
+              "count": 0,
+              "rate": 0.0
+            }
+          }
         }
-      ]
+      ],
+      "diagnostics": null,
+      "common_window": {
+        "start": "2026-12-10",
+        "end": "2026-12-17",
+        "markets": [
+          {
+            "country": "us",
+            "members": [
+              {
+                "name": "Learna",
+                "target": true,
+                "n": 181,
+                "negative": 13,
+                "rate": 0.0718232044198895
+              },
+              {
+                "name": "Praktika",
+                "target": false,
+                "n": 16,
+                "negative": 10,
+                "rate": 0.625
+              },
+              {
+                "name": "Speak",
+                "target": false,
+                "n": 10,
+                "negative": 2,
+                "rate": 0.2
+              },
+              {
+                "name": "Loora",
+                "target": false,
+                "n": 1,
+                "negative": 0,
+                "rate": 0.0
+              }
+            ],
+            "target_rate": 0.0718232044198895,
+            "target_n": 181,
+            "sufficient": false,
+            "peer_mean": null,
+            "gap": null
+          },
+          {
+            "country": "gb",
+            "members": [
+              {
+                "name": "Learna",
+                "target": true,
+                "n": 14,
+                "negative": 1,
+                "rate": 0.07142857142857142
+              },
+              {
+                "name": "Praktika",
+                "target": false,
+                "n": 3,
+                "negative": 3,
+                "rate": 1.0
+              },
+              {
+                "name": "Speak",
+                "target": false,
+                "n": 0,
+                "negative": 0,
+                "rate": null
+              },
+              {
+                "name": "Loora",
+                "target": false,
+                "n": 1,
+                "negative": 0,
+                "rate": 0.0
+              }
+            ],
+            "target_rate": 0.07142857142857142,
+            "target_n": 14,
+            "sufficient": false,
+            "peer_mean": null,
+            "gap": null
+          }
+        ]
+      }
     },
     {
       "vertical": "AI photography",
@@ -8670,6 +9874,9 @@
                   "version": "4.2.7",
                   "snippet": "Paid , but I couldn’t use it, it never open",
                   "url": "https://itunes.apple.com/us/rss/customerreviews/page=1/id=6466298983/sortby=mostrecent/json",
+                  "theme_flags": [
+                    "Billing / subscription"
+                  ],
                   "country": "us"
                 },
                 {
@@ -8679,6 +9886,9 @@
                   "version": "4.2.7",
                   "snippet": "I never intended to subscribe. This app charged me $200 in subscription that I never knew existed.",
                   "url": "https://itunes.apple.com/us/rss/customerreviews/page=1/id=6466298983/sortby=mostrecent/json",
+                  "theme_flags": [
+                    "Billing / subscription"
+                  ],
                   "country": "us"
                 },
                 {
@@ -8688,6 +9898,10 @@
                   "version": "4.2.5",
                   "snippet": "It doesn’t look super natural but £9.99 a week price is crazy",
                   "url": "https://itunes.apple.com/gb/rss/customerreviews/page=1/id=6466298983/sortby=mostrecent/json",
+                  "theme_flags": [
+                    "Billing / subscription",
+                    "Image output quality"
+                  ],
                   "country": "gb"
                 }
               ]
@@ -8703,6 +9917,10 @@
                   "version": "4.2.7",
                   "snippet": "A SCAM DISGUISED AS AN APP. This app is a flat-out ripoff. They sell it as free or a \"trial,\"…",
                   "url": "https://itunes.apple.com/us/rss/customerreviews/page=1/id=6466298983/sortby=mostrecent/json",
+                  "theme_flags": [
+                    "Billing / subscription",
+                    "Usability / access"
+                  ],
                   "country": "us"
                 },
                 {
@@ -8712,6 +9930,10 @@
                   "version": "4.2.4",
                   "snippet": "Paying $14 a WEEK to subscribe and being cut off, saying “you’ve reached your limit, good results take time, come…",
                   "url": "https://itunes.apple.com/us/rss/customerreviews/page=2/id=6466298983/sortby=mostrecent/json",
+                  "theme_flags": [
+                    "Billing / subscription",
+                    "Usability / access"
+                  ],
                   "country": "us"
                 }
               ]
@@ -8727,6 +9949,10 @@
                   "version": "4.2.4",
                   "snippet": "I selected ten photos of me to just change my expression in a photoshoot and all of the images it…",
                   "url": "https://itunes.apple.com/us/rss/customerreviews/page=2/id=6466298983/sortby=mostrecent/json",
+                  "theme_flags": [
+                    "Billing / subscription",
+                    "Image output quality"
+                  ],
                   "country": "us"
                 },
                 {
@@ -8736,6 +9962,10 @@
                   "version": "4.2.5",
                   "snippet": "It doesn’t look super natural but £9.99 a week price is crazy",
                   "url": "https://itunes.apple.com/gb/rss/customerreviews/page=1/id=6466298983/sortby=mostrecent/json",
+                  "theme_flags": [
+                    "Billing / subscription",
+                    "Image output quality"
+                  ],
                   "country": "gb"
                 }
               ]
@@ -8751,6 +9981,9 @@
                   "version": "4.2.6",
                   "snippet": "It’s flagging every picture as n ude Help",
                   "url": "https://itunes.apple.com/us/rss/customerreviews/page=1/id=6466298983/sortby=mostrecent/json",
+                  "theme_flags": [
+                    "Technical reliability"
+                  ],
                   "country": "us"
                 }
               ]
@@ -8898,7 +10131,29 @@
               "coverage_end": "2026-12-05",
               "fetch_complete": true
             }
-          ]
+          ],
+          "friction": {
+            "Billing / subscription": {
+              "count": 13,
+              "rate": 0.14772727272727273
+            },
+            "Technical reliability": {
+              "count": 1,
+              "rate": 0.011363636363636364
+            },
+            "Usability / access": {
+              "count": 3,
+              "rate": 0.034090909090909095
+            },
+            "Privacy / trust": {
+              "count": 0,
+              "rate": 0.0
+            },
+            "Image output quality": {
+              "count": 2,
+              "rate": 0.022727272727272728
+            }
+          }
         },
         {
           "id": "1180884341",
@@ -8919,12 +10174,12 @@
             ],
             "mean": 3.3260869565217392,
             "themes": {
-              "Billing / subscription": 19,
+              "Billing / subscription": 21,
               "Image output quality": 4,
               "Usability / access": 4,
               "Technical reliability": 1
             },
-            "unclassified": 14,
+            "unclassified": 13,
             "stars": {
               "1": 28,
               "2": 10,
@@ -8943,13 +10198,13 @@
             ],
             "mean": 3.04,
             "themes": {
-              "Billing / subscription": 85,
+              "Billing / subscription": 87,
               "Image output quality": 21,
               "Usability / access": 14,
               "Technical reliability": 6,
               "Privacy / trust": 1
             },
-            "unclassified": 80,
+            "unclassified": 79,
             "stars": {
               "1": 155,
               "2": 31,
@@ -9097,12 +10352,12 @@
               ],
               "mean": 3.3380281690140845,
               "themes": {
-                "Billing / subscription": 14,
+                "Billing / subscription": 16,
                 "Image output quality": 3,
                 "Usability / access": 4,
                 "Technical reliability": 1
               },
-              "unclassified": 10,
+              "unclassified": 9,
               "stars": {
                 "1": 21,
                 "2": 8,
@@ -9160,7 +10415,7 @@
           "evidence": [
             {
               "theme": "Billing / subscription",
-              "matched_count": 19,
+              "matched_count": 21,
               "reviews": [
                 {
                   "review_id": "057f5cb422493bce1885",
@@ -9169,6 +10424,9 @@
                   "version": "27.0.0",
                   "snippet": "Since you changed the format of video editing, i will not renew my subscription.",
                   "url": "https://itunes.apple.com/us/rss/customerreviews/page=1/id=1180884341/sortby=mostrecent/json",
+                  "theme_flags": [
+                    "Billing / subscription"
+                  ],
                   "country": "us"
                 },
                 {
@@ -9178,6 +10436,10 @@
                   "version": "27.0.1",
                   "snippet": "The update made to the video editing is so awful and disappointing. I’ve loved this for years and now it…",
                   "url": "https://itunes.apple.com/us/rss/customerreviews/page=1/id=1180884341/sortby=mostrecent/json",
+                  "theme_flags": [
+                    "Billing / subscription",
+                    "Image output quality"
+                  ],
                   "country": "us"
                 }
               ]
@@ -9193,6 +10455,10 @@
                   "version": "27.0.1",
                   "snippet": "The update made to the video editing is so awful and disappointing. I’ve loved this for years and now it…",
                   "url": "https://itunes.apple.com/us/rss/customerreviews/page=1/id=1180884341/sortby=mostrecent/json",
+                  "theme_flags": [
+                    "Billing / subscription",
+                    "Image output quality"
+                  ],
                   "country": "us"
                 },
                 {
@@ -9202,6 +10468,9 @@
                   "version": "26.10.0",
                   "snippet": "When using the hair lush feature, it will fail to do the whole head of hair and will just do…",
                   "url": "https://itunes.apple.com/us/rss/customerreviews/page=1/id=1180884341/sortby=mostrecent/json",
+                  "theme_flags": [
+                    "Image output quality"
+                  ],
                   "country": "us"
                 }
               ]
@@ -9217,6 +10486,9 @@
                   "version": "26.10.0",
                   "snippet": "Not sure what happened now, but I can’t edit anything unless I give the full access to all my photos…",
                   "url": "https://itunes.apple.com/us/rss/customerreviews/page=1/id=1180884341/sortby=mostrecent/json",
+                  "theme_flags": [
+                    "Usability / access"
+                  ],
                   "country": "us"
                 },
                 {
@@ -9226,6 +10498,9 @@
                   "version": "26.10.0",
                   "snippet": "Once you provide access to photos, there is no option to remove them from the app. For example if access…",
                   "url": "https://itunes.apple.com/us/rss/customerreviews/page=2/id=1180884341/sortby=mostrecent/json",
+                  "theme_flags": [
+                    "Usability / access"
+                  ],
                   "country": "us"
                 }
               ]
@@ -9241,6 +10516,10 @@
                   "version": "26.10.0",
                   "snippet": "I liked this app a lot until it stopped working! Very disappointing considering I pay for this app as well.…",
                   "url": "https://itunes.apple.com/us/rss/customerreviews/page=2/id=1180884341/sortby=mostrecent/json",
+                  "theme_flags": [
+                    "Billing / subscription",
+                    "Technical reliability"
+                  ],
                   "country": "us"
                 }
               ]
@@ -9266,7 +10545,7 @@
                 ],
                 "mean": 3.3181818181818183,
                 "themes": {
-                  "Billing / subscription": 19,
+                  "Billing / subscription": 20,
                   "Image output quality": 4,
                   "Usability / access": 4,
                   "Technical reliability": 1
@@ -9290,7 +10569,7 @@
                 ],
                 "mean": 2.92,
                 "themes": {
-                  "Billing / subscription": 40,
+                  "Billing / subscription": 41,
                   "Image output quality": 11,
                   "Usability / access": 8,
                   "Technical reliability": 1
@@ -9332,8 +10611,10 @@
                   0.6993639475573634
                 ],
                 "mean": 3.5,
-                "themes": {},
-                "unclassified": 1,
+                "themes": {
+                  "Billing / subscription": 1
+                },
+                "unclassified": 0,
                 "stars": {
                   "1": 1,
                   "2": 0,
@@ -9352,13 +10633,13 @@
                 ],
                 "mean": 3.16,
                 "themes": {
-                  "Billing / subscription": 45,
+                  "Billing / subscription": 46,
                   "Technical reliability": 5,
                   "Usability / access": 6,
                   "Image output quality": 10,
                   "Privacy / trust": 1
                 },
-                "unclassified": 29,
+                "unclassified": 28,
                 "stars": {
                   "1": 73,
                   "2": 12,
@@ -9384,7 +10665,29 @@
               "coverage_end": "2026-12-01",
               "fetch_complete": true
             }
-          ]
+          ],
+          "friction": {
+            "Billing / subscription": {
+              "count": 21,
+              "rate": 0.22830578512396696
+            },
+            "Technical reliability": {
+              "count": 1,
+              "rate": 0.01084710743801653
+            },
+            "Usability / access": {
+              "count": 4,
+              "rate": 0.04338842975206612
+            },
+            "Privacy / trust": {
+              "count": 0,
+              "rate": 0.0
+            },
+            "Image output quality": {
+              "count": 4,
+              "rate": 0.04338842975206612
+            }
+          }
         },
         {
           "id": "1470373330",
@@ -9835,6 +11138,9 @@
                   "version": "2.10.232",
                   "snippet": "Doesn’t deliver like you would want to be charging for it",
                   "url": "https://itunes.apple.com/us/rss/customerreviews/page=1/id=1470373330/sortby=mostrecent/json",
+                  "theme_flags": [
+                    "Billing / subscription"
+                  ],
                   "country": "us"
                 },
                 {
@@ -9844,6 +11150,9 @@
                   "version": "2.10.231",
                   "snippet": "Had to watch a total of 6 minutes of advertising just to use the app for 20 seconds . That…",
                   "url": "https://itunes.apple.com/us/rss/customerreviews/page=1/id=1470373330/sortby=mostrecent/json",
+                  "theme_flags": [
+                    "Billing / subscription"
+                  ],
                   "country": "us"
                 },
                 {
@@ -9853,6 +11162,10 @@
                   "version": "2.10.231",
                   "snippet": "Before we can edit 3-4 pictures but now there isn’t any option for it",
                   "url": "https://itunes.apple.com/gb/rss/customerreviews/page=1/id=1470373330/sortby=mostrecent/json",
+                  "theme_flags": [
+                    "Billing / subscription",
+                    "Usability / access"
+                  ],
                   "country": "gb"
                 }
               ]
@@ -9868,6 +11181,9 @@
                   "version": "2.10.231",
                   "snippet": "The only thing I can seem to do with this app is make the item sharper and nicer because I…",
                   "url": "https://itunes.apple.com/us/rss/customerreviews/page=1/id=1470373330/sortby=mostrecent/json",
+                  "theme_flags": [
+                    "Usability / access"
+                  ],
                   "country": "us"
                 },
                 {
@@ -9877,6 +11193,11 @@
                   "version": "2.10.228",
                   "snippet": "App is ridiculously expensive for the lack of quality features. I download the app again and can’t even click continue…",
                   "url": "https://itunes.apple.com/us/rss/customerreviews/page=2/id=1470373330/sortby=mostrecent/json",
+                  "theme_flags": [
+                    "Billing / subscription",
+                    "Usability / access",
+                    "Image output quality"
+                  ],
                   "country": "us"
                 },
                 {
@@ -9886,6 +11207,10 @@
                   "version": "2.10.231",
                   "snippet": "Before we can edit 3-4 pictures but now there isn’t any option for it",
                   "url": "https://itunes.apple.com/gb/rss/customerreviews/page=1/id=1470373330/sortby=mostrecent/json",
+                  "theme_flags": [
+                    "Billing / subscription",
+                    "Usability / access"
+                  ],
                   "country": "gb"
                 }
               ]
@@ -9901,6 +11226,10 @@
                   "version": "2.10.228",
                   "snippet": "Crashing & not free at all .",
                   "url": "https://itunes.apple.com/us/rss/customerreviews/page=2/id=1470373330/sortby=mostrecent/json",
+                  "theme_flags": [
+                    "Billing / subscription",
+                    "Technical reliability"
+                  ],
                   "country": "us"
                 },
                 {
@@ -9910,6 +11239,9 @@
                   "version": "2.10.228",
                   "snippet": "this app doesn’t open on my iPhone 14 Pro.connect issue",
                   "url": "https://itunes.apple.com/us/rss/customerreviews/page=2/id=1470373330/sortby=mostrecent/json",
+                  "theme_flags": [
+                    "Technical reliability"
+                  ],
                   "country": "us"
                 }
               ]
@@ -9925,6 +11257,11 @@
                   "version": "2.10.228",
                   "snippet": "App is ridiculously expensive for the lack of quality features. I download the app again and can’t even click continue…",
                   "url": "https://itunes.apple.com/us/rss/customerreviews/page=2/id=1470373330/sortby=mostrecent/json",
+                  "theme_flags": [
+                    "Billing / subscription",
+                    "Usability / access",
+                    "Image output quality"
+                  ],
                   "country": "us"
                 }
               ]
@@ -10071,7 +11408,29 @@
               "coverage_end": "2026-12-16",
               "fetch_complete": true
             }
-          ]
+          ],
+          "friction": {
+            "Billing / subscription": {
+              "count": 14,
+              "rate": 0.15969215969215972
+            },
+            "Technical reliability": {
+              "count": 4,
+              "rate": 0.04713804713804714
+            },
+            "Usability / access": {
+              "count": 4,
+              "rate": 0.04184704184704185
+            },
+            "Privacy / trust": {
+              "count": 0,
+              "rate": 0.0
+            },
+            "Image output quality": {
+              "count": 1,
+              "rate": 0.011784511784511785
+            }
+          }
         },
         {
           "id": "1149994032",
@@ -10092,13 +11451,13 @@
             ],
             "mean": 1.9230769230769234,
             "themes": {
-              "Billing / subscription": 28,
+              "Billing / subscription": 29,
               "Privacy / trust": 3,
               "Image output quality": 1,
               "Usability / access": 2,
               "Technical reliability": 3
             },
-            "unclassified": 7,
+            "unclassified": 6,
             "stars": {
               "1": 33,
               "2": 6,
@@ -10117,13 +11476,13 @@
             ],
             "mean": 1.8,
             "themes": {
-              "Billing / subscription": 252,
+              "Billing / subscription": 254,
               "Privacy / trust": 8,
               "Image output quality": 27,
               "Usability / access": 37,
               "Technical reliability": 14
             },
-            "unclassified": 48,
+            "unclassified": 46,
             "stars": {
               "1": 275,
               "2": 42,
@@ -10328,9 +11687,9 @@
               ],
               "mean": 2.2,
               "themes": {
-                "Billing / subscription": 4
+                "Billing / subscription": 5
               },
-              "unclassified": 3,
+              "unclassified": 2,
               "stars": {
                 "1": 7,
                 "2": 0,
@@ -10413,7 +11772,7 @@
           "evidence": [
             {
               "theme": "Billing / subscription",
-              "matched_count": 28,
+              "matched_count": 29,
               "reviews": [
                 {
                   "review_id": "6173cf4fbe724307ffb7",
@@ -10422,6 +11781,10 @@
                   "version": "26.42",
                   "snippet": "I strongly advise against signing up for this app. I tried it on the first day and was extremely disappointed.…",
                   "url": "https://itunes.apple.com/us/rss/customerreviews/page=1/id=1149994032/sortby=mostrecent/json",
+                  "theme_flags": [
+                    "Billing / subscription",
+                    "Privacy / trust"
+                  ],
                   "country": "us"
                 },
                 {
@@ -10431,6 +11794,9 @@
                   "version": "26.42",
                   "snippet": "I'd pay 5 or even 10 outright but at the subscription rate this makes this wicked expensive",
                   "url": "https://itunes.apple.com/us/rss/customerreviews/page=1/id=1149994032/sortby=mostrecent/json",
+                  "theme_flags": [
+                    "Billing / subscription"
+                  ],
                   "country": "us"
                 },
                 {
@@ -10440,6 +11806,9 @@
                   "version": "26.41",
                   "snippet": "Subscription payment still came out for two months despite cancelling through Apple subscription within minutes of downloading. Two payments of…",
                   "url": "https://itunes.apple.com/gb/rss/customerreviews/page=1/id=1149994032/sortby=mostrecent/json",
+                  "theme_flags": [
+                    "Billing / subscription"
+                  ],
                   "country": "gb"
                 },
                 {
@@ -10449,6 +11818,10 @@
                   "version": "26.40",
                   "snippet": "Take care when cancelling in free trial-I had following their guidelines but was still debited. I have been arguing (by…",
                   "url": "https://itunes.apple.com/gb/rss/customerreviews/page=1/id=1149994032/sortby=mostrecent/json",
+                  "theme_flags": [
+                    "Billing / subscription",
+                    "Usability / access"
+                  ],
                   "country": "gb"
                 }
               ]
@@ -10464,6 +11837,10 @@
                   "version": "26.42",
                   "snippet": "I strongly advise against signing up for this app. I tried it on the first day and was extremely disappointed.…",
                   "url": "https://itunes.apple.com/us/rss/customerreviews/page=1/id=1149994032/sortby=mostrecent/json",
+                  "theme_flags": [
+                    "Billing / subscription",
+                    "Privacy / trust"
+                  ],
                   "country": "us"
                 },
                 {
@@ -10473,6 +11850,10 @@
                   "version": "26.41",
                   "snippet": "After subscribing for years; I have cancelled my subscription due to their forced privacy agreement that I ran through grok.…",
                   "url": "https://itunes.apple.com/us/rss/customerreviews/page=1/id=1149994032/sortby=mostrecent/json",
+                  "theme_flags": [
+                    "Billing / subscription",
+                    "Privacy / trust"
+                  ],
                   "country": "us"
                 }
               ]
@@ -10488,6 +11869,9 @@
                   "version": "26.38",
                   "snippet": "Literally can’t even use the app it freezes immediately",
                   "url": "https://itunes.apple.com/us/rss/customerreviews/page=1/id=1149994032/sortby=mostrecent/json",
+                  "theme_flags": [
+                    "Technical reliability"
+                  ],
                   "country": "us"
                 },
                 {
@@ -10497,6 +11881,9 @@
                   "version": "26.38",
                   "snippet": "When I try to edit a video, the app literally just freezes",
                   "url": "https://itunes.apple.com/us/rss/customerreviews/page=1/id=1149994032/sortby=mostrecent/json",
+                  "theme_flags": [
+                    "Technical reliability"
+                  ],
                   "country": "us"
                 }
               ]
@@ -10512,6 +11899,10 @@
                   "version": "26.39",
                   "snippet": "DO NOT GET THIS APP! IT STEALS FROM YOU!! this app did not do it for me. especially after i…",
                   "url": "https://itunes.apple.com/us/rss/customerreviews/page=1/id=1149994032/sortby=mostrecent/json",
+                  "theme_flags": [
+                    "Billing / subscription",
+                    "Usability / access"
+                  ],
                   "country": "us"
                 },
                 {
@@ -10521,6 +11912,10 @@
                   "version": "26.40",
                   "snippet": "Take care when cancelling in free trial-I had following their guidelines but was still debited. I have been arguing (by…",
                   "url": "https://itunes.apple.com/gb/rss/customerreviews/page=1/id=1149994032/sortby=mostrecent/json",
+                  "theme_flags": [
+                    "Billing / subscription",
+                    "Usability / access"
+                  ],
                   "country": "gb"
                 }
               ]
@@ -10536,6 +11931,9 @@
                   "version": "26.42",
                   "snippet": "I discovered the original FaceTune when it first came out. It was not only free, but, was also a much,…",
                   "url": "https://itunes.apple.com/us/rss/customerreviews/page=1/id=1149994032/sortby=mostrecent/json",
+                  "theme_flags": [
+                    "Image output quality"
+                  ],
                   "country": "us"
                 }
               ]
@@ -10630,10 +12028,10 @@
                 ],
                 "mean": 1.0,
                 "themes": {
-                  "Billing / subscription": 5,
+                  "Billing / subscription": 6,
                   "Usability / access": 1
                 },
-                "unclassified": 2,
+                "unclassified": 1,
                 "stars": {
                   "1": 7,
                   "2": 0,
@@ -10652,13 +12050,13 @@
                 ],
                 "mean": 1.56,
                 "themes": {
-                  "Billing / subscription": 141,
+                  "Billing / subscription": 143,
                   "Usability / access": 26,
                   "Image output quality": 18,
                   "Technical reliability": 7,
                   "Privacy / trust": 1
                 },
-                "unclassified": 23,
+                "unclassified": 21,
                 "stars": {
                   "1": 151,
                   "2": 20,
@@ -10684,9 +12082,133 @@
               "coverage_end": "2026-12-11",
               "fetch_complete": true
             }
-          ]
+          ],
+          "friction": {
+            "Billing / subscription": {
+              "count": 29,
+              "rate": 0.5268398268398269
+            },
+            "Technical reliability": {
+              "count": 3,
+              "rate": 0.06363636363636364
+            },
+            "Usability / access": {
+              "count": 2,
+              "rate": 0.027705627705627706
+            },
+            "Privacy / trust": {
+              "count": 3,
+              "rate": 0.06363636363636364
+            },
+            "Image output quality": {
+              "count": 1,
+              "rate": 0.021212121212121213
+            }
+          }
         }
-      ]
+      ],
+      "diagnostics": {
+        "gap_bounds": [
+          -0.496208290382174,
+          0.10668190864886512
+        ],
+        "leave_one_out": [
+          {
+            "excluded": "FaceApp",
+            "gap": -0.27367724867724874
+          },
+          {
+            "excluded": "Remini",
+            "gap": -0.284383608815427
+          },
+          {
+            "excluded": "Facetune",
+            "gap": -0.11790934234116057
+          }
+        ]
+      },
+      "common_window": {
+        "start": "2026-11-18",
+        "end": "2026-12-17",
+        "markets": [
+          {
+            "country": "us",
+            "members": [
+              {
+                "name": "Retake",
+                "target": true,
+                "n": 84,
+                "negative": 24,
+                "rate": 0.2857142857142857
+              },
+              {
+                "name": "FaceApp",
+                "target": false,
+                "n": 88,
+                "negative": 37,
+                "rate": 0.42045454545454547
+              },
+              {
+                "name": "Remini",
+                "target": false,
+                "n": 81,
+                "negative": 31,
+                "rate": 0.38271604938271603
+              },
+              {
+                "name": "Facetune",
+                "target": false,
+                "n": 45,
+                "negative": 32,
+                "rate": 0.7111111111111111
+              }
+            ],
+            "target_rate": 0.2857142857142857,
+            "target_n": 84,
+            "sufficient": true,
+            "peer_mean": 0.5047605686494575,
+            "gap": -0.2190462829351718
+          },
+          {
+            "country": "gb",
+            "members": [
+              {
+                "name": "Retake",
+                "target": true,
+                "n": 4,
+                "negative": 1,
+                "rate": 0.25
+              },
+              {
+                "name": "FaceApp",
+                "target": false,
+                "n": 4,
+                "negative": 1,
+                "rate": 0.25
+              },
+              {
+                "name": "Remini",
+                "target": false,
+                "n": 7,
+                "negative": 4,
+                "rate": 0.5714285714285714
+              },
+              {
+                "name": "Facetune",
+                "target": false,
+                "n": 7,
+                "negative": 7,
+                "rate": 1.0
+              }
+            ],
+            "target_rate": 0.25,
+            "target_n": 4,
+            "sufficient": false,
+            "peer_mean": null,
+            "gap": null
+          }
+        ]
+      }
     },
     {
       "vertical": "Storage utilities",
@@ -10733,12 +12255,12 @@
             "mean": 3.645756457564575,
             "themes": {
               "Cleaning effectiveness": 18,
-              "Billing / subscription": 48,
+              "Billing / subscription": 51,
               "Usability / access": 9,
               "Technical reliability": 9,
               "Privacy / trust": 1
             },
-            "unclassified": 22,
+            "unclassified": 19,
             "stars": {
               "1": 72,
               "2": 12,
@@ -10758,12 +12280,12 @@
             "mean": 3.505,
             "themes": {
               "Cleaning effectiveness": 41,
-              "Billing / subscription": 83,
+              "Billing / subscription": 86,
               "Usability / access": 10,
               "Technical reliability": 12,
               "Privacy / trust": 3
             },
-            "unclassified": 32,
+            "unclassified": 29,
             "stars": {
               "1": 118,
               "2": 21,
@@ -10931,12 +12453,12 @@
               ],
               "mean": 3.7035398230088497,
               "themes": {
-                "Billing / subscription": 37,
+                "Billing / subscription": 40,
                 "Technical reliability": 6,
                 "Cleaning effectiveness": 17,
                 "Usability / access": 6
               },
-              "unclassified": 19,
+              "unclassified": 16,
               "stars": {
                 "1": 56,
                 "2": 12,
@@ -11000,7 +12522,7 @@
           "evidence": [
             {
               "theme": "Billing / subscription",
-              "matched_count": 48,
+              "matched_count": 51,
               "reviews": [
                 {
                   "review_id": "cad1a64f2a645f0fb35e",
@@ -11009,6 +12531,10 @@
                   "version": "6.29.0",
                   "snippet": "it only lets you delete 50 photos a day if you don’t buy the subscription",
                   "url": "https://itunes.apple.com/us/rss/customerreviews/page=1/id=1510944943/sortby=mostrecent/json",
+                  "theme_flags": [
+                    "Billing / subscription",
+                    "Cleaning effectiveness"
+                  ],
                   "country": "us"
                 },
                 {
@@ -11018,6 +12544,10 @@
                   "version": "6.29.0",
                   "snippet": "This app is hard to navigate and if you no longer wish to use it, it is impossible to find…",
                   "url": "https://itunes.apple.com/us/rss/customerreviews/page=1/id=1510944943/sortby=mostrecent/json",
+                  "theme_flags": [
+                    "Billing / subscription",
+                    "Usability / access"
+                  ],
                   "country": "us"
                 },
                 {
@@ -11027,6 +12557,10 @@
                   "version": "6.28.0",
                   "snippet": "States free. Not exactly honest. Yes free to download. Then have to set up regular weekly payment before being able…",
                   "url": "https://itunes.apple.com/gb/rss/customerreviews/page=1/id=1510944943/sortby=mostrecent/json",
+                  "theme_flags": [
+                    "Billing / subscription",
+                    "Usability / access"
+                  ],
                   "country": "gb"
                 },
                 {
@@ -11036,6 +12570,10 @@
                   "version": "6.28.0",
                   "snippet": "It’s a waste of time I had fourteen thousand emails cleanup said they were deleted as soon as I cancelled…",
                   "url": "https://itunes.apple.com/gb/rss/customerreviews/page=1/id=1510944943/sortby=mostrecent/json",
+                  "theme_flags": [
+                    "Billing / subscription",
+                    "Cleaning effectiveness"
+                  ],
                   "country": "gb"
                 }
               ]
@@ -11051,6 +12589,9 @@
                   "version": "6.29.0",
                   "snippet": "This app was used in the middle of a story. Evan after watching the video pitch, I couldn't get rid…",
                   "url": "https://itunes.apple.com/us/rss/customerreviews/page=1/id=1510944943/sortby=mostrecent/json",
+                  "theme_flags": [
+                    "Cleaning effectiveness"
+                  ],
                   "country": "us"
                 },
                 {
@@ -11060,6 +12601,10 @@
                   "version": "6.29.0",
                   "snippet": "it only lets you delete 50 photos a day if you don’t buy the subscription",
                   "url": "https://itunes.apple.com/us/rss/customerreviews/page=1/id=1510944943/sortby=mostrecent/json",
+                  "theme_flags": [
+                    "Billing / subscription",
+                    "Cleaning effectiveness"
+                  ],
                   "country": "us"
                 },
                 {
@@ -11069,6 +12614,9 @@
                   "version": "6.28.0",
                   "snippet": "I am now going through all my recently deleted photos and videos to recover them! This is a mallet to…",
                   "url": "https://itunes.apple.com/gb/rss/customerreviews/page=1/id=1510944943/sortby=mostrecent/json",
+                  "theme_flags": [
+                    "Cleaning effectiveness"
+                  ],
                   "country": "gb"
                 },
                 {
@@ -11078,6 +12626,10 @@
                   "version": "6.28.0",
                   "snippet": "It’s a waste of time I had fourteen thousand emails cleanup said they were deleted as soon as I cancelled…",
                   "url": "https://itunes.apple.com/gb/rss/customerreviews/page=1/id=1510944943/sortby=mostrecent/json",
+                  "theme_flags": [
+                    "Billing / subscription",
+                    "Cleaning effectiveness"
+                  ],
                   "country": "gb"
                 }
               ]
@@ -11093,6 +12645,10 @@
                   "version": "6.29.0",
                   "snippet": "This app is hard to navigate and if you no longer wish to use it, it is impossible to find…",
                   "url": "https://itunes.apple.com/us/rss/customerreviews/page=1/id=1510944943/sortby=mostrecent/json",
+                  "theme_flags": [
+                    "Billing / subscription",
+                    "Usability / access"
+                  ],
                   "country": "us"
                 },
                 {
@@ -11102,6 +12658,10 @@
                   "version": "6.29.0",
                   "snippet": "Keeps billing me when I have been emailing. I never got to use the trial or sign in. Can’t cancel…",
                   "url": "https://itunes.apple.com/us/rss/customerreviews/page=1/id=1510944943/sortby=mostrecent/json",
+                  "theme_flags": [
+                    "Billing / subscription",
+                    "Usability / access"
+                  ],
                   "country": "us"
                 },
                 {
@@ -11111,6 +12671,10 @@
                   "version": "6.28.0",
                   "snippet": "States free. Not exactly honest. Yes free to download. Then have to set up regular weekly payment before being able…",
                   "url": "https://itunes.apple.com/gb/rss/customerreviews/page=1/id=1510944943/sortby=mostrecent/json",
+                  "theme_flags": [
+                    "Billing / subscription",
+                    "Usability / access"
+                  ],
                   "country": "gb"
                 },
                 {
@@ -11120,6 +12684,10 @@
                   "version": "6.28.0",
                   "snippet": "Started trial and took money from my account. Apple said it is not viable for refund.",
                   "url": "https://itunes.apple.com/gb/rss/customerreviews/page=1/id=1510944943/sortby=mostrecent/json",
+                  "theme_flags": [
+                    "Billing / subscription",
+                    "Usability / access"
+                  ],
                   "country": "gb"
                 }
               ]
@@ -11135,6 +12703,10 @@
                   "version": "6.28.0",
                   "snippet": "I paid for it for over three months and could never get it to work once it did absolutely nothing…",
                   "url": "https://itunes.apple.com/us/rss/customerreviews/page=1/id=1510944943/sortby=mostrecent/json",
+                  "theme_flags": [
+                    "Billing / subscription",
+                    "Technical reliability"
+                  ],
                   "country": "us"
                 },
                 {
@@ -11144,6 +12716,10 @@
                   "version": "6.28.0",
                   "snippet": "This app costs too much and it actually doesn’t work. Hope that helps.",
                   "url": "https://itunes.apple.com/us/rss/customerreviews/page=2/id=1510944943/sortby=mostrecent/json",
+                  "theme_flags": [
+                    "Billing / subscription",
+                    "Technical reliability"
+                  ],
                   "country": "us"
                 },
                 {
@@ -11153,6 +12729,9 @@
                   "version": "6.29.0",
                   "snippet": "The app keeps crashing, impossible to use it",
                   "url": "https://itunes.apple.com/gb/rss/customerreviews/page=1/id=1510944943/sortby=mostrecent/json",
+                  "theme_flags": [
+                    "Technical reliability"
+                  ],
                   "country": "gb"
                 },
                 {
@@ -11162,6 +12741,10 @@
                   "version": "6.28.0",
                   "snippet": "After 10 minutes waiting I had to shut down the app as the deletion of 2 videos (as a test)…",
                   "url": "https://itunes.apple.com/gb/rss/customerreviews/page=1/id=1510944943/sortby=mostrecent/json",
+                  "theme_flags": [
+                    "Technical reliability",
+                    "Cleaning effectiveness"
+                  ],
                   "country": "gb"
                 }
               ]
@@ -11177,6 +12760,11 @@
                   "version": "6.27.0",
                   "snippet": "I am very disappointed with this app. After the free trial ended, I was charged £9.99 every week. I did…",
                   "url": "https://itunes.apple.com/gb/rss/customerreviews/page=2/id=1510944943/sortby=mostrecent/json",
+                  "theme_flags": [
+                    "Billing / subscription",
+                    "Usability / access",
+                    "Privacy / trust"
+                  ],
                   "country": "gb"
                 }
               ]
@@ -11203,11 +12791,11 @@
                 "mean": 4.016042780748663,
                 "themes": {
                   "Cleaning effectiveness": 9,
-                  "Billing / subscription": 20,
+                  "Billing / subscription": 22,
                   "Usability / access": 5,
                   "Technical reliability": 5
                 },
-                "unclassified": 11,
+                "unclassified": 9,
                 "stars": {
                   "1": 31,
                   "2": 9,
@@ -11227,11 +12815,11 @@
                 "mean": 3.98,
                 "themes": {
                   "Cleaning effectiveness": 12,
-                  "Billing / subscription": 24,
+                  "Billing / subscription": 26,
                   "Usability / access": 5,
                   "Technical reliability": 5
                 },
-                "unclassified": 11,
+                "unclassified": 9,
                 "stars": {
                   "1": 34,
                   "2": 11,
@@ -11271,11 +12859,11 @@
                 "themes": {
                   "Technical reliability": 4,
                   "Cleaning effectiveness": 9,
-                  "Billing / subscription": 28,
+                  "Billing / subscription": 29,
                   "Usability / access": 4,
                   "Privacy / trust": 1
                 },
-                "unclassified": 11,
+                "unclassified": 10,
                 "stars": {
                   "1": 41,
                   "2": 3,
@@ -11296,11 +12884,11 @@
                 "themes": {
                   "Technical reliability": 7,
                   "Cleaning effectiveness": 29,
-                  "Billing / subscription": 59,
+                  "Billing / subscription": 60,
                   "Usability / access": 5,
                   "Privacy / trust": 3
                 },
-                "unclassified": 21,
+                "unclassified": 20,
                 "stars": {
                   "1": 84,
                   "2": 10,
@@ -11326,7 +12914,29 @@
               "coverage_end": "2026-12-16",
               "fetch_complete": true
             }
-          ]
+          ],
+          "friction": {
+            "Billing / subscription": {
+              "count": 51,
+              "rate": 0.1881918819188192
+            },
+            "Technical reliability": {
+              "count": 9,
+              "rate": 0.033210332103321034
+            },
+            "Usability / access": {
+              "count": 9,
+              "rate": 0.033210332103321034
+            },
+            "Privacy / trust": {
+              "count": 1,
+              "rate": 0.003690036900369004
+            },
+            "Cleaning effectiveness": {
+              "count": 18,
+              "rate": 0.06642066420664208
+            }
+          }
         },
         {
           "id": "1194582243",
@@ -11580,6 +13190,10 @@
                   "version": "5.37",
                   "snippet": "You lied and took up my storage! (i still have some left) but other than that, i hate hiw you…",
                   "url": "https://itunes.apple.com/us/rss/customerreviews/page=1/id=1194582243/sortby=mostrecent/json",
+                  "theme_flags": [
+                    "Billing / subscription",
+                    "Cleaning effectiveness"
+                  ],
                   "country": "us"
                 },
                 {
@@ -11589,6 +13203,9 @@
                   "version": "5.37",
                   "snippet": "Forces you to get a subscription",
                   "url": "https://itunes.apple.com/us/rss/customerreviews/page=1/id=1194582243/sortby=mostrecent/json",
+                  "theme_flags": [
+                    "Billing / subscription"
+                  ],
                   "country": "us"
                 },
                 {
@@ -11598,6 +13215,9 @@
                   "version": "5.37",
                   "snippet": "Makes you believe you have a 7 day trial and then locks you into 12 months at £15 with no…",
                   "url": "https://itunes.apple.com/gb/rss/customerreviews/page=1/id=1194582243/sortby=mostrecent/json",
+                  "theme_flags": [
+                    "Billing / subscription"
+                  ],
                   "country": "gb"
                 },
                 {
@@ -11607,6 +13227,10 @@
                   "version": "5.37",
                   "snippet": "Thought I was signing up for a 7 day trial and they lock you in to a 12 month plan…",
                   "url": "https://itunes.apple.com/gb/rss/customerreviews/page=1/id=1194582243/sortby=mostrecent/json",
+                  "theme_flags": [
+                    "Billing / subscription",
+                    "Technical reliability"
+                  ],
                   "country": "gb"
                 }
               ]
@@ -11622,6 +13246,10 @@
                   "version": "5.37",
                   "snippet": "You lied and took up my storage! (i still have some left) but other than that, i hate hiw you…",
                   "url": "https://itunes.apple.com/us/rss/customerreviews/page=1/id=1194582243/sortby=mostrecent/json",
+                  "theme_flags": [
+                    "Billing / subscription",
+                    "Cleaning effectiveness"
+                  ],
                   "country": "us"
                 },
                 {
@@ -11631,6 +13259,10 @@
                   "version": "5.37",
                   "snippet": "I delete and then I see them back again. I also don’t see where you can delete the app so…",
                   "url": "https://itunes.apple.com/us/rss/customerreviews/page=2/id=1194582243/sortby=mostrecent/json",
+                  "theme_flags": [
+                    "Billing / subscription",
+                    "Cleaning effectiveness"
+                  ],
                   "country": "us"
                 },
                 {
@@ -11640,6 +13272,10 @@
                   "version": "5.37",
                   "snippet": "Said free 7 day trial then signed me up for 12 months with no way of cancelling keep well clear.…",
                   "url": "https://itunes.apple.com/gb/rss/customerreviews/page=1/id=1194582243/sortby=mostrecent/json",
+                  "theme_flags": [
+                    "Billing / subscription",
+                    "Cleaning effectiveness"
+                  ],
                   "country": "gb"
                 },
                 {
@@ -11649,6 +13285,10 @@
                   "version": "5.36",
                   "snippet": "Creates the illusion that you NEED to pay to use the app upon starting up, there is a very tiny…",
                   "url": "https://itunes.apple.com/gb/rss/customerreviews/page=1/id=1194582243/sortby=mostrecent/json",
+                  "theme_flags": [
+                    "Billing / subscription",
+                    "Cleaning effectiveness"
+                  ],
                   "country": "gb"
                 }
               ]
@@ -11664,6 +13304,9 @@
                   "version": "5.37",
                   "snippet": "I’ve been using the app on and off throughout the day, but haven’t seen zero improvement. In fact, I feel…",
                   "url": "https://itunes.apple.com/us/rss/customerreviews/page=1/id=1194582243/sortby=mostrecent/json",
+                  "theme_flags": [
+                    "Technical reliability"
+                  ],
                   "country": "us"
                 },
                 {
@@ -11673,6 +13316,10 @@
                   "version": "5.37",
                   "snippet": "Thought I was signing up for a 7 day trial and they lock you in to a 12 month plan…",
                   "url": "https://itunes.apple.com/gb/rss/customerreviews/page=1/id=1194582243/sortby=mostrecent/json",
+                  "theme_flags": [
+                    "Billing / subscription",
+                    "Technical reliability"
+                  ],
                   "country": "gb"
                 }
               ]
@@ -11820,7 +13467,29 @@
               "coverage_end": "2026-12-16",
               "fetch_complete": true
             }
-          ]
+          ],
+          "friction": {
+            "Billing / subscription": {
+              "count": 11,
+              "rate": 0.08348708487084872
+            },
+            "Technical reliability": {
+              "count": 2,
+              "rate": 0.01522140221402214
+            },
+            "Usability / access": {
+              "count": 0,
+              "rate": 0.0
+            },
+            "Privacy / trust": {
+              "count": 0,
+              "rate": 0.0
+            },
+            "Cleaning effectiveness": {
+              "count": 4,
+              "rate": 0.03044280442804428
+            }
+          }
         },
         {
           "id": "1666645584",
@@ -12103,6 +13772,11 @@
                   "version": "3.7",
                   "snippet": "This app doesn’t work! It has taken over an hour to reach 2% of the scan and over night it…",
                   "url": "https://itunes.apple.com/us/rss/customerreviews/page=1/id=1666645584/sortby=mostrecent/json",
+                  "theme_flags": [
+                    "Billing / subscription",
+                    "Technical reliability",
+                    "Cleaning effectiveness"
+                  ],
                   "country": "us"
                 },
                 {
@@ -12112,6 +13786,9 @@
                   "version": "3.7",
                   "snippet": "When I delete photos on the app, it doesn’t delete in my actual photos and it just stays there so…",
                   "url": "https://itunes.apple.com/us/rss/customerreviews/page=1/id=1666645584/sortby=mostrecent/json",
+                  "theme_flags": [
+                    "Cleaning effectiveness"
+                  ],
                   "country": "us"
                 },
                 {
@@ -12121,6 +13798,10 @@
                   "version": "3.7",
                   "snippet": "£6.99 a month I think if you download this - not sure how to get out of it now??? Proceed…",
                   "url": "https://itunes.apple.com/gb/rss/customerreviews/page=1/id=1666645584/sortby=mostrecent/json",
+                  "theme_flags": [
+                    "Cleaning effectiveness",
+                    "Billing / subscription"
+                  ],
                   "country": "gb"
                 },
                 {
@@ -12130,6 +13811,10 @@
                   "version": "3.6",
                   "snippet": "I wanted to delete all photos off the device because doing it through finder doesn’t work. More undocumented features from…",
                   "url": "https://itunes.apple.com/gb/rss/customerreviews/page=1/id=1666645584/sortby=mostrecent/json",
+                  "theme_flags": [
+                    "Technical reliability",
+                    "Cleaning effectiveness"
+                  ],
                   "country": "gb"
                 }
               ]
@@ -12145,6 +13830,11 @@
                   "version": "3.7",
                   "snippet": "This app doesn’t work! It has taken over an hour to reach 2% of the scan and over night it…",
                   "url": "https://itunes.apple.com/us/rss/customerreviews/page=1/id=1666645584/sortby=mostrecent/json",
+                  "theme_flags": [
+                    "Billing / subscription",
+                    "Technical reliability",
+                    "Cleaning effectiveness"
+                  ],
                   "country": "us"
                 },
                 {
@@ -12154,6 +13844,10 @@
                   "version": "3.7",
                   "snippet": "£6.99 a month I think if you download this - not sure how to get out of it now??? Proceed…",
                   "url": "https://itunes.apple.com/gb/rss/customerreviews/page=1/id=1666645584/sortby=mostrecent/json",
+                  "theme_flags": [
+                    "Cleaning effectiveness",
+                    "Billing / subscription"
+                  ],
                   "country": "gb"
                 }
               ]
@@ -12169,6 +13863,11 @@
                   "version": "3.7",
                   "snippet": "This app doesn’t work! It has taken over an hour to reach 2% of the scan and over night it…",
                   "url": "https://itunes.apple.com/us/rss/customerreviews/page=1/id=1666645584/sortby=mostrecent/json",
+                  "theme_flags": [
+                    "Billing / subscription",
+                    "Technical reliability",
+                    "Cleaning effectiveness"
+                  ],
                   "country": "us"
                 },
                 {
@@ -12178,6 +13877,10 @@
                   "version": "3.6",
                   "snippet": "I wanted to delete all photos off the device because doing it through finder doesn’t work. More undocumented features from…",
                   "url": "https://itunes.apple.com/gb/rss/customerreviews/page=1/id=1666645584/sortby=mostrecent/json",
+                  "theme_flags": [
+                    "Technical reliability",
+                    "Cleaning effectiveness"
+                  ],
                   "country": "gb"
                 }
               ]
@@ -12322,7 +14025,29 @@
               "coverage_end": "2026-12-16",
               "fetch_complete": true
             }
-          ]
+          ],
+          "friction": {
+            "Billing / subscription": {
+              "count": 2,
+              "rate": 0.013566169464511547
+            },
+            "Technical reliability": {
+              "count": 2,
+              "rate": 0.013566169464511547
+            },
+            "Usability / access": {
+              "count": 0,
+              "rate": 0.0
+            },
+            "Privacy / trust": {
+              "count": 0,
+              "rate": 0.0
+            },
+            "Cleaning effectiveness": {
+              "count": 4,
+              "rate": 0.027132338929023093
+            }
+          }
         },
         {
           "id": "1583884012",
@@ -12682,6 +14407,9 @@
                   "version": "3.5.10",
                   "snippet": "so bad and 75% you lose all progress because it does not delete photos one by one and you have…",
                   "url": "https://itunes.apple.com/us/rss/customerreviews/page=1/id=1583884012/sortby=mostrecent/json",
+                  "theme_flags": [
+                    "Cleaning effectiveness"
+                  ],
                   "country": "us"
                 },
                 {
@@ -12691,6 +14419,10 @@
                   "version": "3.5.10",
                   "snippet": "Makes no sense to me why you would pay more for an app that deletes photos then you probably already…",
                   "url": "https://itunes.apple.com/us/rss/customerreviews/page=1/id=1583884012/sortby=mostrecent/json",
+                  "theme_flags": [
+                    "Billing / subscription",
+                    "Cleaning effectiveness"
+                  ],
                   "country": "us"
                 },
                 {
@@ -12700,6 +14432,10 @@
                   "version": "3.5.10",
                   "snippet": "I’ve had this app for years and before you could go through so many pictures, there would be a few…",
                   "url": "https://itunes.apple.com/gb/rss/customerreviews/page=1/id=1583884012/sortby=mostrecent/json",
+                  "theme_flags": [
+                    "Billing / subscription",
+                    "Cleaning effectiveness"
+                  ],
                   "country": "gb"
                 },
                 {
@@ -12709,6 +14445,10 @@
                   "version": "3.5.8",
                   "snippet": "i’ve had this app for years, put countless friends and family onto it to bcs it was so convenient and…",
                   "url": "https://itunes.apple.com/gb/rss/customerreviews/page=1/id=1583884012/sortby=mostrecent/json",
+                  "theme_flags": [
+                    "Technical reliability",
+                    "Cleaning effectiveness"
+                  ],
                   "country": "gb"
                 }
               ]
@@ -12724,6 +14464,9 @@
                   "version": "3.5.10",
                   "snippet": "Downloaded this app maybe 3 years ago to help with storage. Yes it does that just fine with a fee.…",
                   "url": "https://itunes.apple.com/us/rss/customerreviews/page=1/id=1583884012/sortby=mostrecent/json",
+                  "theme_flags": [
+                    "Billing / subscription"
+                  ],
                   "country": "us"
                 },
                 {
@@ -12733,6 +14476,10 @@
                   "version": "3.5.10",
                   "snippet": "Makes no sense to me why you would pay more for an app that deletes photos then you probably already…",
                   "url": "https://itunes.apple.com/us/rss/customerreviews/page=1/id=1583884012/sortby=mostrecent/json",
+                  "theme_flags": [
+                    "Billing / subscription",
+                    "Cleaning effectiveness"
+                  ],
                   "country": "us"
                 },
                 {
@@ -12742,6 +14489,10 @@
                   "version": "3.5.10",
                   "snippet": "I’ve had this app for years and before you could go through so many pictures, there would be a few…",
                   "url": "https://itunes.apple.com/gb/rss/customerreviews/page=1/id=1583884012/sortby=mostrecent/json",
+                  "theme_flags": [
+                    "Billing / subscription",
+                    "Cleaning effectiveness"
+                  ],
                   "country": "gb"
                 },
                 {
@@ -12751,6 +14502,10 @@
                   "version": "3.2.45",
                   "snippet": "I am really annoyed how you have to pay to delete photos it’s ridiculous! It should be for free! I…",
                   "url": "https://itunes.apple.com/gb/rss/customerreviews/page=1/id=1583884012/sortby=mostrecent/json",
+                  "theme_flags": [
+                    "Billing / subscription",
+                    "Cleaning effectiveness"
+                  ],
                   "country": "gb"
                 }
               ]
@@ -12766,6 +14521,10 @@
                   "version": "3.5.10",
                   "snippet": "Have always loved this app but the delete function doesn’t work at all anymore. Even after I watch an ad…",
                   "url": "https://itunes.apple.com/us/rss/customerreviews/page=1/id=1583884012/sortby=mostrecent/json",
+                  "theme_flags": [
+                    "Technical reliability",
+                    "Cleaning effectiveness"
+                  ],
                   "country": "us"
                 },
                 {
@@ -12775,6 +14534,9 @@
                   "version": "3.5.8",
                   "snippet": "This app crashes every 5 min. You’ll be 100 photos in and it. CRashes and u lost all that progress.…",
                   "url": "https://itunes.apple.com/us/rss/customerreviews/page=1/id=1583884012/sortby=mostrecent/json",
+                  "theme_flags": [
+                    "Technical reliability"
+                  ],
                   "country": "us"
                 },
                 {
@@ -12784,6 +14546,10 @@
                   "version": "3.5.8",
                   "snippet": "i’ve had this app for years, put countless friends and family onto it to bcs it was so convenient and…",
                   "url": "https://itunes.apple.com/gb/rss/customerreviews/page=1/id=1583884012/sortby=mostrecent/json",
+                  "theme_flags": [
+                    "Technical reliability",
+                    "Cleaning effectiveness"
+                  ],
                   "country": "gb"
                 }
               ]
@@ -12799,6 +14565,11 @@
                   "version": "3.5.5",
                   "snippet": "While downloading the app itself is free, every function within the app requires a subscription. Why not put the price…",
                   "url": "https://itunes.apple.com/gb/rss/customerreviews/page=1/id=1583884012/sortby=mostrecent/json",
+                  "theme_flags": [
+                    "Billing / subscription",
+                    "Usability / access",
+                    "Privacy / trust"
+                  ],
                   "country": "gb"
                 }
               ]
@@ -12814,6 +14585,11 @@
                   "version": "3.5.5",
                   "snippet": "While downloading the app itself is free, every function within the app requires a subscription. Why not put the price…",
                   "url": "https://itunes.apple.com/gb/rss/customerreviews/page=1/id=1583884012/sortby=mostrecent/json",
+                  "theme_flags": [
+                    "Billing / subscription",
+                    "Usability / access",
+                    "Privacy / trust"
+                  ],
                   "country": "gb"
                 }
               ]
@@ -12963,9 +14739,185 @@
               "coverage_end": "2026-12-16",
               "fetch_complete": true
             }
-          ]
+          ],
+          "friction": {
+            "Billing / subscription": {
+              "count": 10,
+              "rate": 0.16995255666842385
+            },
+            "Technical reliability": {
+              "count": 3,
+              "rate": 0.05234580917237744
+            },
+            "Usability / access": {
+              "count": 1,
+              "rate": 0.012915129151291513
+            },
+            "Privacy / trust": {
+              "count": 1,
+              "rate": 0.012915129151291513
+            },
+            "Cleaning effectiveness": {
+              "count": 12,
+              "rate": 0.20258302583025828
+            }
+          }
         }
-      ]
+      ],
+      "diagnostics": {
+        "gap_bounds": [
+          -0.14733851002749365,
+          0.3221482847838278
+        ],
+        "leave_one_out": [
+          {
+            "excluded": "Cleaner Kit",
+            "gap": 0.09381390433622647
+          },
+          {
+            "excluded": "Clever Cleaner",
+            "gap": 0.026891143911439097
+          },
+          {
+            "excluded": "Swipewipe",
+            "gap": 0.21590800027718587
+          }
+        ]
+      },
+      "common_window": {
+        "start": "2026-12-12",
+        "end": "2026-12-17",
+        "markets": [
+          {
+            "country": "us",
+            "members": [
+              {
+                "name": "Cleanup",
+                "target": true,
+                "n": 187,
+                "negative": 40,
+                "rate": 0.21390374331550802
+              },
+              {
+                "name": "Cleaner Kit",
+                "target": false,
+                "n": 88,
+                "negative": 13,
+                "rate": 0.14772727272727273
+              },
+              {
+                "name": "Clever Cleaner",
+                "target": false,
+                "n": 75,
+                "negative": 2,
+                "rate": 0.02666666666666667
+              },
+              {
+                "name": "Swipewipe",
+                "target": false,
+                "n": 35,
+                "negative": 14,
+                "rate": 0.4
+              }
+            ],
+            "target_rate": 0.21390374331550802,
+            "target_n": 187,
+            "sufficient": true,
+            "peer_mean": 0.19146464646464648,
+            "gap": 0.02243909685086154
+          },
+          {
+            "country": "gb",
+            "members": [
+              {
+                "name": "Cleanup",
+                "target": true,
+                "n": 10,
+                "negative": 7,
+                "rate": 0.7
+              },
+              {
+                "name": "Cleaner Kit",
+                "target": false,
+                "n": 13,
+                "negative": 3,
+                "rate": 0.23076923076923078
+              },
+              {
+                "name": "Clever Cleaner",
+                "target": false,
+                "n": 10,
+                "negative": 0,
+                "rate": 0.0
+              },
+              {
+                "name": "Swipewipe",
+                "target": false,
+                "n": 2,
+                "negative": 1,
+                "rate": 0.5
+              }
+            ],
+            "target_rate": 0.7,
+            "target_n": 10,
+            "sufficient": false,
+            "peer_mean": null,
+            "gap": null
+          }
+        ]
+      }
     }
-  ]
+  ],
+  "classification_audit": {
+    "run_id": "dbcd75768024",
+    "theme": "Billing / subscription",
+    "version": "keyword-v2",
+    "reference": "AI-assisted semantic annotation; one annotator, no human gold standard",
+    "sampling": "Six random negative reviews per app-category/storefront stratum where available; disjoint development and held-out samples. Reference = explicit price, charged payment, subscription, cancellation, refund, trial or paid feature mention; generic purchase recommendation or ad complaints alone do not count. Equal stratum sampling, not representative of full review population.",
+    "sets": {
+      "development": {
+        "n": 36,
+        "metrics": {
+          "v1": {
+            "tp": 17,
+            "fp": 1,
+            "fn": 4,
+            "tn": 14,
+            "precision": 0.9444444444444444,
+            "recall": 0.8095238095238095
+          },
+          "v2": {
+            "tp": 21,
+            "fp": 1,
+            "fn": 0,
+            "tn": 14,
+            "precision": 0.9545454545454546,
+            "recall": 1.0
+          }
+        }
+      },
+      "held_out": {
+        "n": 34,
+        "metrics": {
+          "v1": {
+            "tp": 11,
+            "fp": 1,
+            "fn": 6,
+            "tn": 16,
+            "precision": 0.9166666666666666,
+            "recall": 0.6470588235294118
+          },
+          "v2": {
+            "tp": 12,
+            "fp": 1,
+            "fn": 5,
+            "tn": 16,
+            "precision": 0.9230769230769231,
+            "recall": 0.7058823529411765
+          }
+        }
+      }
+    }
+  },
+  "window_days": 30
 }

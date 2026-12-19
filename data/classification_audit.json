@@ -1,0 +1,615 @@
+{
+  "run_id": "dbcd75768024",
+  "theme": "Billing / subscription",
+  "version": "keyword-v2",
+  "reference": "AI-assisted semantic annotation; one annotator, no human gold standard",
+  "sampling": "Six random negative reviews per app-category/storefront stratum where available; disjoint development and held-out samples. Reference = explicit price, charged payment, subscription, cancellation, refund, trial or paid feature mention; generic purchase recommendation or ad complaints alone do not count. Equal stratum sampling, not representative of full review population.",
+  "sets": {
+    "development": {
+      "n": 36,
+      "metrics": {
+        "v1": {
+          "tp": 17,
+          "fp": 1,
+          "fn": 4,
+          "tn": 14,
+          "precision": 0.9444444444444444,
+          "recall": 0.8095238095238095
+        },
+        "v2": {
+          "tp": 21,
+          "fp": 1,
+          "fn": 0,
+          "tn": 14,
+          "precision": 0.9545454545454546,
+          "recall": 1.0
+        }
+      },
+      "records": [
+        {
+          "id": "ee679a5d81ed531c4def",
+          "app_id": "6478287397",
+          "storefront": "us",
+          "reference": false,
+          "v1": false,
+          "v2": false
+        },
+        {
+          "id": "aa890e73ca2c87f58acf",
+          "app_id": "1624701477",
+          "storefront": "us",
+          "reference": true,
+          "v1": true,
+          "v2": true
+        },
+        {
+          "id": "eb29e017cee030343154",
+          "app_id": "6478287397",
+          "storefront": "us",
+          "reference": true,
+          "v1": false,
+          "v2": true
+        },
+        {
+          "id": "4a54a97a8e9cd3bbfb09",
+          "app_id": "6478287397",
+          "storefront": "us",
+          "reference": false,
+          "v1": false,
+          "v2": false
+        },
+        {
+          "id": "9a66f179bde0549a66c9",
+          "app_id": "6478287397",
+          "storefront": "us",
+          "reference": false,
+          "v1": false,
+          "v2": false
+        },
+        {
+          "id": "7651409a85f54110911c",
+          "app_id": "1624701477",
+          "storefront": "us",
+          "reference": true,
+          "v1": true,
+          "v2": true
+        },
+        {
+          "id": "7e1fae5cf1d6acc57bc0",
+          "app_id": "1470373330",
+          "storefront": "us",
+          "reference": false,
+          "v1": true,
+          "v2": true
+        },
+        {
+          "id": "58fec6b47a254472a9c9",
+          "app_id": "1149994032",
+          "storefront": "us",
+          "reference": true,
+          "v1": true,
+          "v2": true
+        },
+        {
+          "id": "96c6b37ee487ee9911bf",
+          "app_id": "1470373330",
+          "storefront": "us",
+          "reference": false,
+          "v1": false,
+          "v2": false
+        },
+        {
+          "id": "61ea1b2f91dceeeb990d",
+          "app_id": "1470373330",
+          "storefront": "us",
+          "reference": true,
+          "v1": true,
+          "v2": true
+        },
+        {
+          "id": "1f89798719466e86c722",
+          "app_id": "6466298983",
+          "storefront": "us",
+          "reference": false,
+          "v1": false,
+          "v2": false
+        },
+        {
+          "id": "7ca38ebf35664715c2d9",
+          "app_id": "1149994032",
+          "storefront": "us",
+          "reference": true,
+          "v1": true,
+          "v2": true
+        },
+        {
+          "id": "17b11235c69ca3339464",
+          "app_id": "1510944943",
+          "storefront": "us",
+          "reference": false,
+          "v1": false,
+          "v2": false
+        },
+        {
+          "id": "682be094f64aaf4180b8",
+          "app_id": "1510944943",
+          "storefront": "us",
+          "reference": true,
+          "v1": true,
+          "v2": true
+        },
+        {
+          "id": "6271c8c0a04353cfd038",
+          "app_id": "1583884012",
+          "storefront": "us",
+          "reference": false,
+          "v1": false,
+          "v2": false
+        },
+        {
+          "id": "6d4243a593cad48656bf",
+          "app_id": "1510944943",
+          "storefront": "us",
+          "reference": true,
+          "v1": false,
+          "v2": true
+        },
+        {
+          "id": "77dcc63ccc1c59f56fa7",
+          "app_id": "1583884012",
+          "storefront": "us",
+          "reference": false,
+          "v1": false,
+          "v2": false
+        },
+        {
+          "id": "a88d538f4f7d0ee9824b",
+          "app_id": "1583884012",
+          "storefront": "us",
+          "reference": true,
+          "v1": true,
+          "v2": true
+        },
+        {
+          "id": "3e460301960b3ad749c7",
+          "app_id": "6478287397",
+          "storefront": "gb",
+          "reference": true,
+          "v1": true,
+          "v2": true
+        },
+        {
+          "id": "bca28819848acd6a4736",
+          "app_id": "1286609883",
+          "storefront": "gb",
+          "reference": false,
+          "v1": false,
+          "v2": false
+        },
+        {
+          "id": "3b105d88bdc36da3e92c",
+          "app_id": "1624701477",
+          "storefront": "gb",
+          "reference": true,
+          "v1": true,
+          "v2": true
+        },
+        {
+          "id": "a95fe7b223e5b0930aab",
+          "app_id": "1624701477",
+          "storefront": "gb",
+          "reference": false,
+          "v1": false,
+          "v2": false
+        },
+        {
+          "id": "8839f15ce0aa9e359787",
+          "app_id": "6478287397",
+          "storefront": "gb",
+          "reference": false,
+          "v1": false,
+          "v2": false
+        },
+        {
+          "id": "5e1dec5a8650420bd0f7",
+          "app_id": "1624701477",
+          "storefront": "gb",
+          "reference": false,
+          "v1": false,
+          "v2": false
+        },
+        {
+          "id": "996dae72a87c0da93fae",
+          "app_id": "1149994032",
+          "storefront": "gb",
+          "reference": true,
+          "v1": true,
+          "v2": true
+        },
+        {
+          "id": "a46906d834815bc99bd5",
+          "app_id": "1149994032",
+          "storefront": "gb",
+          "reference": true,
+          "v1": true,
+          "v2": true
+        },
+        {
+          "id": "8804d7be2815691e38b3",
+          "app_id": "1180884341",
+          "storefront": "gb",
+          "reference": true,
+          "v1": false,
+          "v2": true
+        },
+        {
+          "id": "ab6e2d0cd2f45aeb973e",
+          "app_id": "6466298983",
+          "storefront": "gb",
+          "reference": true,
+          "v1": true,
+          "v2": true
+        },
+        {
+          "id": "c186357441d65b456e4b",
+          "app_id": "1149994032",
+          "storefront": "gb",
+          "reference": true,
+          "v1": true,
+          "v2": true
+        },
+        {
+          "id": "563370ecabe7e6a72efb",
+          "app_id": "1149994032",
+          "storefront": "gb",
+          "reference": true,
+          "v1": true,
+          "v2": true
+        },
+        {
+          "id": "b5e92d7c4d9fa09c9d30",
+          "app_id": "1510944943",
+          "storefront": "gb",
+          "reference": false,
+          "v1": false,
+          "v2": false
+        },
+        {
+          "id": "094276960baaba85e8be",
+          "app_id": "1510944943",
+          "storefront": "gb",
+          "reference": true,
+          "v1": true,
+          "v2": true
+        },
+        {
+          "id": "5900d3cb45e548146393",
+          "app_id": "1510944943",
+          "storefront": "gb",
+          "reference": true,
+          "v1": true,
+          "v2": true
+        },
+        {
+          "id": "10b375d1d58d8259b2b1",
+          "app_id": "1510944943",
+          "storefront": "gb",
+          "reference": true,
+          "v1": true,
+          "v2": true
+        },
+        {
+          "id": "b924831d452c15759740",
+          "app_id": "1510944943",
+          "storefront": "gb",
+          "reference": true,
+          "v1": false,
+          "v2": true
+        },
+        {
+          "id": "88d8218cd72b2256bf35",
+          "app_id": "1583884012",
+          "storefront": "gb",
+          "reference": false,
+          "v1": false,
+          "v2": false
+        }
+      ]
+    },
+    "held_out": {
+      "n": 34,
+      "metrics": {
+        "v1": {
+          "tp": 11,
+          "fp": 1,
+          "fn": 6,
+          "tn": 16,
+          "precision": 0.9166666666666666,
+          "recall": 0.6470588235294118
+        },
+        "v2": {
+          "tp": 12,
+          "fp": 1,
+          "fn": 5,
+          "tn": 16,
+          "precision": 0.9230769230769231,
+          "recall": 0.7058823529411765
+        }
+      },
+      "records": [
+        {
+          "id": "51ad6e88b801d0ba21ce",
+          "app_id": "1624701477",
+          "storefront": "us",
+          "reference": false,
+          "v1": false,
+          "v2": false
+        },
+        {
+          "id": "20d52c287661bc9ee2ab",
+          "app_id": "6478287397",
+          "storefront": "us",
+          "reference": false,
+          "v1": false,
+          "v2": false
+        },
+        {
+          "id": "9fe62487c82ce6d7b78d",
+          "app_id": "1624701477",
+          "storefront": "us",
+          "reference": false,
+          "v1": false,
+          "v2": false
+        },
+        {
+          "id": "167866b50392a233e70e",
+          "app_id": "1624701477",
+          "storefront": "us",
+          "reference": false,
+          "v1": false,
+          "v2": false
+        },
+        {
+          "id": "9fd5d1cafb381485c555",
+          "app_id": "1624701477",
+          "storefront": "us",
+          "reference": true,
+          "v1": false,
+          "v2": false
+        },
+        {
+          "id": "46622055cce1092dc2ea",
+          "app_id": "1624701477",
+          "storefront": "us",
+          "reference": true,
+          "v1": true,
+          "v2": true
+        },
+        {
+          "id": "fd1bf34f4fb742a4a497",
+          "app_id": "1180884341",
+          "storefront": "us",
+          "reference": false,
+          "v1": false,
+          "v2": false
+        },
+        {
+          "id": "f7acabfa7f771eca1424",
+          "app_id": "1149994032",
+          "storefront": "us",
+          "reference": true,
+          "v1": false,
+          "v2": false
+        },
+        {
+          "id": "2d5dc7fbba9e462dbb75",
+          "app_id": "1470373330",
+          "storefront": "us",
+          "reference": false,
+          "v1": false,
+          "v2": false
+        },
+        {
+          "id": "692f548514b6bebc34c4",
+          "app_id": "1180884341",
+          "storefront": "us",
+          "reference": true,
+          "v1": true,
+          "v2": true
+        },
+        {
+          "id": "9e4c7bf6180f34f14f4f",
+          "app_id": "1470373330",
+          "storefront": "us",
+          "reference": false,
+          "v1": false,
+          "v2": false
+        },
+        {
+          "id": "0dcd96baa1454ab8233a",
+          "app_id": "6466298983",
+          "storefront": "us",
+          "reference": true,
+          "v1": true,
+          "v2": true
+        },
+        {
+          "id": "ac00c6da4c966f24eb3c",
+          "app_id": "1194582243",
+          "storefront": "us",
+          "reference": true,
+          "v1": true,
+          "v2": true
+        },
+        {
+          "id": "847c992a542c249723b8",
+          "app_id": "1510944943",
+          "storefront": "us",
+          "reference": true,
+          "v1": true,
+          "v2": true
+        },
+        {
+          "id": "ba6df02e1cd0b14bd60d",
+          "app_id": "1194582243",
+          "storefront": "us",
+          "reference": false,
+          "v1": false,
+          "v2": false
+        },
+        {
+          "id": "c8ab33f7a6984da7a372",
+          "app_id": "1510944943",
+          "storefront": "us",
+          "reference": true,
+          "v1": true,
+          "v2": true
+        },
+        {
+          "id": "863e0b98c7e92c511451",
+          "app_id": "1194582243",
+          "storefront": "us",
+          "reference": false,
+          "v1": false,
+          "v2": false
+        },
+        {
+          "id": "3c0fe1a011d5fe8a2d72",
+          "app_id": "1510944943",
+          "storefront": "us",
+          "reference": true,
+          "v1": true,
+          "v2": true
+        },
+        {
+          "id": "44703523428cc33d9c61",
+          "app_id": "1624701477",
+          "storefront": "gb",
+          "reference": true,
+          "v1": true,
+          "v2": true
+        },
+        {
+          "id": "3f2715bd78633985eab5",
+          "app_id": "1286609883",
+          "storefront": "gb",
+          "reference": true,
+          "v1": false,
+          "v2": false
+        },
+        {
+          "id": "90253faf99e42e0336a5",
+          "app_id": "6478287397",
+          "storefront": "gb",
+          "reference": true,
+          "v1": true,
+          "v2": true
+        },
+        {
+          "id": "74a1b4958ce368aeaca7",
+          "app_id": "1624701477",
+          "storefront": "gb",
+          "reference": false,
+          "v1": true,
+          "v2": true
+        },
+        {
+          "id": "7cb6354994095470ae80",
+          "app_id": "1470373330",
+          "storefront": "gb",
+          "reference": false,
+          "v1": false,
+          "v2": false
+        },
+        {
+          "id": "178d6328b34c95b158fc",
+          "app_id": "1149994032",
+          "storefront": "gb",
+          "reference": true,
+          "v1": false,
+          "v2": false
+        },
+        {
+          "id": "4bcfb8c3ca02be4f5b60",
+          "app_id": "1149994032",
+          "storefront": "gb",
+          "reference": true,
+          "v1": false,
+          "v2": true
+        },
+        {
+          "id": "ba8f0d8079f32f4e5b7a",
+          "app_id": "1470373330",
+          "storefront": "gb",
+          "reference": false,
+          "v1": false,
+          "v2": false
+        },
+        {
+          "id": "51b6890296bc71af5f83",
+          "app_id": "1470373330",
+          "storefront": "gb",
+          "reference": true,
+          "v1": false,
+          "v2": false
+        },
+        {
+          "id": "50a2878abeaed66a8587",
+          "app_id": "1149994032",
+          "storefront": "gb",
+          "reference": true,
+          "v1": true,
+          "v2": true
+        },
+        {
+          "id": "1e23a77575b5e46baf37",
+          "app_id": "1510944943",
+          "storefront": "gb",
+          "reference": false,
+          "v1": false,
+          "v2": false
+        },
+        {
+          "id": "10bb1e8a9ac5ea43ebf0",
+          "app_id": "1194582243",
+          "storefront": "gb",
+          "reference": false,
+          "v1": false,
+          "v2": false
+        },
+        {
+          "id": "15c901a564046896e2a3",
+          "app_id": "1510944943",
+          "storefront": "gb",
+          "reference": false,
+          "v1": false,
+          "v2": false
+        },
+        {
+          "id": "0eb4f350bd3f0ed5c862",
+          "app_id": "1510944943",
+          "storefront": "gb",
+          "reference": false,
+          "v1": false,
+          "v2": false
+        },
+        {
+          "id": "0e2fef5af6078e2f2912",
+          "app_id": "1510944943",
+          "storefront": "gb",
+          "reference": true,
+          "v1": true,
+          "v2": true
+        },
+        {
+          "id": "8e08c9bf6b789f711e83",
+          "app_id": "1583884012",
+          "storefront": "gb",
+          "reference": false,
+          "v1": false,
+          "v2": false
+        }
+      ]
+    }
+  }
+}
