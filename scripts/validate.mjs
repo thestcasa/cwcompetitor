@@ -49,3 +49,19 @@ for(const route of routes){
   if(route==="methodology")assert(html.includes("Classification quality check"),route);
 }
 console.log("Validated "+routes.length+" portfolio, product and methodology routes.");
+const expansion=JSON.parse(readFileSync("dist/expansion.json","utf8"));
+assert(expansion.cells.length===144 && expansion.stats.apple_listing_count===72 && expansion.stats.play_listing_count===66);
+assert(expansion.stats.apple_empty_pages===248 && expansion.stats.eligible_benchmarks===0);
+assert(expansion.benchmarks.every(b=>!b.eligible&&b.gap===null));
+sandbox.expansion=expansion;vm.runInContext("state.expansion=expansion",sandbox);
+const explorerRoutes=["all",...expansion.markets].flatMap(m=>["both","ios","android"].flatMap(p=>["all","Learna","Retake","Cleanup"].map(a=>`markets/${m}/${p}/${a}`)));
+for(const route of explorerRoutes){
+  sandbox.location.hash="#"+route;vm.runInContext("setRoute();render()",sandbox);const html=nodes.get("#content").innerHTML;
+  assert(html.includes("Market & platform explorer")&&html.includes("Competitive landscape")&&html.includes("Review ingestion health"),route);
+  assert(!html.includes("undefined")&&!html.includes("NaN"),route);
+  const [,market,platform,product]=route.split("/");
+  if(platform==="android")assert(!html.includes("<th>Contiguous pages</th>"),route);
+  if(platform==="ios")assert(!html.includes("visible selected-review card appearances"),route);
+  if(product==="Retake"&&platform==="both")assert(html.includes("Retake: lower Android listing rating"),route);
+}
+console.log("Validated "+explorerRoutes.length+" market explorer routes.");

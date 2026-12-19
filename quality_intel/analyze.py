@@ -124,7 +124,7 @@ def pool_groups(groups):
                 "versions":sorted([{"version":v,**combine_summaries(rr)} for v,rr in versions.items()],key=lambda x:-x["n"]),
                 "evidence":[{"theme":theme,"matched_count":count,"reviews":examples[theme]}
                             for theme,count in sorted(matched["themes"].items(),key=lambda x:-x[1])],
-                "markets":[{"country":g["country"],**{k:m[k] for k in ("matched","full","listing","coverage_start","coverage_end","fetch_complete")}}
+                "markets":[{"country":g["country"],**{k:m[k] for k in ("matched","full","listing","coverage_start","coverage_end","fetch_complete","coverage")}}
                            for g,m in zip(strata,parts)]})
         target=next(m for m in members if m["codeway"])
         sufficient=bool(total and all(g["window_start"] for g in strata) and
@@ -196,6 +196,22 @@ def common_window(g,groups):
         markets.append({"country":p["country"],"members":counts,"target_rate":t["rate"],"target_n":t["n"],"sufficient":eligible,"peer_mean":peer,"gap":t["rate"]-peer if eligible else None})
     return {"start":start,"end":end,"markets":markets}
 
+def contiguous_prefix(logs, requested):
+    """Use only consecutively nonempty successful pages from page 1.
+
+    An empty or failed page followed by records is a coverage hole, not proof
+    of exhaustion. Later pages cannot extend the matched-window lower bound.
+    """
+    by_page={r["page"]:r for r in logs}
+    prefix=0
+    for p in range(1,requested+1):
+        r=by_page.get(p)
+        if r is None or r["status"]!="ok" or not r["record_count"]:break
+        prefix=p
+    hole=any(p>prefix and r["status"]=="ok" and r["record_count"]>0 for p,r in by_page.items())
+    complete=len(by_page)==requested and all(r["status"]=="ok" for r in by_page.values()) and prefix>0
+    return prefix,hole,complete
+
 def analyze(db, apps, run_id=None, window_days=30, audit=None):
     con=connect(db)
     if run_id is None:
@@ -217,18 +233,19 @@ def analyze(db, apps, run_id=None, window_days=30, audit=None):
     for country in countries:
         for vertical in dict.fromkeys(a["vertical"] for a in apps):
             selected=[a for a in apps if a["vertical"]==vertical]
-            records={}
+            records={}; complete_logs={}; coverage={}
             for a in selected:
+                logs=con.execute("SELECT page,status,record_count FROM fetch_log WHERE run_id=? AND app_id=? AND storefront=?",(rid,a["id"],country)).fetchall()
+                prefix,hole,complete=contiguous_prefix(logs,run["pages"])
+                valid_urls={r["url"] for r in con.execute("SELECT url FROM fetch_log WHERE run_id=? AND app_id=? AND storefront=? AND page<=?",(rid,a["id"],country,prefix))}
+                complete_logs[a["id"]]=complete
+                coverage[a["id"]]={"prefix_pages":prefix,"requested_pages":run["pages"],"hole":hole}
                 rows=[dict(r) for r in con.execute("SELECT * FROM review_observations WHERE run_id=? AND app_id=? AND storefront=? AND updated_at<? ORDER BY updated_at DESC",
                     (rid,a["id"],country,str(end+dt.timedelta(days=1))))]
-                records[a["id"]]=rows
+                records[a["id"]]=[r for r in rows if r["source_url"] in valid_urls]
             # Exclude first (possibly partially truncated) date for each feed.
             all_have=all(records[a["id"]] for a in selected)
             start=max([end-dt.timedelta(days=window_days-1)]+[min(date(r) for r in records[a["id"]])+dt.timedelta(days=1) for a in selected if records[a["id"]]]) if all_have else None
-            complete_logs={}
-            for a in selected:
-                logs=con.execute("SELECT status,record_count FROM fetch_log WHERE run_id=? AND app_id=? AND storefront=?",(rid,a["id"],country)).fetchall()
-                complete_logs[a["id"]]=(len(logs)==run["pages"] and all(r["status"]=="ok" for r in logs))
             valid_window=bool(start and start<=end and all(complete_logs.values()))
             members=[]
             for a in selected:
@@ -247,7 +264,7 @@ def analyze(db, apps, run_id=None, window_days=30, audit=None):
                 for r in aligned: days[str(date(r))].append(r)
                 daily=[{"date":day,"n":len(rr),"negative":sum(r["rating"]<=2 for r in rr)} for day,rr in sorted(days.items())]
                 members.append(a|{"listing":dict(listing) if listing else None,"coverage_start":str(min(map(date,rows))) if rows else None,
-                      "coverage_end":str(max(map(date,rows))) if rows else None,"fetch_complete":complete_logs[a["id"]],
+                      "coverage_end":str(max(map(date,rows))) if rows else None,"fetch_complete":complete_logs[a["id"]],"coverage":coverage[a["id"]],
                       "matched":metric,"full":full,"daily":daily,"versions":version_stats,"evidence":[{
                           "theme":theme,"matched_count":metric["themes"].get(theme,0),
                           "reviews":[snippet(r)|{"theme_flags":themes(r,vertical)} for r in aligned if r["rating"]<=2 and theme in themes(r,vertical) and r.get("evidence_excerpt")][:2]

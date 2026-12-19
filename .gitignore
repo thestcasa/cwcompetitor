@@ -6,3 +6,5 @@ site-deploy.tar.gz
 data/*.sqlite
 data/*.sqlite-*
 output/new-analysis.json
+output/play-candidate.json
+output/candidates/

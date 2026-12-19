@@ -23,7 +23,7 @@ def refresh(db,out,pages=4,workers=4):
     rid=ingest(db,apps,["us","gb"],pages,workers)
     snap=analyze(db,apps,rid)
     assert snap["stats"]["pages"]==2*len(apps)*pages
-    healthy=snap["stats"]["ok"]==snap["stats"]["pages"] and snap["stats"]["listing_snapshots"]==2*len(apps)
+    healthy=snap["stats"]["ok"]==snap["stats"]["pages"] and snap["stats"]["listing_snapshots"]==2*len(apps) and all(m["coverage"]["prefix_pages"]==pages and not m["coverage"]["hole"] for g in snap["groups"] if g["country"]!="all" for m in g["members"])
     # Quarantine incomplete candidates; never promote automatically.
     path=out/f"{rid}.{'candidate' if healthy else 'quarantine'}.json"
     atomic_write(path,snap)

@@ -45,6 +45,11 @@
           "coverage_start": "2026-12-09",
           "coverage_end": "2026-12-17",
           "fetch_complete": true,
+          "coverage": {
+            "prefix_pages": 4,
+            "requested_pages": 4,
+            "hole": false
+          },
           "matched": {
             "n": 181,
             "negative": 13,
@@ -269,6 +274,11 @@
           "coverage_start": "2026-07-21",
           "coverage_end": "2026-12-16",
           "fetch_complete": true,
+          "coverage": {
+            "prefix_pages": 4,
+            "requested_pages": 4,
+            "hole": false
+          },
           "matched": {
             "n": 16,
             "negative": 10,
@@ -602,6 +612,11 @@
           "coverage_start": "2026-09-06",
           "coverage_end": "2026-12-16",
           "fetch_complete": true,
+          "coverage": {
+            "prefix_pages": 4,
+            "requested_pages": 4,
+            "hole": false
+          },
           "matched": {
             "n": 10,
             "negative": 2,
@@ -885,6 +900,11 @@
           "coverage_start": "2026-01-06",
           "coverage_end": "2026-12-11",
           "fetch_complete": true,
+          "coverage": {
+            "prefix_pages": 4,
+            "requested_pages": 4,
+            "hole": false
+          },
           "matched": {
             "n": 1,
             "negative": 0,
@@ -1060,6 +1080,11 @@
           "coverage_start": "2026-10-05",
           "coverage_end": "2026-12-15",
           "fetch_complete": true,
+          "coverage": {
+            "prefix_pages": 4,
+            "requested_pages": 4,
+            "hole": false
+          },
           "matched": {
             "n": 84,
             "negative": 24,
@@ -1506,6 +1531,11 @@
           "coverage_start": "2026-10-03",
           "coverage_end": "2026-12-17",
           "fetch_complete": true,
+          "coverage": {
+            "prefix_pages": 4,
+            "requested_pages": 4,
+            "hole": false
+          },
           "matched": {
             "n": 88,
             "negative": 37,
@@ -1895,9 +1925,14 @@
             "release_date": "2026-12-14T21:38:48Z",
             "url": "https://apps.apple.com/us/app/remini-ai-photo-enhancer/id1470373330?uo=4"
           },
-          "coverage_start": "2026-10-05",
+          "coverage_start": "2026-11-09",
           "coverage_end": "2026-12-16",
           "fetch_complete": true,
+          "coverage": {
+            "prefix_pages": 2,
+            "requested_pages": 4,
+            "hole": true
+          },
           "matched": {
             "n": 81,
             "negative": 31,
@@ -1923,27 +1958,27 @@
             }
           },
           "full": {
-            "n": 150,
-            "negative": 52,
-            "rate": 0.3466666666666667,
+            "n": 100,
+            "negative": 34,
+            "rate": 0.34,
             "ci": [
-              0.27519387418426633,
-              0.4257972751537541
+              0.25461379497543,
+              0.43722454341689065
             ],
-            "mean": 3.5866666666666664,
+            "mean": 3.63,
             "themes": {
-              "Billing / subscription": 20,
+              "Billing / subscription": 13,
               "Usability / access": 3,
               "Image output quality": 1,
-              "Technical reliability": 6
+              "Technical reliability": 4
             },
-            "unclassified": 29,
+            "unclassified": 19,
             "stars": {
-              "1": 43,
-              "2": 9,
-              "3": 4,
-              "4": 5,
-              "5": 89
+              "1": 28,
+              "2": 6,
+              "3": 2,
+              "4": 3,
+              "5": 61
             }
           },
           "daily": [
@@ -2477,6 +2512,11 @@
           "coverage_start": "2026-09-05",
           "coverage_end": "2026-12-15",
           "fetch_complete": true,
+          "coverage": {
+            "prefix_pages": 4,
+            "requested_pages": 4,
+            "hole": false
+          },
           "matched": {
             "n": 45,
             "negative": 32,
@@ -2999,6 +3039,11 @@
           "coverage_start": "2026-12-11",
           "coverage_end": "2026-12-17",
           "fetch_complete": true,
+          "coverage": {
+            "prefix_pages": 4,
+            "requested_pages": 4,
+            "hole": false
+          },
           "matched": {
             "n": 187,
             "negative": 40,
@@ -3295,6 +3340,11 @@
           "coverage_start": "2026-12-04",
           "coverage_end": "2026-12-17",
           "fetch_complete": true,
+          "coverage": {
+            "prefix_pages": 4,
+            "requested_pages": 4,
+            "hole": false
+          },
           "matched": {
             "n": 88,
             "negative": 13,
@@ -3545,6 +3595,11 @@
           "coverage_start": "2026-12-02",
           "coverage_end": "2026-12-17",
           "fetch_complete": true,
+          "coverage": {
+            "prefix_pages": 4,
+            "requested_pages": 4,
+            "hole": false
+          },
           "matched": {
             "n": 75,
             "negative": 2,
@@ -3808,6 +3863,11 @@
           "coverage_start": "2026-11-18",
           "coverage_end": "2026-12-17",
           "fetch_complete": true,
+          "coverage": {
+            "prefix_pages": 4,
+            "requested_pages": 4,
+            "hole": false
+          },
           "matched": {
             "n": 35,
             "negative": 14,
@@ -4199,6 +4259,11 @@
           "coverage_start": "2026-08-14",
           "coverage_end": "2026-12-16",
           "fetch_complete": true,
+          "coverage": {
+            "prefix_pages": 4,
+            "requested_pages": 4,
+            "hole": false
+          },
           "matched": {
             "n": 50,
             "negative": 3,
@@ -4534,6 +4599,11 @@
           "coverage_start": "2025-04-08",
           "coverage_end": "2026-12-16",
           "fetch_complete": true,
+          "coverage": {
+            "prefix_pages": 4,
+            "requested_pages": 4,
+            "hole": false
+          },
           "matched": {
             "n": 10,
             "negative": 5,
@@ -4837,6 +4907,11 @@
           "coverage_start": "2021-04-18",
           "coverage_end": "2026-12-06",
           "fetch_complete": true,
+          "coverage": {
+            "prefix_pages": 1,
+            "requested_pages": 4,
+            "hole": false
+          },
           "matched": {
             "n": 4,
             "negative": 2,
@@ -5003,6 +5078,11 @@
           "coverage_start": "2023-04-26",
           "coverage_end": "2026-12-11",
           "fetch_complete": true,
+          "coverage": {
+            "prefix_pages": 2,
+            "requested_pages": 4,
+            "hole": false
+          },
           "matched": {
             "n": 3,
             "negative": 0,
@@ -5182,6 +5262,11 @@
           "coverage_start": "2024-07-15",
           "coverage_end": "2026-12-05",
           "fetch_complete": true,
+          "coverage": {
+            "prefix_pages": 4,
+            "requested_pages": 4,
+            "hole": false
+          },
           "matched": {
             "n": 4,
             "negative": 1,
@@ -5398,6 +5483,11 @@
           "coverage_start": "2025-10-09",
           "coverage_end": "2026-12-01",
           "fetch_complete": true,
+          "coverage": {
+            "prefix_pages": 4,
+            "requested_pages": 4,
+            "hole": false
+          },
           "matched": {
             "n": 4,
             "negative": 1,
@@ -5536,6 +5626,11 @@
           "coverage_start": "2025-12-22",
           "coverage_end": "2026-12-16",
           "fetch_complete": true,
+          "coverage": {
+            "prefix_pages": 4,
+            "requested_pages": 4,
+            "hole": false
+          },
           "matched": {
             "n": 7,
             "negative": 4,
@@ -5802,6 +5897,11 @@
           "coverage_start": "2025-03-21",
           "coverage_end": "2026-12-11",
           "fetch_complete": true,
+          "coverage": {
+            "prefix_pages": 4,
+            "requested_pages": 4,
+            "hole": false
+          },
           "matched": {
             "n": 7,
             "negative": 7,
@@ -6073,6 +6173,11 @@
           "coverage_start": "2026-09-29",
           "coverage_end": "2026-12-16",
           "fetch_complete": true,
+          "coverage": {
+            "prefix_pages": 4,
+            "requested_pages": 4,
+            "hole": false
+          },
           "matched": {
             "n": 84,
             "negative": 44,
@@ -6523,6 +6628,11 @@
           "coverage_start": "2026-04-10",
           "coverage_end": "2026-12-16",
           "fetch_complete": true,
+          "coverage": {
+            "prefix_pages": 4,
+            "requested_pages": 4,
+            "hole": false
+          },
           "matched": {
             "n": 42,
             "negative": 8,
@@ -6845,6 +6955,11 @@
           "coverage_start": "2026-10-01",
           "coverage_end": "2026-12-16",
           "fetch_complete": true,
+          "coverage": {
+            "prefix_pages": 4,
+            "requested_pages": 4,
+            "hole": false
+          },
           "matched": {
             "n": 71,
             "negative": 2,
@@ -7183,6 +7298,11 @@
           "coverage_start": "2026-07-12",
           "coverage_end": "2026-12-16",
           "fetch_complete": true,
+          "coverage": {
+            "prefix_pages": 4,
+            "requested_pages": 4,
+            "hole": false
+          },
           "matched": {
             "n": 24,
             "negative": 10,
@@ -7643,6 +7763,11 @@
           "coverage_start": null,
           "coverage_end": null,
           "fetch_complete": true,
+          "coverage": {
+            "prefix_pages": 4,
+            "requested_pages": 4,
+            "hole": false
+          },
           "matched": {
             "n": 231,
             "negative": 16,
@@ -8061,7 +8186,12 @@
               },
               "coverage_start": "2026-12-09",
               "coverage_end": "2026-12-17",
-              "fetch_complete": true
+              "fetch_complete": true,
+              "coverage": {
+                "prefix_pages": 4,
+                "requested_pages": 4,
+                "hole": false
+              }
             },
             {
               "country": "gb",
@@ -8123,7 +8253,12 @@
               },
               "coverage_start": "2026-08-14",
               "coverage_end": "2026-12-16",
-              "fetch_complete": true
+              "fetch_complete": true,
+              "coverage": {
+                "prefix_pages": 4,
+                "requested_pages": 4,
+                "hole": false
+              }
             }
           ],
           "friction": {
@@ -8158,6 +8293,11 @@
           "coverage_start": null,
           "coverage_end": null,
           "fetch_complete": true,
+          "coverage": {
+            "prefix_pages": 4,
+            "requested_pages": 4,
+            "hole": false
+          },
           "matched": {
             "n": 26,
             "negative": 15,
@@ -8603,7 +8743,12 @@
               },
               "coverage_start": "2026-07-21",
               "coverage_end": "2026-12-16",
-              "fetch_complete": true
+              "fetch_complete": true,
+              "coverage": {
+                "prefix_pages": 4,
+                "requested_pages": 4,
+                "hole": false
+              }
             },
             {
               "country": "gb",
@@ -8670,7 +8815,12 @@
               },
               "coverage_start": "2025-04-08",
               "coverage_end": "2026-12-16",
-              "fetch_complete": true
+              "fetch_complete": true,
+              "coverage": {
+                "prefix_pages": 4,
+                "requested_pages": 4,
+                "hole": false
+              }
             }
           ],
           "friction": {
@@ -8705,6 +8855,11 @@
           "coverage_start": null,
           "coverage_end": null,
           "fetch_complete": true,
+          "coverage": {
+            "prefix_pages": 4,
+            "requested_pages": 4,
+            "hole": false
+          },
           "matched": {
             "n": 14,
             "negative": 4,
@@ -9035,7 +9190,12 @@
               },
               "coverage_start": "2026-09-06",
               "coverage_end": "2026-12-16",
-              "fetch_complete": true
+              "fetch_complete": true,
+              "coverage": {
+                "prefix_pages": 4,
+                "requested_pages": 4,
+                "hole": false
+              }
             },
             {
               "country": "gb",
@@ -9096,7 +9256,12 @@
               },
               "coverage_start": "2021-04-18",
               "coverage_end": "2026-12-06",
-              "fetch_complete": true
+              "fetch_complete": true,
+              "coverage": {
+                "prefix_pages": 1,
+                "requested_pages": 4,
+                "hole": false
+              }
             }
           ],
           "friction": {
@@ -9131,6 +9296,11 @@
           "coverage_start": null,
           "coverage_end": null,
           "fetch_complete": true,
+          "coverage": {
+            "prefix_pages": 4,
+            "requested_pages": 4,
+            "hole": false
+          },
           "matched": {
             "n": 4,
             "negative": 0,
@@ -9348,7 +9518,12 @@
               },
               "coverage_start": "2026-01-06",
               "coverage_end": "2026-12-11",
-              "fetch_complete": true
+              "fetch_complete": true,
+              "coverage": {
+                "prefix_pages": 4,
+                "requested_pages": 4,
+                "hole": false
+              }
             },
             {
               "country": "gb",
@@ -9409,7 +9584,12 @@
               },
               "coverage_start": "2023-04-26",
               "coverage_end": "2026-12-11",
-              "fetch_complete": true
+              "fetch_complete": true,
+              "coverage": {
+                "prefix_pages": 2,
+                "requested_pages": 4,
+                "hole": false
+              }
             }
           ],
           "friction": {
@@ -9554,6 +9734,11 @@
           "coverage_start": null,
           "coverage_end": null,
           "fetch_complete": true,
+          "coverage": {
+            "prefix_pages": 4,
+            "requested_pages": 4,
+            "hole": false
+          },
           "matched": {
             "n": 88,
             "negative": 25,
@@ -10063,7 +10248,12 @@
               },
               "coverage_start": "2026-10-05",
               "coverage_end": "2026-12-15",
-              "fetch_complete": true
+              "fetch_complete": true,
+              "coverage": {
+                "prefix_pages": 4,
+                "requested_pages": 4,
+                "hole": false
+              }
             },
             {
               "country": "gb",
@@ -10129,7 +10319,12 @@
               },
               "coverage_start": "2024-07-15",
               "coverage_end": "2026-12-05",
-              "fetch_complete": true
+              "fetch_complete": true,
+              "coverage": {
+                "prefix_pages": 4,
+                "requested_pages": 4,
+                "hole": false
+              }
             }
           ],
           "friction": {
@@ -10164,6 +10359,11 @@
           "coverage_start": null,
           "coverage_end": null,
           "fetch_complete": true,
+          "coverage": {
+            "prefix_pages": 4,
+            "requested_pages": 4,
+            "hole": false
+          },
           "matched": {
             "n": 92,
             "negative": 38,
@@ -10598,7 +10798,12 @@
               },
               "coverage_start": "2026-10-03",
               "coverage_end": "2026-12-17",
-              "fetch_complete": true
+              "fetch_complete": true,
+              "coverage": {
+                "prefix_pages": 4,
+                "requested_pages": 4,
+                "hole": false
+              }
             },
             {
               "country": "gb",
@@ -10663,7 +10868,12 @@
               },
               "coverage_start": "2025-10-09",
               "coverage_end": "2026-12-01",
-              "fetch_complete": true
+              "fetch_complete": true,
+              "coverage": {
+                "prefix_pages": 4,
+                "requested_pages": 4,
+                "hole": false
+              }
             }
           ],
           "friction": {
@@ -10698,6 +10908,11 @@
           "coverage_start": null,
           "coverage_end": null,
           "fetch_complete": true,
+          "coverage": {
+            "prefix_pages": 2,
+            "requested_pages": 4,
+            "hole": true
+          },
           "matched": {
             "n": 88,
             "negative": 35,
@@ -10723,28 +10938,28 @@
             }
           },
           "full": {
-            "n": 350,
-            "negative": 123,
-            "rate": 0.3514285714285714,
+            "n": 300,
+            "negative": 105,
+            "rate": 0.35,
             "ci": [
-              0.3032704845151329,
-              0.40281268942484466
+              0.2982310964752725,
+              0.4055619325240481
             ],
-            "mean": 3.5228571428571427,
+            "mean": 3.526666666666667,
             "themes": {
-              "Billing / subscription": 40,
+              "Billing / subscription": 33,
               "Usability / access": 8,
               "Image output quality": 12,
-              "Technical reliability": 11,
+              "Technical reliability": 9,
               "Privacy / trust": 1
             },
-            "unclassified": 71,
+            "unclassified": 61,
             "stars": {
-              "1": 107,
-              "2": 16,
-              "3": 14,
-              "4": 13,
-              "5": 200
+              "1": 92,
+              "2": 13,
+              "3": 12,
+              "4": 11,
+              "5": 172
             }
           },
           "daily": [
@@ -11302,27 +11517,27 @@
                 }
               },
               "full": {
-                "n": 150,
-                "negative": 52,
-                "rate": 0.3466666666666667,
+                "n": 100,
+                "negative": 34,
+                "rate": 0.34,
                 "ci": [
-                  0.27519387418426633,
-                  0.4257972751537541
+                  0.25461379497543,
+                  0.43722454341689065
                 ],
-                "mean": 3.5866666666666664,
+                "mean": 3.63,
                 "themes": {
-                  "Billing / subscription": 20,
+                  "Billing / subscription": 13,
                   "Usability / access": 3,
                   "Image output quality": 1,
-                  "Technical reliability": 6
+                  "Technical reliability": 4
                 },
-                "unclassified": 29,
+                "unclassified": 19,
                 "stars": {
-                  "1": 43,
-                  "2": 9,
-                  "3": 4,
-                  "4": 5,
-                  "5": 89
+                  "1": 28,
+                  "2": 6,
+                  "3": 2,
+                  "4": 3,
+                  "5": 61
                 }
               },
               "listing": {
@@ -11338,9 +11553,14 @@
                 "release_date": "2026-12-14T21:38:48Z",
                 "url": "https://apps.apple.com/us/app/remini-ai-photo-enhancer/id1470373330?uo=4"
               },
-              "coverage_start": "2026-10-05",
+              "coverage_start": "2026-11-09",
               "coverage_end": "2026-12-16",
-              "fetch_complete": true
+              "fetch_complete": true,
+              "coverage": {
+                "prefix_pages": 2,
+                "requested_pages": 4,
+                "hole": true
+              }
             },
             {
               "country": "gb",
@@ -11406,7 +11626,12 @@
               },
               "coverage_start": "2025-12-22",
               "coverage_end": "2026-12-16",
-              "fetch_complete": true
+              "fetch_complete": true,
+              "coverage": {
+                "prefix_pages": 4,
+                "requested_pages": 4,
+                "hole": false
+              }
             }
           ],
           "friction": {
@@ -11441,6 +11666,11 @@
           "coverage_start": null,
           "coverage_end": null,
           "fetch_complete": true,
+          "coverage": {
+            "prefix_pages": 4,
+            "requested_pages": 4,
+            "hole": false
+          },
           "matched": {
             "n": 52,
             "negative": 39,
@@ -12014,7 +12244,12 @@
               },
               "coverage_start": "2026-09-05",
               "coverage_end": "2026-12-15",
-              "fetch_complete": true
+              "fetch_complete": true,
+              "coverage": {
+                "prefix_pages": 4,
+                "requested_pages": 4,
+                "hole": false
+              }
             },
             {
               "country": "gb",
@@ -12080,7 +12315,12 @@
               },
               "coverage_start": "2025-03-21",
               "coverage_end": "2026-12-11",
-              "fetch_complete": true
+              "fetch_complete": true,
+              "coverage": {
+                "prefix_pages": 4,
+                "requested_pages": 4,
+                "hole": false
+              }
             }
           ],
           "friction": {
@@ -12244,6 +12484,11 @@
           "coverage_start": null,
           "coverage_end": null,
           "fetch_complete": true,
+          "coverage": {
+            "prefix_pages": 4,
+            "requested_pages": 4,
+            "hole": false
+          },
           "matched": {
             "n": 271,
             "negative": 84,
@@ -12843,7 +13088,12 @@
               },
               "coverage_start": "2026-12-11",
               "coverage_end": "2026-12-17",
-              "fetch_complete": true
+              "fetch_complete": true,
+              "coverage": {
+                "prefix_pages": 4,
+                "requested_pages": 4,
+                "hole": false
+              }
             },
             {
               "country": "gb",
@@ -12912,7 +13162,12 @@
               },
               "coverage_start": "2026-09-29",
               "coverage_end": "2026-12-16",
-              "fetch_complete": true
+              "fetch_complete": true,
+              "coverage": {
+                "prefix_pages": 4,
+                "requested_pages": 4,
+                "hole": false
+              }
             }
           ],
           "friction": {
@@ -12947,6 +13202,11 @@
           "coverage_start": null,
           "coverage_end": null,
           "fetch_complete": true,
+          "coverage": {
+            "prefix_pages": 4,
+            "requested_pages": 4,
+            "hole": false
+          },
           "matched": {
             "n": 130,
             "negative": 21,
@@ -13398,7 +13658,12 @@
               },
               "coverage_start": "2026-12-04",
               "coverage_end": "2026-12-17",
-              "fetch_complete": true
+              "fetch_complete": true,
+              "coverage": {
+                "prefix_pages": 4,
+                "requested_pages": 4,
+                "hole": false
+              }
             },
             {
               "country": "gb",
@@ -13465,7 +13730,12 @@
               },
               "coverage_start": "2026-04-10",
               "coverage_end": "2026-12-16",
-              "fetch_complete": true
+              "fetch_complete": true,
+              "coverage": {
+                "prefix_pages": 4,
+                "requested_pages": 4,
+                "hole": false
+              }
             }
           ],
           "friction": {
@@ -13500,6 +13770,11 @@
           "coverage_start": null,
           "coverage_end": null,
           "fetch_complete": true,
+          "coverage": {
+            "prefix_pages": 4,
+            "requested_pages": 4,
+            "hole": false
+          },
           "matched": {
             "n": 146,
             "negative": 4,
@@ -13958,7 +14233,12 @@
               },
               "coverage_start": "2026-12-02",
               "coverage_end": "2026-12-17",
-              "fetch_complete": true
+              "fetch_complete": true,
+              "coverage": {
+                "prefix_pages": 4,
+                "requested_pages": 4,
+                "hole": false
+              }
             },
             {
               "country": "gb",
@@ -14023,7 +14303,12 @@
               },
               "coverage_start": "2026-10-01",
               "coverage_end": "2026-12-16",
-              "fetch_complete": true
+              "fetch_complete": true,
+              "coverage": {
+                "prefix_pages": 4,
+                "requested_pages": 4,
+                "hole": false
+              }
             }
           ],
           "friction": {
@@ -14058,6 +14343,11 @@
           "coverage_start": null,
           "coverage_end": null,
           "fetch_complete": true,
+          "coverage": {
+            "prefix_pages": 4,
+            "requested_pages": 4,
+            "hole": false
+          },
           "matched": {
             "n": 59,
             "negative": 24,
@@ -14668,7 +14958,12 @@
               },
               "coverage_start": "2026-11-18",
               "coverage_end": "2026-12-17",
-              "fetch_complete": true
+              "fetch_complete": true,
+              "coverage": {
+                "prefix_pages": 4,
+                "requested_pages": 4,
+                "hole": false
+              }
             },
             {
               "country": "gb",
@@ -14737,7 +15032,12 @@
               },
               "coverage_start": "2026-07-12",
               "coverage_end": "2026-12-16",
-              "fetch_complete": true
+              "fetch_complete": true,
+              "coverage": {
+                "prefix_pages": 4,
+                "requested_pages": 4,
+                "hole": false
+              }
             }
           ],
           "friction": {

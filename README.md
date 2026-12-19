@@ -2,6 +2,26 @@
 
 An independent, evidence-led product-observability prototype for Codeway's Learna, Retake and Cleanup, with nine selected competitors. It is not an official Codeway product and has no access to internal company data.
 
+## December 19 expansion — Market & platform explorer
+
+The dashboard now includes [Market & platform explorer](https://cwcompetitor.onrender.com/#markets/all/both/all), a dated snapshot of 12 product/peer identities, six requested markets (US, UK, DE, FR, ES, IT), and two stores. It contains **138 verified listing snapshots**: 72 Apple and 66 Google Play; six Clever Cleaner Android cells are explicitly unmapped. The original December 18 written-review pilot remains independent. Google Play public listing rating/count/download band are distinct historical metrics: no Android written-review benchmark or pooled store rating is inferred. Publicly selected review-card appearances are not a representative sample.
+
+The new Apple RSS run returned 1,931 distinct written-review observations, but only 40 of 288 requested pages were nonempty and 24 app-market cells had pagination holes. The fresh review candidate is quarantined from benchmarking; all 18 expanded matched-review groups are withheld. The archived pilot was re-audited with a contiguous-prefix check, finding a Remini US gap outside the matched comparison period. Existing benchmark results are unchanged. See [AUDIT.md](AUDIT.md) for before/after findings, limitations and validation.
+
+Build the reproducible expanded summary without credentials or network access:
+
+```bash
+python -m quality_intel.expansion --archive data/expansion_snapshot.json.gz --out dist/expansion.json
+```
+
+Collect a new candidate on a private machine with network access:
+
+```bash
+python scripts/refresh_expansion.py --private-db /private/reviews.sqlite --candidate-dir /private/candidates
+```
+
+The GitHub Actions workflow `Daily research candidate` is configured for 04:17 UTC daily, with manual dispatch support, read-only repository permissions and 30-day derived candidate artifact retention. It does not update the dashboard automatically; review data quality and promote a new snapshot explicitly. Hosted runners are ephemeral; use the persistent private runner for incremental raw upserts. No raw database is uploaded. The cross-store adapter uses public listing JSON-LD only; authorized/ licensed recent Android review data is still needed for matched-window cross-platform comparisons. New European language keyword rules are exploratory, not independently validated.
+
 ## Pilot results
 
 The archived December 18, 2026 pilot contains **4,479 distinct written-review observations**, 24 App Store listing snapshots, 96 successful RSS page fetches, 12 apps and two storefronts (US and UK).
@@ -32,7 +52,7 @@ node scripts/validate.mjs
 python -m http.server 8000 --directory dist
 ```
 
-Open http://localhost:8000. The snapshot is frozen rather than refreshed automatically.
+Open http://localhost:8000. Both deployed snapshots are frozen; the candidate workflow does not promote them automatically.
 
 To collect another research run (requires internet access; does not replace prior run observations):
 
@@ -49,7 +69,7 @@ python scripts/refresh_candidate.py --private-db /private/reviews.sqlite --candi
 # 0 4 * * * cd /path/to/cwcompetitor && python scripts/refresh_candidate.py --private-db /private/reviews.sqlite --candidate-dir /private/candidates
 ```
 
-The runner persists incremental raw observations, archives a candidate and run manifest, quarantines incomplete fetches/listing coverage, and never modifies the deployed pilot. A scheduled worker has not been enabled; repeated history is not yet available. Run with `--pages 8` for broader coverage where the feed supports it. The analysis CLI supports `--window-days 1..30`, while the UI presents the pilot matched window and same-date country sensitivity.
+The runner persists incremental raw observations, archives a candidate and run manifest, quarantines incomplete fetches/listing coverage, and never modifies the deployed pilot. The legacy private pilot runner is unscheduled; the separate expanded candidate workflow is configured in GitHub Actions. Repeated successful collection history is not yet available. Run with `--pages 8` for broader coverage where the feed supports it. The analysis CLI supports `--window-days 1..30`, while the UI presents the pilot matched window and same-date country sensitivity.
 
 ## Architecture
 
