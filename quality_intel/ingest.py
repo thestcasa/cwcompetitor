@@ -25,6 +25,10 @@ CREATE TABLE IF NOT EXISTS fetch_log (
  run_id TEXT, app_id TEXT, storefront TEXT, page INTEGER, url TEXT,
  fetched_at TEXT, status TEXT, record_count INTEGER, error TEXT,
  PRIMARY KEY(run_id,app_id,storefront,page));
+CREATE TABLE IF NOT EXISTS cell_attempts (
+ run_id TEXT, app_id TEXT, storefront TEXT, attempt INTEGER,
+ fetched_at TEXT, nonempty_pages INTEGER, contiguous_pages INTEGER, errors INTEGER, selected INTEGER,
+ PRIMARY KEY(run_id,app_id,storefront,attempt));
 CREATE TABLE IF NOT EXISTS listing_snapshot (
  run_id TEXT, app_id TEXT, storefront TEXT, fetched_at TEXT, title TEXT, seller TEXT,
  rating REAL, rating_count INTEGER, version TEXT, release_date TEXT, url TEXT,
@@ -107,7 +111,22 @@ def persist_page(conn,run_id,result):
         (run_id,app_id,country,review_id,updated,rating,version,title,body,url))
     conn.commit()
 
-def ingest(path, apps, countries, pages, workers):
+def score_cell(rows):
+    prefix=0
+    for row in rows:
+        if row[5]!="ok" or not row[6]: break
+        prefix+=1
+    return prefix,sum(bool(r[6]) and r[5]=="ok" for r in rows),-sum(r[5]!="ok" for r in rows)
+
+def get_cell(app_id,country,pages,repair=True):
+    """Retry a cell once, preserving one coherent page sequence."""
+    attempts=[[get_page(app_id,country,p) for p in range(1,pages+1)]]
+    if repair and score_cell(attempts[0])[0]<pages:
+        attempts.append([get_page(app_id,country,p) for p in range(1,pages+1)])
+    chosen=max(range(len(attempts)),key=lambda i:(score_cell(attempts[i]),i))
+    return attempts[chosen],[(i+1,rows[-1][4],score_cell(rows)[1],score_cell(rows)[0],-score_cell(rows)[2],int(i==chosen)) for i,rows in enumerate(attempts)]
+
+def ingest(path, apps, countries, pages, workers, repair=True):
     run_id=uuid.uuid4().hex[:12]
     conn=connect(path)
     conn.execute("INSERT INTO runs VALUES (?,?,?,?,?)",
@@ -128,14 +147,15 @@ def ingest(path, apps, countries, pages, workers):
             print(f"Metadata {country}: {len(rows)} results",flush=True)
         except Exception as exc:
             print(f"Metadata {country} unavailable: {exc}",flush=True)
-    jobs=[(a["id"],c,p) for p in range(1,pages+1) for c in countries for a in apps]
+    jobs=[(a["id"],c) for c in countries for a in apps]
     with concurrent.futures.ThreadPoolExecutor(max_workers=workers) as pool:
-        futures=[pool.submit(get_page,*job) for job in jobs]
+        futures=[pool.submit(get_cell,*job,pages,repair) for job in jobs]
         for j,future in enumerate(concurrent.futures.as_completed(futures),1):
-            result=future.result()
-            persist_page(conn,run_id,result)
-            if result[5]!="ok" or j%12==0 or j==len(jobs):
-                print(f"{j}/{len(jobs)} {result[0]} {result[1]} page {result[2]}: {result[5]} ({len(result[6])})",flush=True)
+            rows,attempts=future.result()
+            for row in rows: persist_page(conn,run_id,row)
+            conn.executemany("INSERT INTO cell_attempts VALUES (?,?,?,?,?,?,?,?,?)",[(run_id,rows[0][0],rows[0][1],*a) for a in attempts]);conn.commit()
+            if j%6==0 or j==len(jobs):
+                print(f"{j}/{len(jobs)} cells, last prefix {score_cell(rows)[0]}/{pages}",flush=True)
     conn.execute("UPDATE runs SET finished_at=? WHERE run_id=?",(now(),run_id))
     conn.commit()
     print("Run",run_id,"unique observations",conn.execute("SELECT COUNT(*) FROM review_observations WHERE run_id=?",(run_id,)).fetchone()[0],flush=True)

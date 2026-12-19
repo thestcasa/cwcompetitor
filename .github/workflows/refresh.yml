@@ -5,6 +5,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+  actions: read
 concurrency:
   group: daily-research-candidate
   cancel-in-progress: false
@@ -24,10 +25,30 @@ jobs:
           node scripts/validate.mjs
       - name: Collect and quarantine or archive candidate
         run: python scripts/refresh_expansion.py --private-db "$RUNNER_TEMP/private.sqlite" --candidate-dir "$RUNNER_TEMP/candidates" --pages 4 --workers 4
+      - name: Extend dated listing history
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          prior="$(gh run list --workflow refresh.yml --branch main --status success --limit 15 --json databaseId --jq '.[].databaseId' | head -n 1)"
+          args=()
+          if [ -n "$prior" ]; then
+            if gh run download "$prior" --name "research-candidate-$prior" --dir "$RUNNER_TEMP/previous"; then
+              if [ -f "$RUNNER_TEMP/previous/history.json" ]; then
+                args+=(--previous "$RUNNER_TEMP/previous/history.json")
+              fi
+            else
+              echo "::warning::Previous archive unavailable; using public release seed"
+            fi
+          fi
+          for candidate in "$RUNNER_TEMP"/candidates/*/analysis.json; do
+            args+=(--candidate "$candidate")
+          done
+          python -m quality_intel.history "${args[@]}" --out "$RUNNER_TEMP/candidates/history.json"
       - name: Archive derived candidate only
         uses: actions/upload-artifact@v4
         with:
           name: research-candidate-${{ github.run_id }}
           path: ${{ runner.temp }}/candidates/
           if-no-files-found: error
-          retention-days: 30
+          retention-days: 90

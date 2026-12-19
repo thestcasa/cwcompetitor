@@ -116,3 +116,77 @@ The original pilot from 18 December 2026 was recovered, including its source, ru
 - [Apple Search API](https://performance-partners.apple.com/search-api) and [example RSS feed](https://itunes.apple.com/us/rss/customerreviews/page=1/id=6478287397/sortby=mostrecent/json)
 
 Peer product positioning is based on public App Store listings, linked in the interface. Company and partner claims are attributed and not independently replicated. App icons identify products and remain the property of their respective owners.
+
+## V3 research workflows (19 December 2026)
+
+The public dashboard now includes **Product opportunities**, **Source health & history**, **Review intelligence**, and **Competitor test lab**. These extend, rather than replace, the Dec 18 review pilot and Dec 19 listing snapshot. The UK/US pilot remains separate from the six-market expanded discovery dataset. See [final audit](AUDIT_V3.md).
+
+### Authorized review import
+
+The Google Play Android Publisher Reviews API and Apple App Store Connect API require permission for the relevant developer apps. Public Google Play listing pages are used only for aggregate listing metadata and selected visible review cards; bulk-review endpoints are not collected. For competitors use a licensed provider export (e.g. AppTweak where licensed) or an explicitly authorized export. No vendor account or key has been provided. Provider data must be checked for licensing, geographic attribution and completeness before promotion.
+
+The private adapter ingests a normalized UTF-8 CSV with these exact required columns:
+
+```csv
+review_id,app,platform,market,language,posted_at,updated_at,rating,title,body
+```
+
+The example manifest below is a **template**, not a real authorization or data record. Use actual access basis and export timestamp. Set permission_confirmed only after verifying permission. If the provider exposes language rather than storefront, set geography to device_language, leave market blank, and keep language separately. Never infer reviewer country from language or listing request.
+
+```json
+{
+  "provider": "YOUR_AUTHORIZED_PROVIDER",
+  "access_basis": "EDIT_WITH_ACTUAL_LICENSE_OR_ACCOUNT_PERMISSION",
+  "permission_confirmed": false,
+  "geography": "device_language",
+  "exported_at": "2026-12-19T00:00:00Z"
+}
+```
+
+```bash
+python -m quality_intel.authorized --csv /private/export.csv \
+  --manifest /private/manifest.json --private-db /private/reviews.sqlite \
+  --summary /private/import-summary.json
+```
+
+The adapter validates the entire input before writing, hashes source review identity, upserts only non-stale edits, rejects unknown package mappings and unsafe geography, and refuses a private raw DB inside the repo. It exports counts, not raw text. Comparison eligibility is explicitly false until window coverage and provenance are verified. No paid integration or bulk access is activated by this code.
+
+Primary source references:
+- Google Play Developer API: https://developers.google.com/android-publisher/api-ref/rest/v3/reviews/list
+- App Store Connect customer reviews: https://developer.apple.com/documentation/appstoreconnectapi/customer-reviews
+- Google Play crawler policy: https://play.google.com/robots.txt
+- AppTweak API: https://developers.apptweak.com/
+
+### Contextual annotation and quality gate
+
+The fixed iOS sample is 62 unique 1–2-star observations, stratified at up to four per vertical/storefront, seed 27. The Android sample is the 22 unique selected visible negative cards from the second listing fetch (36 total unique visible IDs across 198 appearances). These cards are not recent or country-representative. The annotation is directly AI-assisted and multi-label, with a customer journey label; one annotator, no independent human gold set. The frozen V2 keyword system is a baseline measured against that reference across seven common themes. Additional semantic labels distinguish marketing expectations, ad interruption, support/recovery, missing features and unspecified complaints. No classifier performance is claimed for a model that was not tested.
+
+For new authorized private normalized records (JSON array, each with hashed 24-character hex id, app, vertical, rating, title, body, and optional storefront), prepare an annotation batch for an approved model or human annotator, and import its structured JSON array response. No automated upload or external API call occurs:
+
+```bash
+python -m quality_intel.semantic prepare --source ios --rows /private/rows.json --out /private/task.json
+python -m quality_intel.semantic import --source ios --rows /private/rows.json --response /private/response.json --out /private/derived.json
+```
+
+The model response must map exactly one id to labels and journey from the provided taxonomy; unexpected fields, labels, duplicate or omitted IDs fail closed. Only derived records and aggregate evaluation statistics can be published. To reproduce the Apple sample when the private raw expansion DB is available:
+
+```bash
+python scripts/semantic_sample.py --private-db /private/expansion.sqlite --run-id ab4badd0aa3f --out /private/sample.json
+```
+
+Before scaling, use independent bilingual human review with inter-annotator agreement and an untouched validation set. Keep source-specific sample summaries separate from representative rates. Do not send review text to an external provider without an appropriate data-processing basis.
+
+### Historical monitoring and release workflow
+
+```bash
+python scripts/build_v3.py
+python -m quality_intel.history --out /tmp/history.json
+python -m unittest discover -s tests -v
+node scripts/validate.mjs
+```
+
+The public history contains two actual dates and 24 matched iOS series; Android has one released date. The daily candidate job retries an incomplete Apple cell once, records both attempts, selects one coherent page sequence, and never splices pages from different attempts. Previous successful candidate archives are retrieved and extended by app, platform, country and day; same-day observations are deduplicated. Candidate artifacts are retained for 90 days. The job still never promotes public data automatically. If a prior archive is no longer available, the job falls back explicitly to the release seed. The alert policy needs 8 distinct dates, six recent baseline observations and at least 100 cumulative ratings per reading; flags are descriptive, not a significance test. Candidate history must be reviewed before public release.
+
+### Product lab
+
+Official listing capabilities were checked for the three target products and nine peers. This is a desk audit, not a device walkthrough. The test lab records 16 scenario outcomes per vertical, with the same task-equivalent input, environment metadata, observed outcome and notes; results are stored only in the reviewer's browser and can be exported as JSON. No device performance, paywall conversion or user experience results are fabricated. Some tasks differ by app architecture (Retake personalized inputs, Remini restoration, Swipewipe manual sorting). Use consented imagery and disposable test media, not personal originals.

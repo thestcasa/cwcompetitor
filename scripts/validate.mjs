@@ -65,3 +65,30 @@ for(const route of explorerRoutes){
   if(product==="Retake"&&platform==="both")assert(html.includes("Retake: lower Android listing rating"),route);
 }
 console.log("Validated "+explorerRoutes.length+" market explorer routes.");
+const research=JSON.parse(readFileSync("dist/research.json","utf8")),history=JSON.parse(readFileSync("dist/history.json","utf8")),opportunities=JSON.parse(readFileSync("dist/opportunities.json","utf8"));
+assert(research.semantic.reports.ios.n===62&&research.semantic.reports.android.n===22);
+assert(research.semantic.records.every(r=>!("body" in r)&&!("title" in r)&&r.id.length===24));
+assert(research.apple_probe.cells.length===6&&research.apple_probe.recovered_cells===0);
+assert(history.distinct_days.length===2&&history.matched_series===24&&history.alert_count===0);
+assert(opportunities.items.length===3&&opportunities.items[0].app==="Retake");
+sandbox.research=research;sandbox.history=history;sandbox.opportunities=opportunities;
+const local=new Map();sandbox.localStorage={getItem:k=>local.get(k)||null,setItem:(k,v)=>local.set(k,v)};
+vm.runInContext("state.research=research;state.history=history;state.opportunities=opportunities",sandbox);
+const v3=["opportunities","monitor","classification","lab/Learna","lab/Retake","lab/Cleanup"];
+for(const route of v3){
+ sandbox.location.hash="#"+route;vm.runInContext("setRoute();render()",sandbox);const html=nodes.get("#content").innerHTML;
+ assert(html.length>600&&!html.includes("undefined")&&!html.includes("NaN"),route);
+}
+assert(nodes.get("#content").innerHTML.includes("0 / 16"));
+eventHandlers.change({target:{id:"",dataset:{labKey:"Cleanup|Cleanup|0",labField:"status"},value:"pass"}});
+assert(nodes.get("#content").innerHTML.includes("1 / 16"));
+assert(JSON.parse(local.get("qi-lab-v1"))["Cleanup|Cleanup|0"].status==="pass");
+sandbox.location.hash="#classification";vm.runInContext("setRoute();render()",sandbox);
+eventHandlers.change({target:{id:"sem-platform",dataset:{},value:"android"}});
+assert(nodes.get("#content").innerHTML.includes("22"));
+eventHandlers.change({target:{id:"sem-app",dataset:{},value:"Retake"}});
+assert(nodes.get("#content").innerHTML.includes("3 selected annotations"));
+sandbox.location.hash="#monitor";vm.runInContext("setRoute();render()",sandbox);
+eventHandlers.change({target:{id:"hist-platform",dataset:{},value:"android"}});
+assert(!nodes.get("#content").innerHTML.includes("<td>App Store</td>"));
+console.log("Validated "+v3.length+" V3 research routes, device result persistence, and filters.");

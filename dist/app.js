@@ -74,7 +74,7 @@ const marketWeights=g=>g.market_windows.map(w=>marketName(w.country)+" "+pct(w.w
 const listingValue=(m,g,key)=>isOverall(g)?m.markets.map(x=>marketName(x.country)+" "+(key==="rating"?x.listing?.rating?.toFixed(2)??"—":num(x.listing?.rating_count))).join(" / "):key==="rating"?m.listing?.rating?.toFixed(2)??"—":num(m.listing?.rating_count);
 const listingLinks=(m,g)=>isOverall(g)?m.markets.map(x=>x.listing?.url?link(x.listing.url,marketName(x.country)):"").join(" · "):m.listing?.url?link(m.listing.url,"App Store"):"—";
 const target=g=>g.members.find(m=>m.codeway);
-const state={data:null, expansion:null, expMarket:"all", expPlatform:"both", expProduct:"all", page:"portfolio", app:"Learna", country:"all", tab:"overview", reviewApp:"target", theme:"all", search:""};
+const state={data:null, expansion:null, expMarket:"all", expPlatform:"both", expProduct:"all", research:null, history:null, opportunities:null, histApp:"all", histMarket:"all", histPlatform:"both", semanticPlatform:"ios", semanticApp:"all", labApp:"Learna", page:"portfolio", app:"Learna", country:"all", tab:"overview", reviewApp:"target", theme:"all", search:""};
 const groups=()=>state.data.groups;
 const group=()=>groups().find(g=>g.name===state.app&&g.country===state.country);
 const icon=m=>ICONS.has(m.id)?`<img class="app-icon" src="assets/icons/${e(m.id)}.jpg" alt="" width="38" height="38">`:`<span class="app-icon icon-fallback" aria-hidden="true">${e(m.name.slice(0,1))}</span>`;
@@ -200,7 +200,7 @@ function expSelection(){
  return d.cells.filter(x=>(state.expMarket==="all"||x.country===state.expMarket)&&(state.expPlatform==="both"||x.platform===state.expPlatform)&&(!vertical||x.vertical===vertical));
 }
 function expSelect(id,label,opts,value){return `<label class="exp-filter" for="${id}"><span>${e(label)}</span><select id="${id}">${opts.map(([k,v])=>`<option value="${e(k)}" ${k===value?"selected":""}>${e(v)}</option>`).join("")}</select></label>`;}
-function expCell(app,market,platform){return state.expansion.cells.find(x=>x.app===app&&x.country===market&&x.platform===platform);}
+function expCell(app,market,platform){return state.expansion?.cells.find(x=>x.app===app&&x.country===market&&x.platform===platform);}
 function expRatingCell(c){return c?.status==="ok"?`<strong>${rating(c.rating)}</strong><small>${num(c.rating_count)} ratings</small>${c.url?link(c.url,"Source"):""}`:`<strong>—</strong><small>${c?.status==="unmapped"?"Not verified":"Unavailable"}</small>`;}
 function explorer(){
  const x=state.expansion;if(!x)return `<div class="page-head"><h1>Market & platform explorer</h1></div><div class="empty">Expanded snapshot unavailable. The historical review pilot remains accessible.</div>`;
@@ -231,8 +231,71 @@ function exportExpansion(){
  const url=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));const a=document.createElement("a");a.href=url;a.download="quality-intelligence-market-listings.csv";a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);
 }
 
+const RESEARCH_PAGES={opportunities:"Product opportunities",monitor:"Source health & history",classification:"Review intelligence",lab:"Competitor test lab"};
+function pageHead(title,sub){return `<div class="page-head"><div><h1>${e(title)}</h1><p class="sub">${e(sub)}</p></div></div>`;}
+function unavailable(){return '<div class="empty">Research artifact unavailable. The dated pilot remains accessible.</div>';}
+function opportunityPage(){
+ const x=state.opportunities;if(!x)return pageHead("Product opportunities","Prioritized validation backlog")+unavailable();
+ return pageHead("Product opportunities","Three evidence-backed investigations, ordered by evidence strength and validation feasibility.")+
+ `<div class="opportunity-list">${x.items.map(o=>`<section class="panel opportunity"><div class="opp-header"><div class="name-cell">${icon({id:APP_META[o.app].id,name:o.app})}<div><span class="eyebrow">${e(o.app)} · ${e(o.scope)}</span><h2>${e(o.title)}</h2></div></div><span class="status limited">${e(o.confidence)}</span></div><div class="opp-evidence"><h3>Observed signal</h3><p>${e(o.evidence)}</p><a class="text-link" href="${e(o.href)}">Inspect supporting data →</a></div><div class="opp-grid"><div><h3>Hypothesis</h3><p>${e(o.hypothesis)}</p></div><div><h3>Next validation</h3><p>${e(o.next)}</p></div><div><h3>Success metric</h3><p>${e(o.metric)}</p></div><div><h3>Guardrails</h3><p>${e(o.guardrail)}</p></div></div><div class="opp-footer"><span>Suggested owner: ${e(o.owner)}</span><a class="text-link" href="#lab/${e(o.app)}">Open test lab →</a></div></section>`).join("")}</div><p class="meta-note">${e(x.prioritization)} All actions are proposals, not confirmed causes or internal Codeway decisions.</p>`;
+}
+function monitorPage(){
+ const h=state.history,r=state.research,x=state.expansion;if(!h||!r||!x)return pageHead("Source health & history","Collection observability")+unavailable();
+ const selection=h.series.filter(s=>s.codeway&&(state.histApp==="all"||s.app===state.histApp)&&(state.histMarket==="all"||s.country===state.histMarket)&&(state.histPlatform==="both"||s.platform===state.histPlatform));
+ const cells=r.apple_probe.cells, card=r.android_qualitative, days=h.distinct_days;
+ const chartRows=selection.filter(s=>s.observations.length>1);
+ return pageHead("Source health & history","Separate collection coverage, snapshot history and change-detection eligibility.")+
+ `<div class="metrics-grid">${metric("Verified listing cells",num(x.stats.apple_listing_count+x.stats.play_listing_count),"72 iOS · 66 Android")}${metric("Contiguous repair recovery",r.apple_probe.recovered_cells+"/"+cells.length,"Targeted retry probe · DE / IT")}${metric("Dated snapshots",num(days.length),days.join(" · "))}${metric("Eligible change alerts",num(h.alert_count),h.series.filter(s=>s.monitor.status==="insufficient_history").length+" series lack history")}</div>`+
+ panel("Source reliability","A successful transport request is not a successful data collection.",`<div class="source-grid"><div><h3>Apple public feed</h3><strong>${num(x.stats.apple_empty_pages)} / ${num(x.stats.apple_pages)} empty pages</strong><p>All six target-market cells in the retry probe still lack a contiguous first page. Whole-cell retries are now bounded and recorded. Expanded written-review comparisons remain withheld.</p><a class="text-link" href="#markets/all/ios/all">Inspect coverage →</a></div><div><h3>Google Play public listings</h3><strong>${card.card_appearances} appearances → ${card.unique_cards} unique cards</strong><p>${card.unique_negative_cards} unique cards rated 1–2 stars. English listing selection can repeat across countries; no country-level or negative-share inference.</p><a class="text-link" href="#classification">Inspect qualitative evidence →</a></div><div><h3>Authorized review import</h3><strong>Ready for credentials or exports</strong><p>Provider-neutral CSV importer validates identity, dates, rating and geography, deduplicates edits and keeps raw text private. Google Play Developer API / App Store Connect require access to the relevant apps. No licensed review export supplied.</p>${link("https://github.com/thestcasa/cwcompetitor#authorized-review-import","Integration instructions")}</div></div><details class="probe-details"><summary>Apple retry attempts (${cells.length} cells)</summary><div class="table-scroll"><table><thead><tr><th>Application</th><th>Market</th><th>Attempt 1</th><th>Attempt 2</th><th>Chosen prefix</th></tr></thead><tbody>${cells.map(c=>`<tr><td>${e(Object.keys(APP_META).find(a=>APP_META[a].id===c.app_id)||c.app_id)}</td><td>${e(EXP_LABELS[c.country])}</td><td>${c.attempts[0].nonempty_pages}/4 nonempty</td><td>${c.attempts[1].nonempty_pages}/4 nonempty</td><td>${c.attempts.find(a=>a.selected).prefix_pages}/4</td></tr>`).join("")}</tbody></table></div></details>`)+
+ panel("Listing rating history","Same app, platform and storefront. No fabricated or interpolated history.",`<div class="exp-controls">${expSelect("hist-app","Product",[["all","All products"],...Object.keys(APP_META).map(a=>[a,a])],state.histApp)}${expSelect("hist-market","Market",[["all","All markets"],...EXP_MARKETS.map(c=>[c,EXP_LABELS[c]])],state.histMarket)}${expSelect("hist-platform","Store",[["both","Both stores"],["ios","App Store"],["android","Google Play"]],state.histPlatform)}</div><p class="meta-note">${h.matched_series} app/store/market series have repeat dates across the full peer set. Android has only one dated release so far.</p><div class="table-scroll"><table class="history-table"><thead><tr><th>App · market</th><th>Store</th>${days.map(d=>`<th class="num">${e(isoShort(d))}</th>`).join("")}<th class="num">Change</th><th>Watch status</th></tr></thead><tbody>${selection.map(s=>`<tr><td><strong>${e(s.app)}</strong><small>${e(EXP_LABELS[s.country])}</small></td><td>${e(EXP_PLATFORM[s.platform])}</td>${days.map(d=>`<td class="num">${rating(s.observations.find(r=>r.day===d)?.rating)}</td>`).join("")}<td class="num">${s.first_last_delta==null?"—":(s.first_last_delta>0?"+":"")+s.first_last_delta.toFixed(3)}</td><td><span class="status limited">${s.monitor.status==="rating_shift"?"Shift detected":s.monitor.status==="no_shift"?"No shift":"Not enough history"}</span></td></tr>`).join("")}</tbody></table></div><div class="meta-note">${e(h.policy)} Daily candidate archives extend history; public releases require review. Missing values are unobserved, not zero.</div>`);
+}
+function classifyPage(){
+ const r=state.research?.semantic;if(!r)return pageHead("Review intelligence","Contextual classification")+unavailable();
+ const source=state.semanticPlatform,a=r.reports[source],selected=r.records.filter(x=>x.platform===source&&(state.semanticApp==="all"||x.app===state.semanticApp));
+ const labels=[...new Set(selected.flatMap(x=>x.labels))].map(l=>[l,selected.filter(x=>x.labels.includes(l)).length]).sort((a,b)=>b[1]-a[1]);
+ const max=Math.max(1,...labels.map(x=>x[1]));const journeys=Object.entries(selected.reduce((acc,x)=>(acc[x.journey]=(acc[x.journey]||0)+1,acc),{})).sort((a,b)=>b[1]-a[1]);
+ return pageHead("Review intelligence","Contextual, multi-label review annotation and a reproducible keyword-baseline evaluation.")+
+ `<div class="exp-controls">${expSelect("sem-platform","Source",[["ios","App Store sample"],["android","Google Play selected cards"]],source)}${expSelect("sem-app","Application",[["all","All sampled apps"],...[...new Set(r.records.filter(x=>x.platform===source).map(x=>x.app))].sort().map(x=>[x,x])],state.semanticApp)}</div><div class="metrics-grid">${metric("Annotated source sample",num(a.n),"Unique 1–2 star review IDs")}${metric("Keyword precision",pct(a.micro.precision),"Against AI-assisted labels")}${metric("Keyword recall",pct(a.micro.recall),"Across original 7 themes")}${metric("Keyword micro-F1",pct(a.micro.f1),"Not classifier deployment accuracy")}</div>`+
+ panel("Contextual issue labels",selected.length+" selected annotations · multi-label counts, not incidence rates",`<div class="semantic-grid"><div><h3>Issue taxonomy</h3>${labels.map(([l,n])=>`<div class="semantic-bar"><span>${e(l)}</span><div class="mini-track"><b style="width:${stylePct(n/max*100)}%"></b></div><strong>${n}</strong></div>`).join("")||'<p class="sub">No annotations for this selection.</p>'}</div><div><h3>Customer journey</h3>${journeys.map(([l,n])=>`<div class="journey-row"><span>${e(l)}</span><strong>${n}</strong></div>`).join("")}<p class="meta-note">Each annotation has one primary journey and one or more issues. Generic dissatisfaction is retained as unspecified.</p></div></div>`)+
+ panel("Frozen keyword baseline audit","Full selected source sample; product filter above does not change validation metrics.",`<div class="table-scroll"><table><thead><tr><th>Theme</th><th class="num">Reference support</th><th class="num">Precision</th><th class="num">Recall</th><th class="num">F1</th><th class="num">Missed</th></tr></thead><tbody>${Object.entries(a.per_theme).map(([k,v])=>`<tr><td>${e(k)}</td><td class="num">${v.support}</td><td class="num">${pct(v.precision)}</td><td class="num">${pct(v.recall)}</td><td class="num">${pct(v.f1)}</td><td class="num">${v.fn}</td></tr>`).join("")}</tbody></table></div><div class="meta-note">${e(r.method)} ${e(r.sampling)} Labels are exploratory and cannot establish population prevalence. Independent human double-annotation is the next quality gate.</div>`)+
+ panel("Annotation ledger","Hashed IDs and derived labels only; no review text or reviewer identity.",`<details><summary>Inspect ${selected.length} annotation records</summary><div class="table-scroll"><table><thead><tr><th>App</th><th>Rating</th><th>Contextual issues</th><th>Journey</th><th>Keyword flags</th></tr></thead><tbody>${selected.map(x=>`<tr><td>${e(x.app)}<small>${e(x.market?EXP_LABELS[x.market]:"Selected listing card")} · ${e(x.id.slice(0,8))}</small></td><td>${x.rating} ★</td><td>${e(x.labels.join(" · "))}</td><td>${e(x.journey)}</td><td>${e(x.keyword_baseline.join(" · ")||"No match")}</td></tr>`).join("")}</tbody></table></div></details>`);
+}
+const LISTING_CLAIMS={
+ Learna:["English and Spanish practice with conversational exercises, vocabulary and pronunciation tools.","https://play.google.com/store/apps/details?id=com.codeway.aitutor"],
+ Praktika:["AI avatar conversations across multiple languages with different accents.","https://play.google.com/store/apps/details?id=ai.praktika.android"],
+ Speak:["Speaking-centered lessons with simulated conversations and speech feedback.","https://play.google.com/store/apps/details?id=com.selabs.speak"],
+ Loora:["Personal English coach with conversational practice and feedback on language use.","https://play.google.com/store/apps/details?id=com.loora.app"],
+ Retake:["Identity-focused photo retakes using a personalized AI model from uploaded photos.","https://play.google.com/store/apps/details?id=com.codespaceapps.you"],
+ FaceApp:["Portrait and selfie retouching using face filters, hairstyle and appearance tools.","https://play.google.com/store/apps/details?id=io.faceapp"],
+ Remini:["AI restoration and sharpening of low-quality photos, with portrait generation.","https://play.google.com/store/apps/details?id=com.bigwinepot.nwdn.international"],
+ Facetune:["Photo and video retouching, including facial, hair and skin-tone editing.","https://play.google.com/store/apps/details?id=com.lightricks.facetune.free"],
+ Cleanup:["Automatic duplicate and similar-photo detection, swipe sorting and video compression.","https://play.google.com/store/apps/details?id=com.storage.androidcleaner"],
+ "Cleaner Kit":["Automatic photo and video suggestions, including duplicates, similar and blurry shots.","https://play.google.com/store/apps/details?id=phone.storage.cleaner.photo.cleanup"],
+ "Clever Cleaner":["iPhone cleanup with duplicate detection, large videos and daily free usage limits.","https://apps.apple.com/us/app/clever-cleaner-ai-cleanup-app/id1666645584"],
+ Swipewipe:["Month-by-month manual photo organization through keep/delete swipes.","https://play.google.com/store/apps/details?id=com.afternoonproducts.swipewipe"]
+};
+const LAB_TASKS={
+ Learna:[["Onboarding","Access first beginner lesson"],["Correct response","Respond to a fixed valid prompt"],["Invalid response","Try silence and an intentionally wrong answer"],["Pricing","Locate trial terms and cancellation information"]],
+ Retake:[["Onboarding","Reach generation flow with consented test image"],["Generation","Generate or edit using the same consented fixture and closest equivalent task; note differing input requirements"],["Output acceptance","Record identity preservation, edits and retry count"],["Pricing & privacy","Check terms, limits and deletion options"]],
+ Cleanup:[["Scan","Use isolated synthetic library with known duplicates"],["Preview","Review suggested deletions against known ground truth"],["Safe deletion","Confirm only disposable duplicates removed"],["Pricing","Locate trial terms; do not activate purchase"]]
+};
+function getLab(){try{return JSON.parse(localStorage.getItem("qi-lab-v1")||"{}")}catch{return {}}}
+function saveLab(d){try{localStorage.setItem("qi-lab-v1",JSON.stringify(d));return true}catch{return false}}
+function labPage(){
+ const app=state.labApp,group=groups().find(g=>g.name===app&&g.country==="us"),members=group.members,stored=getLab(),tasks=LAB_TASKS[app];
+ const keys=members.flatMap(m=>tasks.map((t,i)=>app+"|"+m.name+"|"+i));const completed=keys.filter(k=>["pass","fail","blocked"].includes(stored[k]?.status)).length;
+ const meta=stored[app+"|meta"]||{};
+ return pageHead("Competitor test lab","Controlled device tests. Record actual outcomes rather than inferring performance from store descriptions.")+
+ `<div class="exp-controls">${expSelect("lab-app","Product",Object.keys(APP_META).map(x=>[x,x]),app)}<div class="lab-progress"><strong>${completed} / ${keys.length}</strong><small>scenarios recorded on this device</small></div></div>`+
+ panel("Public feature comparison","Developer-described capabilities from official listings reviewed Dec 19. Claims are not observed test outcomes.",`<div class="table-scroll"><table><thead><tr><th>Application</th><th>Advertised focus</th><th>Source</th></tr></thead><tbody>${members.map(m=>`<tr><td>${nameCell(m)}</td><td>${e(LISTING_CLAIMS[m.name][0])}</td><td>${link(LISTING_CLAIMS[m.name][1],"Official listing")}</td></tr>`).join("")}</tbody></table></div><div class="meta-note">Compare task-equivalent outcomes, not identical features. Swipewipe is a manual sorting alternative; Remini focuses on restoration. Retake may require a different number of input photos.</div>`)+
+ panel("Test context","Use identical conditions, record differences and never purchase or delete personal originals.",`<div class="lab-meta">${[["device","Device / OS"],["market","Market"],["date","Test date"],["fixture","Fixture / task version"]].map(([k,l])=>`<label class="exp-filter"><span>${e(l)}</span><input data-lab-meta="${k}" value="${e(meta[k]||"")}" placeholder="${e(l)}" ${k==="date"?'type="date"':""}></label>`).join("")}</div><p class="meta-note">Results are stored in this browser only. Pass/fail/blocked are your observations, not the researcher's validated results. Record app version for each scenario in notes. ${link("https://github.com/thestcasa/cwcompetitor","Research repository")}</p>`)+
+ panel("Scenario matrix","Open official listings, then enter only tests you actually execute.",`<div class="lab-members">${members.map(m=>`<section class="lab-member"><div class="lab-member-head">${nameCell(m)}<div>${m.listing?.url?link(m.listing.url,"App Store"):""} ${expCell(m.name,"us","android")?.url?link(expCell(m.name,"us","android").url,"Google Play"):""}</div></div>${tasks.map(([l,task],i)=>{const k=app+"|"+m.name+"|"+i,v=stored[k]||{};return `<div class="lab-task"><div><strong>${e(l)}</strong><p>${e(task)}</p></div><label><span class="sr-only">Outcome for ${e(m.name)} ${e(l)}</span><select data-lab-key="${e(k)}" data-lab-field="status">${[["unperformed","Not tested"],["pass","Pass"],["fail","Fail"],["blocked","Blocked"]].map(([k,l])=>`<option value="${k}" ${(v.status||"unperformed")===k?"selected":""}>${l}</option>`).join("")}</select></label><label><span class="sr-only">Observations</span><input data-lab-key="${e(k)}" data-lab-field="notes" placeholder="Version, elapsed time, observations" value="${e(v.notes||"")}"></label></div>`;}).join("")}</section>`).join("")}</div><div class="lab-actions"><button class="secondary" id="lab-export">Export recorded results ↓</button><span id="lab-save-status" role="status">No device outcomes are prefilled.</span></div>`);
+}
+function downloadJson(value,filename){const url=URL.createObjectURL(new Blob([JSON.stringify(value,null,2)],{type:"application/json"}));const a=document.createElement("a");a.href=url;a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);}
+
 function setRoute(){
   let hash;try{hash=decodeURIComponent(location.hash.slice(1)||"portfolio").split("/");}catch{hash=["portfolio"];}
+  if(Object.keys(RESEARCH_PAGES).includes(hash[0])){state.page=hash[0];if(hash[0]==="lab"&&Object.keys(APP_META).includes(hash[1]))state.labApp=hash[1];return;}
   if(hash[0]==="markets"){
     state.page="markets";state.expMarket=["all",...EXP_MARKETS].includes(hash[1])?hash[1]:"all";
     state.expPlatform=["both","ios","android"].includes(hash[2])?hash[2]:"both";
@@ -245,11 +308,12 @@ function setRoute(){
 }
 function render(){
   const p=state.page,g=p==="product"?group():null;
-  $("#breadcrumb").textContent=p==="product"?`Products / ${state.app} / ${marketName(state.country)}`:p==="methodology"?"Data & methodology":p==="markets"?"Market & platform explorer":`Portfolio overview / ${marketName(state.country)}`;
+  $("#breadcrumb").textContent=p==="product"?`Products / ${state.app} / ${marketName(state.country)}`:p==="methodology"?"Data & methodology":RESEARCH_PAGES[p]?RESEARCH_PAGES[p]:p==="markets"?"Market & platform explorer":`Portfolio overview / ${marketName(state.country)}`;
   $("#products").innerHTML=Object.entries(APP_META).map(([name,a])=>`<button class="nav-link ${p==="product"&&state.app===name?"active":""}" data-app="${name}" aria-current="${p==="product"&&state.app===name?"page":"false"}">${icon({id:a.id,name})}<span>${e(name)}<small class="nav-meta">${e(name==="Learna"?"Language learning":a.vertical.split(" · ")[0])}</small></span></button>`).join("");
   document.querySelectorAll("[data-page]").forEach(b=>{b.classList.toggle("active",b.dataset.page===p);b.setAttribute("aria-current",b.dataset.page===p?"page":"false");});
-  $("#content").innerHTML=p==="portfolio"?portfolio():p==="methodology"?methodology():p==="markets"?explorer():product(g);
-  $("#export").disabled=p==="methodology"||(p==="markets"&&!state.expansion);
+  $("#content").innerHTML=p==="portfolio"?portfolio():p==="methodology"?methodology():p==="markets"?explorer():p==="opportunities"?opportunityPage():p==="monitor"?monitorPage():p==="classification"?classifyPage():p==="lab"?labPage():product(g);
+  if(p==="portfolio"&&state.opportunities){$("#content").innerHTML=$("#content").innerHTML.replace('<div class="portfolio-cards">','<div class="research-brief"><div><strong>Current investigations</strong><p>Retake Android quality, Cleanup billing clarity and Learna conversational quality.</p></div><a class="primary-link" href="#opportunities">See opportunities →</a></div><div class="portfolio-cards">');}
+  $("#export").disabled=p==="methodology"||Object.keys(RESEARCH_PAGES).includes(p)||(p==="markets"&&!state.expansion);
 }
 function navigate(app,country="all",tab="overview"){location.hash=[app,country,tab].join("/");}
 function exportCsv(){
@@ -271,9 +335,20 @@ document.addEventListener("click",ev=>{
   else if(b.dataset.app){navigate(b.dataset.app,b.dataset.country||state.country);}
   else if(b.dataset.market){if(state.page==="portfolio")location.hash="portfolio/"+b.dataset.market;else navigate(state.app,b.dataset.market,state.tab);}
   else if(b.dataset.tab){navigate(state.app,state.country,b.dataset.tab);}
+  else if(b.id==="lab-export"){downloadJson(getLab(),"quality-intelligence-device-tests.json");}
   else if(b.id==="export"){exportCsv();}
 });
 document.addEventListener("change",ev=>{
+  const t=ev.target;
+  const filters={"hist-app":"histApp","hist-market":"histMarket","hist-platform":"histPlatform","sem-platform":"semanticPlatform","sem-app":"semanticApp"};
+  if(filters[t.id]){state[filters[t.id]]=t.value;if(t.id==="sem-platform")state.semanticApp="all";render();return;}
+  if(t.id==="lab-app"){location.hash="lab/"+t.value;return;}
+  if(t.dataset.labKey||t.dataset.labMeta){
+    const d=getLab(),k=t.dataset.labKey||state.labApp+"|meta";d[k]=d[k]||{};
+    d[k][t.dataset.labField||t.dataset.labMeta]=t.value;
+    const ok=saveLab(d);if(t.dataset.labField==="status")render();
+    $("#lab-save-status").textContent=ok?"Saved on this device.":"Local storage unavailable; result could not be saved.";return;
+  }
   if(["exp-market","exp-platform","exp-product"].includes(ev.target.id)){
     const f=ev.target.id==="exp-market"?"expMarket":ev.target.id==="exp-platform"?"expPlatform":"expProduct";
     state[f]=ev.target.value;location.hash=["markets",state.expMarket,state.expPlatform,state.expProduct].join("/");return;
@@ -284,7 +359,7 @@ document.addEventListener("change",ev=>{
 document.addEventListener("input",ev=>{if(ev.target.id==="review-search"){state.search=ev.target.value;const current=state.reviewApp==="target"?target(group()):group().members.find(m=>m.id===state.reviewApp);$("#review-results").innerHTML=reviewResults(current);}});
 window.addEventListener("hashchange",()=>{if(!state.data)return;setRoute();render();window.scrollTo({top:0});});
 async function init(){
-  try{const response=await fetch("analysis.json");if(!response.ok)throw Error("HTTP "+response.status);state.data=await response.json();try{const expanded=await fetch("expansion.json");if(expanded.ok)state.expansion=await expanded.json();}catch{}setRoute();render();}
+  try{const response=await fetch("analysis.json");if(!response.ok)throw Error("HTTP "+response.status);state.data=await response.json();try{const expanded=await fetch("expansion.json");if(expanded.ok)state.expansion=await expanded.json();}catch{}await Promise.all([["research","research.json"],["history","history.json"],["opportunities","opportunities.json"]].map(async([key,url])=>{try{const response=await fetch(url);if(response.ok)state[key]=await response.json();}catch{}}));setRoute();render();}
   catch(error){$("#content").innerHTML=`<h1>Snapshot unavailable</h1><p class="sub">${e(error.message)}. Serve the dist directory over HTTP and verify analysis.json is present.</p>`;}
 }
 init();

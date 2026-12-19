@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "prioritization": "Strength and breadth of public evidence, then feasibility of a targeted validation. Not an estimated revenue impact.",
+  "items": [
+    {
+      "app": "Retake",
+      "rank": 1,
+      "title": "Investigate Android quality gap",
+      "confidence": "Repeated descriptive signal",
+      "scope": "All 6 markets · listing ratings",
+      "evidence": "Android peer-relative gap is worse than iOS in 6 of 6 matched storefronts; Android gaps range -1.06 to -0.58 stars. Selected Android reviews mention output quality (1) and subscription friction (2); they are qualitative only.",
+      "hypothesis": "Platform-specific generation or subscription friction may be contributing. Listing cohort, acquisition, and version mix may also explain the gap.",
+      "owner": "Retake product + Android + data",
+      "next": "Break down output acceptance, generation errors and latency by platform, device, model version, acquisition source and release. Run matched device tests before proposing a rollout.",
+      "metric": "Accepted outputs per successful generation; failure and retry rate",
+      "guardrail": "Latency, cost per accepted output, refund rate; identity preservation judged with consented data",
+      "href": "#markets/all/both/Retake"
+    },
+    {
+      "app": "Cleanup",
+      "rank": 2,
+      "title": "Investigate billing clarity in the UK",
+      "confidence": "Directional pilot signal",
+      "scope": "UK · iOS pilot",
+      "evidence": "44/84 negative reviews (52.4%) vs 21.2% peer mean; 29 billing keyword flags among negative reviews. Identical-date check contains only 10 target reviews and is withheld.",
+      "hypothesis": "Trial disclosure and perceived pre-purchase value may affect refund and complaint rates. Review selection and acquisition mix could confound the pattern.",
+      "owner": "Cleanup monetization + data",
+      "next": "Instrument terms exposure, trial eligibility, subscription transitions, refunds and verified recovered space. Test disclosure copy independently from pricing.",
+      "metric": "Billing contacts and refunds per started trial",
+      "guardrail": "Trial activation, retained subscribers, net revenue and deletion safety",
+      "href": "#Cleanup/gb/reviews"
+    },
+    {
+      "app": "Learna",
+      "rank": 3,
+      "title": "Measure real conversational learning quality",
+      "confidence": "Exploratory hypothesis",
+      "scope": "US + UK pilot; selected Android reviews",
+      "evidence": "Pilot target has 16/231 negative reviews (6.9%); comparison withheld due to sparse peer samples. Selected Android cards include 1 direct tutor-quality complaint(s).",
+      "hypothesis": "Incorrect correction, repetition or interaction design may reduce learning value before users leave.",
+      "owner": "Learna applied AI + product + data",
+      "next": "Build a fixed speech evaluation set with silence, wrong answers, multilingual accents and normal replies. Pair human ratings with session telemetry.",
+      "metric": "Correction agreement; false-positive praise per invalid turn",
+      "guardrail": "Response latency, lesson completion, model cost, trial conversion",
+      "href": "#Learna/all/experiments"
+    }
+  ]
+}

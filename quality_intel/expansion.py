@@ -43,8 +43,10 @@ def make_archive(db, play, apps):
         ident=hashlib.sha256((r['app_id']+'/'+r['review_id']).encode()).hexdigest()[:24]
         page=int(re.search(r'/page=(\d+)/',r['source_url']).group(1))
         rows.append([r['app_id'],r['storefront'],ident,r['updated_at'][:10],r['rating'],r['version'],page,flags])
+    attempts=[dict(r) for r in con.execute("SELECT * FROM cell_attempts WHERE run_id=? ORDER BY storefront,app_id,attempt",(rid,))] if con.execute("SELECT 1 FROM sqlite_master WHERE name='cell_attempts'").fetchone() else []
     con.close()
-    return {'schema_version':1,'apps':apps,'apple_run':run,'apple_fetches':logs,'apple_listings':listings,
+    if any("private_cards" in r for r in play["rows"]): raise ValueError("Private cards cannot be archived")
+    return {'cell_attempts':attempts,'schema_version':1,'apps':apps,'apple_run':run,'apple_fetches':logs,'apple_listings':listings,
             'apple_rows':rows,'play':play,'review_columns':['app_id','storefront','hashed_review_id','date','rating','version','page','theme_flags']}
 
 def write_archive(path,archive):
