@@ -44,3 +44,15 @@ class ExpansionTests(unittest.TestCase):
     def test_prior_pilot_hole_outside_window(self):
         p=json.loads((ROOT/'dist/analysis.json').read_text());g=next(g for g in p['groups'] if g['name']=='Retake' and g['country']=='us');r=next(m for m in g['members'] if m['name']=='Remini')
         self.assertTrue(r['coverage']['hole']);self.assertEqual(r['coverage']['prefix_pages'],2);self.assertEqual(r['matched']['n'],81);self.assertAlmostEqual(g['gap'],-0.2190462829351718)
+
+    def test_listing_benchmark_identical_peers(self):
+        for benchmark in self.data['listing_benchmarks']:
+            peers=benchmark['peers'];self.assertGreaterEqual(len(peers),2)
+            if benchmark['name']=='Cleanup':self.assertEqual(peers,['Cleaner Kit','Swipewipe'])
+            for platform in ('ios','android'):
+                rows=[r for r in self.data['cells'] if r['country']==benchmark['country'] and r['platform']==platform and r['app'] in peers]
+                self.assertEqual(len(rows),len(peers))
+                self.assertAlmostEqual(benchmark[platform]['peer_mean'],sum(r['rating'] for r in rows)/len(rows))
+                self.assertAlmostEqual(benchmark[platform]['gap'],benchmark[platform]['rating']-benchmark[platform]['peer_mean'])
+        retake=[b for b in self.data['listing_benchmarks'] if b['name']=='Retake']
+        self.assertEqual(len(retake),6);self.assertTrue(all(b['android']['gap']<b['ios']['gap'] for b in retake))

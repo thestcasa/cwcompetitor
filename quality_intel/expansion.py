@@ -83,13 +83,28 @@ def summarize_archive(a):
         eligible=bool(start and all(m['n']>=20 for m in members)); mean=sum(m['rate'] for m in members if not m['codeway'])/3 if eligible else None
         target=next(m for m in members if m['codeway']);benchmarks.append({'country':country,'vertical':vertical,'name':target['app'],'window_start':str(start) if start else None,'window_end':str(end),'eligible':eligible,'peer_mean':mean,'gap':target['rate']-mean if eligible else None,'members':members,'reason':None if eligible else 'Incomplete contiguous feed coverage' if not complete else 'Insufficient comparable written reviews'})
     play=a['play'];out.extend(play['rows'])
+    # Compare identical peer identities within market and store. This is a
+    # descriptive historical listing-rating contrast, NOT written-review quality.
+    listing_benchmarks=[]
+    lookup={(c['app_id'],c['country'],c['platform']):c for c in out}
+    for country in markets:
+      for vertical in dict.fromkeys(app['vertical'] for app in apps):
+        members=[app for app in apps if app['vertical']==vertical];target=next(app for app in members if app['codeway'])
+        def rating_for(app,platform):
+            c=lookup.get((app['id'],country,platform),{});return c.get('rating') if c.get('status')=='ok' else None
+        peers=[app for app in members if not app['codeway'] and all(rating_for(app,p) is not None for p in ('ios','android'))]
+        scores={}
+        for p in ('ios','android'):
+            rate=rating_for(target,p); mean=sum(rating_for(app,p) for app in peers)/len(peers) if len(peers)>=2 and rate is not None else None
+            scores[p]={'rating':rate,'peer_mean':mean,'gap':rate-mean if mean is not None else None}
+        listing_benchmarks.append({'country':country,'name':target['name'],'peers':[app['name'] for app in peers],**scores})
     stats={'apple_observations':len(a['apple_rows']),'apple_unique_ids':len({(r[0],r[2]) for r in a['apple_rows']}),'apple_pages':len(a['apple_fetches']),
            'apple_empty_pages':sum(log['record_count']==0 and log['status']=='ok' for log in a['apple_fetches']),
            'apple_http_ok':sum(log['status']=='ok' for log in a['apple_fetches']),
            'apple_coverage_holes':sum(c.get('hole',False) for c in out),'apple_listing_count':len(a['apple_listings']),
            'play_listing_count':sum(r['status']=='ok' for r in play['rows']), 'play_unmapped_count':sum(r['status']=='unmapped' for r in play['rows']),
            'play_featured_card_appearances':sum(r.get('featured_card_count',0) for r in play['rows']), 'eligible_benchmarks':sum(b['eligible'] for b in benchmarks)}
-    return {'schema_version':1,'markets':markets,'apple_run':run,'play_run':{k:v for k,v in play.items() if k!='rows'},'stats':stats,'cells':out,'benchmarks':benchmarks}
+    return {'schema_version':1,'markets':markets,'apple_run':run,'play_run':{k:v for k,v in play.items() if k!='rows'},'stats':stats,'cells':out,'benchmarks':benchmarks,'listing_benchmarks':listing_benchmarks}
 
 def main():
     p=argparse.ArgumentParser();p.add_argument('--db',type=pathlib.Path);p.add_argument('--play',type=pathlib.Path);p.add_argument('--archive',type=pathlib.Path,required=True);p.add_argument('--out',type=pathlib.Path,required=True);a=p.parse_args()

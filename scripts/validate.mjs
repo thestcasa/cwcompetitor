@@ -57,7 +57,7 @@ sandbox.expansion=expansion;vm.runInContext("state.expansion=expansion",sandbox)
 const explorerRoutes=["all",...expansion.markets].flatMap(m=>["both","ios","android"].flatMap(p=>["all","Learna","Retake","Cleanup"].map(a=>`markets/${m}/${p}/${a}`)));
 for(const route of explorerRoutes){
   sandbox.location.hash="#"+route;vm.runInContext("setRoute();render()",sandbox);const html=nodes.get("#content").innerHTML;
-  assert(html.includes("Market & platform explorer")&&html.includes("Competitive landscape")&&html.includes("Review ingestion health"),route);
+  assert(html.includes("Market & platform explorer")&&html.includes("Competitive landscape")&&html.includes("Peer-relative listing ratings")&&html.includes("Review ingestion health"),route);
   assert(!html.includes("undefined")&&!html.includes("NaN"),route);
   const [,market,platform,product]=route.split("/");
   if(platform==="android")assert(!html.includes("<th>Contiguous pages</th>"),route);
