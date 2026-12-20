@@ -91,6 +91,8 @@ for(const market of scopes)for(const platform of platforms){
  const selected=market==="all"?markets:market.split(",");
  const html=routeCheck(`portfolio/${market}/${platform}`);
  assert(html.includes("<h2>Product insights</h2>"));
+ assert(html.indexOf("<h2>Product insights</h2>")<html.indexOf("Verified listing cells"));
+ assert.equal(nodes.get("#scope-summary").textContent,`${platform==="both"?"iOS + Android":platform==="ios"?"iOS":"Android"} · ${selected.length} market${selected.length===1?"":"s"}`);
  assert.equal((html.match(/class="card-insight"/g)||[]).length,3);
  assert.equal((html.match(/<details class="panel evidence-disclosure">/g)||[]).length,4);
  assert(!html.includes('<details class="panel evidence-disclosure" open>'));
