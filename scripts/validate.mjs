@@ -34,37 +34,11 @@ vm.createContext(sandbox);
 vm.runInContext(readFileSync("dist/app.js","utf8").replace(/\binit\(\);\s*$/,""),sandbox);
 sandbox.snapshot=d;
 vm.runInContext("state.data=snapshot",sandbox);
-const routes=["portfolio/all","portfolio/us","portfolio/gb","methodology",
-  ...["Learna","Retake","Cleanup"].flatMap(app=>["all","us","gb"].flatMap(market=>["overview","competitors","reviews","experiments"].map(tab=>[app,market,tab].join("/"))))];
-for(const route of routes){
-  sandbox.location.hash="#"+route;
-  vm.runInContext("setRoute();render()",sandbox);
-  const html=nodes.get("#content").innerHTML;
-  assert(html.length>100 && !html.includes("undefined") && !html.includes("NaN"),route);
-  if(route!=="methodology")for(const market of ["all","us","gb"])assert(html.includes('data-market="'+market+'"'),route);
-  if(route.includes("/all/") && /overview|competitors/.test(route))assert(html.includes("Market breakdown"),route);
-  if(route.startsWith("portfolio/"))assert(html.includes("Market signal matrix"),route);
-  if(/overview|competitors|reviews/.test(route)&&route.includes("/"))assert(html.includes("Competitive friction matrix"),route);
-  if(route.endsWith("experiments"))assert(html.includes("Hands-on comparison protocol"),route);
-  if(route==="methodology")assert(html.includes("Classification quality check"),route);
-}
-console.log("Validated "+routes.length+" portfolio, product and methodology routes.");
 const expansion=JSON.parse(readFileSync("dist/expansion.json","utf8"));
 assert(expansion.cells.length===144 && expansion.stats.apple_listing_count===72 && expansion.stats.play_listing_count===66);
 assert(expansion.stats.apple_empty_pages===248 && expansion.stats.eligible_benchmarks===0);
 assert(expansion.benchmarks.every(b=>!b.eligible&&b.gap===null));
 sandbox.expansion=expansion;vm.runInContext("state.expansion=expansion",sandbox);
-const explorerRoutes=["all",...expansion.markets].flatMap(m=>["both","ios","android"].flatMap(p=>["all","Learna","Retake","Cleanup"].map(a=>`markets/${m}/${p}/${a}`)));
-for(const route of explorerRoutes){
-  sandbox.location.hash="#"+route;vm.runInContext("setRoute();render()",sandbox);const html=nodes.get("#content").innerHTML;
-  assert(html.includes("Market & platform explorer")&&html.includes("Competitive landscape")&&html.includes("Peer-relative listing ratings")&&html.includes("Review ingestion health"),route);
-  assert(!html.includes("undefined")&&!html.includes("NaN"),route);
-  const [,market,platform,product]=route.split("/");
-  if(platform==="android")assert(!html.includes("<th>Contiguous pages</th>"),route);
-  if(platform==="ios")assert(!html.includes("visible selected-review card appearances"),route);
-  if(product==="Retake"&&platform==="both")assert(html.includes("Retake: lower Android listing rating"),route);
-}
-console.log("Validated "+explorerRoutes.length+" market explorer routes.");
 const research=JSON.parse(readFileSync("dist/research.json","utf8")),history=JSON.parse(readFileSync("dist/history.json","utf8")),opportunities=JSON.parse(readFileSync("dist/opportunities.json","utf8"));
 assert(research.semantic.reports.ios.n===62&&research.semantic.reports.android.n===22);
 assert(research.semantic.records.every(r=>!("body" in r)&&!("title" in r)&&r.id.length===24));
@@ -74,21 +48,68 @@ assert(opportunities.items.length===3&&opportunities.items[0].app==="Retake");
 sandbox.research=research;sandbox.history=history;sandbox.opportunities=opportunities;
 const local=new Map();sandbox.localStorage={getItem:k=>local.get(k)||null,setItem:(k,v)=>local.set(k,v)};
 vm.runInContext("state.research=research;state.history=history;state.opportunities=opportunities",sandbox);
-const v3=["opportunities","monitor","classification","lab/Learna","lab/Retake","lab/Cleanup"];
-for(const route of v3){
- sandbox.location.hash="#"+route;vm.runInContext("setRoute();render()",sandbox);const html=nodes.get("#content").innerHTML;
+const markets=expansion.markets;
+const scopes=Array.from({length:63},(_,i)=>markets.filter((_,bit)=>(i+1)&(1<<bit)).join(",")).map(s=>s.split(",").length===6?"all":s);
+const products=["Learna","Retake","Cleanup"],platforms=["both","ios","android"];
+function routeCheck(route){
+ sandbox.location.hash="#"+route;vm.runInContext("setRoute();render()",sandbox);
+ const html=nodes.get("#content").innerHTML;
  assert(html.length>600&&!html.includes("undefined")&&!html.includes("NaN"),route);
+ return html;
 }
+let checked=0;
+for(const market of scopes)for(const platform of platforms){
+ const selected=market==="all"?markets:market.split(",");
+ const storeSet=platform==="both"?["ios","android"]:[platform];
+ const scopeRoutes=[`portfolio/${market}/${platform}`,...products.flatMap(app=>["overview","competitors","reviews","experiments"].map(tab=>`${app}/${market}/${tab}/${platform}`))];
+ for(const route of scopeRoutes){
+  const html=routeCheck(route);checked++;
+  assert(html.includes('id="scope-market"')&&html.includes('id="scope-platform"'),route);
+  if(!route.includes("/experiments/")){
+   assert(html.includes("Review ingestion health"),route);
+   const archive=html.includes("Archived written-review evidence");
+   if(!route.startsWith("portfolio/"))assert.equal(archive,platform!=="android"&&selected.some(c=>["us","gb"].includes(c)),route);
+   if(platform==="android")assert(!html.includes("<th>Contiguous pages</th>"),route);
+   if(!route.includes("/reviews/")){
+    assert(html.includes("Peer-relative listing ratings")&&html.includes("Competitive landscape"),route);
+   }
+   const exported=vm.runInContext("exportRows()",sandbox);
+   assert(exported.length>0,route);
+   assert(exported.every(r=>storeSet.includes(r.platform)),route);
+   assert(exported.every(r=>r.market.split(",").every(c=>selected.includes(c))),route);
+   assert(exported.filter(r=>r.metric_type==="written_review"&&!["us","gb"].includes(r.market)).every(r=>r.status==="no_approved_sample"&&r.negative_share==null),route);
+  }
+ }
+}
+console.log("Validated "+checked+" cross-market product/portfolio route and export combinations.");
+const legacy=["all",...markets].flatMap(m=>platforms.flatMap(p=>["all",...products].map(a=>`markets/${m}/${p}/${a}`)));
+for(const route of legacy){const html=routeCheck(route);assert(html.includes("Competitive landscape"),route)}
+console.log("Validated "+legacy.length+" legacy explorer routes.");
+routeCheck("portfolio/all/both");
+const actual=vm.runInContext('listingSummary("Retake","android")',sandbox);
+const expected=expansion.listing_benchmarks.filter(b=>b.name==="Retake").reduce((n,b)=>n+b.android.gap,0)/6;
+assert.equal(actual.covered,6);assert(Math.abs(actual.gap-expected)<1e-12);
+vm.runInContext('state.expansion.listing_benchmarks.find(b=>b.name==="Retake"&&b.country==="us").android.gap=null',sandbox);
+assert.equal(vm.runInContext('listingSummary("Retake","android").gap',sandbox),null);
+vm.runInContext('state.expansion.listing_benchmarks.find(b=>b.name==="Retake"&&b.country==="us").android.gap='+expansion.listing_benchmarks.find(b=>b.name==="Retake"&&b.country==="us").android.gap,sandbox);
+// restore the value mutated above from the original on-disk input
+vm.runInContext('state.expansion.listing_benchmarks.find(b=>b.name==="Retake"&&b.country==="us").android.gap='+JSON.parse(readFileSync("dist/expansion.json","utf8")).listing_benchmarks.find(b=>b.name==="Retake"&&b.country==="us").android.gap,sandbox);
+assert.equal(vm.runInContext('pilotScope()',sandbox),"all");
+routeCheck("Retake/de,fr/reviews/ios");assert.equal(vm.runInContext("group()",sandbox),null);
+routeCheck("Retake/us,de/overview/both");assert.equal(vm.runInContext("group().country",sandbox),"us");
+assert(nodes.get("#content").innerHTML.includes("Historical subset only"));
+eventHandlers.change({target:{id:"scope-market",dataset:{},value:"it"}});
+assert.equal(sandbox.location.hash,"Retake/it/overview/both");
+const labRoutes=["lab/Learna","lab/Retake","lab/Cleanup"];
+for(const route of labRoutes)routeCheck(route);
 assert(nodes.get("#content").innerHTML.includes("0 / 16"));
 eventHandlers.change({target:{id:"",dataset:{labKey:"Cleanup|Cleanup|0",labField:"status"},value:"pass"}});
 assert(nodes.get("#content").innerHTML.includes("1 / 16"));
 assert(JSON.parse(local.get("qi-lab-v1"))["Cleanup|Cleanup|0"].status==="pass");
-sandbox.location.hash="#classification";vm.runInContext("setRoute();render()",sandbox);
-eventHandlers.change({target:{id:"sem-platform",dataset:{},value:"android"}});
-assert(nodes.get("#content").innerHTML.includes("22"));
-eventHandlers.change({target:{id:"sem-app",dataset:{},value:"Retake"}});
-assert(nodes.get("#content").innerHTML.includes("3 selected annotations"));
-sandbox.location.hash="#monitor";vm.runInContext("setRoute();render()",sandbox);
-eventHandlers.change({target:{id:"hist-platform",dataset:{},value:"android"}});
-assert(!nodes.get("#content").innerHTML.includes("<td>App Store</td>"));
-console.log("Validated "+v3.length+" V3 research routes, device result persistence, and filters.");
+for(const m of ["all",...markets,"de,fr"])for(const p of platforms){
+ const h=routeCheck(`classification/${m}/${p}/all`);
+ if(p==="android"&&m!=="all"){assert(h.includes("Android country attribution unavailable"));assert(h.includes("0 selected annotations"))}
+ routeCheck(`monitor/${m}/${p}/all`);routeCheck(`opportunities/${m}/${p}`);
+}
+routeCheck("methodology");
+console.log("Validated scoped research pages, lab persistence and benchmark eligibility.");

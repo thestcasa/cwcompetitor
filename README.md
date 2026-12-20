@@ -1,3 +1,7 @@
+## December 20 unified market analysis
+
+[Open unified dashboard](https://cwcompetitor.onrender.com/#portfolio/all/both). Select all six tracked markets, a country, a regional preset or any custom market subset, then choose iOS, Android or both. The portfolio and product views share the same selection; previous explorer URLs remain valid. Multi-market listing gaps are equal-country averages with identical peer sets and complete selected-market coverage required. Approved historical written reviews remain dated and country/platform-scoped within the same views, while fresh candidate data stays quarantined. See [V4 audit](AUDIT_V4.md) for collection probe, scope semantics and validation.
+
 # Cross-App Quality Intelligence
 
 An independent, evidence-led product-observability prototype for Codeway's Learna, Retake and Cleanup, with nine selected competitors. It is not an official Codeway product and has no access to internal company data.

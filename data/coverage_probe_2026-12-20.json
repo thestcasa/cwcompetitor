@@ -1,0 +1,946 @@
+{
+  "date": "2026-12-20T11:21:10.269155+00:00",
+  "source": "apple public RSS",
+  "max_pages": 2,
+  "groups": [
+    {
+      "product": "Learna",
+      "market": "us",
+      "cells": [
+        {
+          "app": "Learna",
+          "pages": [
+            {
+              "page": 1,
+              "status": "ok",
+              "count": 0
+            }
+          ],
+          "unique_reviews": 0
+        },
+        {
+          "app": "Praktika",
+          "pages": [
+            {
+              "page": 1,
+              "status": "ok",
+              "count": 0
+            }
+          ],
+          "unique_reviews": 0
+        },
+        {
+          "app": "Speak",
+          "pages": [
+            {
+              "page": 1,
+              "status": "ok",
+              "count": 0
+            }
+          ],
+          "unique_reviews": 0
+        },
+        {
+          "app": "Loora",
+          "pages": [
+            {
+              "page": 1,
+              "status": "ok",
+              "count": 50
+            }
+          ],
+          "unique_reviews": 50
+        }
+      ],
+      "first_page_complete": false,
+      "raw_min_n": 0
+    },
+    {
+      "product": "Learna",
+      "market": "gb",
+      "cells": [
+        {
+          "app": "Learna",
+          "pages": [
+            {
+              "page": 1,
+              "status": "ok",
+              "count": 0
+            }
+          ],
+          "unique_reviews": 0
+        },
+        {
+          "app": "Praktika",
+          "pages": [
+            {
+              "page": 1,
+              "status": "ok",
+              "count": 0
+            }
+          ],
+          "unique_reviews": 0
+        },
+        {
+          "app": "Speak",
+          "pages": [
+            {
+              "page": 1,
+              "status": "ok",
+              "count": 0
+            }
+          ],
+          "unique_reviews": 0
+        },
+        {
+          "app": "Loora",
+          "pages": [
+            {
+              "page": 1,
+              "status": "ok",
+              "count": 50
+            }
+          ],
+          "unique_reviews": 50
+        }
+      ],
+      "first_page_complete": false,
+      "raw_min_n": 0
+    },
+    {
+      "product": "Learna",
+      "market": "de",
+      "cells": [
+        {
+          "app": "Learna",
+          "pages": [
+            {
+              "page": 1,
+              "status": "ok",
+              "count": 0
+            }
+          ],
+          "unique_reviews": 0
+        },
+        {
+          "app": "Praktika",
+          "pages": [
+            {
+              "page": 1,
+              "status": "ok",
+              "count": 0
+            }
+          ],
+          "unique_reviews": 0
+        },
+        {
+          "app": "Speak",
+          "pages": [
+            {
+              "page": 1,
+              "status": "ok",
+              "count": 0
+            }
+          ],
+          "unique_reviews": 0
+        },
+        {
+          "app": "Loora",
+          "pages": [
+            {
+              "page": 1,
+              "status": "ok",
+              "count": 50
+            }
+          ],
+          "unique_reviews": 50
+        }
+      ],
+      "first_page_complete": false,
+      "raw_min_n": 0
+    },
+    {
+      "product": "Learna",
+      "market": "fr",
+      "cells": [
+        {
+          "app": "Learna",
+          "pages": [
+            {
+              "page": 1,
+              "status": "ok",
+              "count": 0
+            }
+          ],
+          "unique_reviews": 0
+        },
+        {
+          "app": "Praktika",
+          "pages": [
+            {
+              "page": 1,
+              "status": "ok",
+              "count": 50
+            }
+          ],
+          "unique_reviews": 50
+        },
+        {
+          "app": "Speak",
+          "pages": [
+            {
+              "page": 1,
+              "status": "ok",
+              "count": 50
+            }
+          ],
+          "unique_reviews": 50
+        },
+        {
+          "app": "Loora",
+          "pages": [
+            {
+              "page": 1,
+              "status": "ok",
+              "count": 0
+            }
+          ],
+          "unique_reviews": 0
+        }
+      ],
+      "first_page_complete": false,
+      "raw_min_n": 0
+    },
+    {
+      "product": "Learna",
+      "market": "es",
+      "cells": [
+        {
+          "app": "Learna",
+          "pages": [
+            {
+              "page": 1,
+              "status": "ok",
+              "count": 0
+            }
+          ],
+          "unique_reviews": 0
+        },
+        {
+          "app": "Praktika",
+          "pages": [
+            {
+              "page": 1,
+              "status": "ok",
+              "count": 0
+            }
+          ],
+          "unique_reviews": 0
+        },
+        {
+          "app": "Speak",
+          "pages": [
+            {
+              "page": 1,
+              "status": "ok",
+              "count": 0
+            }
+          ],
+          "unique_reviews": 0
+        },
+        {
+          "app": "Loora",
+          "pages": [
+            {
+              "page": 1,
+              "status": "ok",
+              "count": 0
+            }
+          ],
+          "unique_reviews": 0
+        }
+      ],
+      "first_page_complete": false,
+      "raw_min_n": 0
+    },
+    {
+      "product": "Learna",
+      "market": "it",
+      "cells": [
+        {
+          "app": "Learna",
+          "pages": [
+            {
+              "page": 1,
+              "status": "ok",
+              "count": 0
+            }
+          ],
+          "unique_reviews": 0
+        },
+        {
+          "app": "Praktika",
+          "pages": [
+            {
+              "page": 1,
+              "status": "ok",
+              "count": 0
+            }
+          ],
+          "unique_reviews": 0
+        },
+        {
+          "app": "Speak",
+          "pages": [
+            {
+              "page": 1,
+              "status": "ok",
+              "count": 10
+            }
+          ],
+          "unique_reviews": 10
+        },
+        {
+          "app": "Loora",
+          "pages": [
+            {
+              "page": 1,
+              "status": "ok",
+              "count": 50
+            }
+          ],
+          "unique_reviews": 50
+        }
+      ],
+      "first_page_complete": false,
+      "raw_min_n": 0
+    },
+    {
+      "product": "Retake",
+      "market": "us",
+      "cells": [
+        {
+          "app": "Retake",
+          "pages": [
+            {
+              "page": 1,
+              "status": "ok",
+              "count": 0
+            }
+          ],
+          "unique_reviews": 0
+        },
+        {
+          "app": "FaceApp",
+          "pages": [
+            {
+              "page": 1,
+              "status": "ok",
+              "count": 0
+            }
+          ],
+          "unique_reviews": 0
+        },
+        {
+          "app": "Remini",
+          "pages": [
+            {
+              "page": 1,
+              "status": "ok",
+              "count": 0
+            }
+          ],
+          "unique_reviews": 0
+        },
+        {
+          "app": "Facetune",
+          "pages": [
+            {
+              "page": 1,
+              "status": "ok",
+              "count": 0
+            }
+          ],
+          "unique_reviews": 0
+        }
+      ],
+      "first_page_complete": false,
+      "raw_min_n": 0
+    },
+    {
+      "product": "Retake",
+      "market": "gb",
+      "cells": [
+        {
+          "app": "Retake",
+          "pages": [
+            {
+              "page": 1,
+              "status": "ok",
+              "count": 0
+            }
+          ],
+          "unique_reviews": 0
+        },
+        {
+          "app": "FaceApp",
+          "pages": [
+            {
+              "page": 1,
+              "status": "ok",
+              "count": 0
+            }
+          ],
+          "unique_reviews": 0
+        },
+        {
+          "app": "Remini",
+          "pages": [
+            {
+              "page": 1,
+              "status": "ok",
+              "count": 0
+            }
+          ],
+          "unique_reviews": 0
+        },
+        {
+          "app": "Facetune",
+          "pages": [
+            {
+              "page": 1,
+              "status": "ok",
+              "count": 0
+            }
+          ],
+          "unique_reviews": 0
+        }
+      ],
+      "first_page_complete": false,
+      "raw_min_n": 0
+    },
+    {
+      "product": "Retake",
+      "market": "de",
+      "cells": [
+        {
+          "app": "Retake",
+          "pages": [
+            {
+              "page": 1,
+              "status": "ok",
+              "count": 50
+            }
+          ],
+          "unique_reviews": 50
+        },
+        {
+          "app": "FaceApp",
+          "pages": [
+            {
+              "page": 1,
+              "status": "ok",
+              "count": 0
+            }
+          ],
+          "unique_reviews": 0
+        },
+        {
+          "app": "Remini",
+          "pages": [
+            {
+              "page": 1,
+              "status": "ok",
+              "count": 0
+            }
+          ],
+          "unique_reviews": 0
+        },
+        {
+          "app": "Facetune",
+          "pages": [
+            {
+              "page": 1,
+              "status": "ok",
+              "count": 0
+            }
+          ],
+          "unique_reviews": 0
+        }
+      ],
+      "first_page_complete": false,
+      "raw_min_n": 0
+    },
+    {
+      "product": "Retake",
+      "market": "fr",
+      "cells": [
+        {
+          "app": "Retake",
+          "pages": [
+            {
+              "page": 1,
+              "status": "ok",
+              "count": 0
+            }
+          ],
+          "unique_reviews": 0
+        },
+        {
+          "app": "FaceApp",
+          "pages": [
+            {
+              "page": 1,
+              "status": "ok",
+              "count": 0
+            }
+          ],
+          "unique_reviews": 0
+        },
+        {
+          "app": "Remini",
+          "pages": [
+            {
+              "page": 1,
+              "status": "ok",
+              "count": 50
+            }
+          ],
+          "unique_reviews": 50
+        },
+        {
+          "app": "Facetune",
+          "pages": [
+            {
+              "page": 1,
+              "status": "ok",
+              "count": 0
+            }
+          ],
+          "unique_reviews": 0
+        }
+      ],
+      "first_page_complete": false,
+      "raw_min_n": 0
+    },
+    {
+      "product": "Retake",
+      "market": "es",
+      "cells": [
+        {
+          "app": "Retake",
+          "pages": [
+            {
+              "page": 1,
+              "status": "ok",
+              "count": 0
+            }
+          ],
+          "unique_reviews": 0
+        },
+        {
+          "app": "FaceApp",
+          "pages": [
+            {
+              "page": 1,
+              "status": "ok",
+              "count": 50
+            }
+          ],
+          "unique_reviews": 50
+        },
+        {
+          "app": "Remini",
+          "pages": [
+            {
+              "page": 1,
+              "status": "ok",
+              "count": 0
+            }
+          ],
+          "unique_reviews": 0
+        },
+        {
+          "app": "Facetune",
+          "pages": [
+            {
+              "page": 1,
+              "status": "ok",
+              "count": 0
+            }
+          ],
+          "unique_reviews": 0
+        }
+      ],
+      "first_page_complete": false,
+      "raw_min_n": 0
+    },
+    {
+      "product": "Retake",
+      "market": "it",
+      "cells": [
+        {
+          "app": "Retake",
+          "pages": [
+            {
+              "page": 1,
+              "status": "ok",
+              "count": 0
+            }
+          ],
+          "unique_reviews": 0
+        },
+        {
+          "app": "FaceApp",
+          "pages": [
+            {
+              "page": 1,
+              "status": "ok",
+              "count": 0
+            }
+          ],
+          "unique_reviews": 0
+        },
+        {
+          "app": "Remini",
+          "pages": [
+            {
+              "page": 1,
+              "status": "ok",
+              "count": 0
+            }
+          ],
+          "unique_reviews": 0
+        },
+        {
+          "app": "Facetune",
+          "pages": [
+            {
+              "page": 1,
+              "status": "ok",
+              "count": 50
+            }
+          ],
+          "unique_reviews": 50
+        }
+      ],
+      "first_page_complete": false,
+      "raw_min_n": 0
+    },
+    {
+      "product": "Cleanup",
+      "market": "us",
+      "cells": [
+        {
+          "app": "Cleanup",
+          "pages": [
+            {
+              "page": 1,
+              "status": "ok",
+              "count": 0
+            }
+          ],
+          "unique_reviews": 0
+        },
+        {
+          "app": "Cleaner Kit",
+          "pages": [
+            {
+              "page": 1,
+              "status": "ok",
+              "count": 0
+            }
+          ],
+          "unique_reviews": 0
+        },
+        {
+          "app": "Clever Cleaner",
+          "pages": [
+            {
+              "page": 1,
+              "status": "ok",
+              "count": 50
+            }
+          ],
+          "unique_reviews": 50
+        },
+        {
+          "app": "Swipewipe",
+          "pages": [
+            {
+              "page": 1,
+              "status": "ok",
+              "count": 0
+            }
+          ],
+          "unique_reviews": 0
+        }
+      ],
+      "first_page_complete": false,
+      "raw_min_n": 0
+    },
+    {
+      "product": "Cleanup",
+      "market": "gb",
+      "cells": [
+        {
+          "app": "Cleanup",
+          "pages": [
+            {
+              "page": 1,
+              "status": "ok",
+              "count": 0
+            }
+          ],
+          "unique_reviews": 0
+        },
+        {
+          "app": "Cleaner Kit",
+          "pages": [
+            {
+              "page": 1,
+              "status": "ok",
+              "count": 0
+            }
+          ],
+          "unique_reviews": 0
+        },
+        {
+          "app": "Clever Cleaner",
+          "pages": [
+            {
+              "page": 1,
+              "status": "ok",
+              "count": 0
+            }
+          ],
+          "unique_reviews": 0
+        },
+        {
+          "app": "Swipewipe",
+          "pages": [
+            {
+              "page": 1,
+              "status": "ok",
+              "count": 0
+            }
+          ],
+          "unique_reviews": 0
+        }
+      ],
+      "first_page_complete": false,
+      "raw_min_n": 0
+    },
+    {
+      "product": "Cleanup",
+      "market": "de",
+      "cells": [
+        {
+          "app": "Cleanup",
+          "pages": [
+            {
+              "page": 1,
+              "status": "ok",
+              "count": 0
+            }
+          ],
+          "unique_reviews": 0
+        },
+        {
+          "app": "Cleaner Kit",
+          "pages": [
+            {
+              "page": 1,
+              "status": "ok",
+              "count": 50
+            }
+          ],
+          "unique_reviews": 50
+        },
+        {
+          "app": "Clever Cleaner",
+          "pages": [
+            {
+              "page": 1,
+              "status": "ok",
+              "count": 0
+            }
+          ],
+          "unique_reviews": 0
+        },
+        {
+          "app": "Swipewipe",
+          "pages": [
+            {
+              "page": 1,
+              "status": "ok",
+              "count": 0
+            }
+          ],
+          "unique_reviews": 0
+        }
+      ],
+      "first_page_complete": false,
+      "raw_min_n": 0
+    },
+    {
+      "product": "Cleanup",
+      "market": "fr",
+      "cells": [
+        {
+          "app": "Cleanup",
+          "pages": [
+            {
+              "page": 1,
+              "status": "ok",
+              "count": 0
+            }
+          ],
+          "unique_reviews": 0
+        },
+        {
+          "app": "Cleaner Kit",
+          "pages": [
+            {
+              "page": 1,
+              "status": "ok",
+              "count": 0
+            }
+          ],
+          "unique_reviews": 0
+        },
+        {
+          "app": "Clever Cleaner",
+          "pages": [
+            {
+              "page": 1,
+              "status": "ok",
+              "count": 0
+            }
+          ],
+          "unique_reviews": 0
+        },
+        {
+          "app": "Swipewipe",
+          "pages": [
+            {
+              "page": 1,
+              "status": "ok",
+              "count": 0
+            }
+          ],
+          "unique_reviews": 0
+        }
+      ],
+      "first_page_complete": false,
+      "raw_min_n": 0
+    },
+    {
+      "product": "Cleanup",
+      "market": "es",
+      "cells": [
+        {
+          "app": "Cleanup",
+          "pages": [
+            {
+              "page": 1,
+              "status": "ok",
+              "count": 0
+            }
+          ],
+          "unique_reviews": 0
+        },
+        {
+          "app": "Cleaner Kit",
+          "pages": [
+            {
+              "page": 1,
+              "status": "ok",
+              "count": 0
+            }
+          ],
+          "unique_reviews": 0
+        },
+        {
+          "app": "Clever Cleaner",
+          "pages": [
+            {
+              "page": 1,
+              "status": "ok",
+              "count": 0
+            }
+          ],
+          "unique_reviews": 0
+        },
+        {
+          "app": "Swipewipe",
+          "pages": [
+            {
+              "page": 1,
+              "status": "ok",
+              "count": 0
+            }
+          ],
+          "unique_reviews": 0
+        }
+      ],
+      "first_page_complete": false,
+      "raw_min_n": 0
+    },
+    {
+      "product": "Cleanup",
+      "market": "it",
+      "cells": [
+        {
+          "app": "Cleanup",
+          "pages": [
+            {
+              "page": 1,
+              "status": "ok",
+              "count": 50
+            }
+          ],
+          "unique_reviews": 50
+        },
+        {
+          "app": "Cleaner Kit",
+          "pages": [
+            {
+              "page": 1,
+              "status": "ok",
+              "count": 0
+            }
+          ],
+          "unique_reviews": 0
+        },
+        {
+          "app": "Clever Cleaner",
+          "pages": [
+            {
+              "page": 1,
+              "status": "ok",
+              "count": 0
+            }
+          ],
+          "unique_reviews": 0
+        },
+        {
+          "app": "Swipewipe",
+          "pages": [
+            {
+              "page": 1,
+              "status": "ok",
+              "count": 50
+            }
+          ],
+          "unique_reviews": 50
+        }
+      ],
+      "first_page_complete": false,
+      "raw_min_n": 0
+    }
+  ],
+  "groups_with_all_first_pages": 0,
+  "published_benchmark": false,
+  "note": "Counts are probe diagnostics only; matched window, contiguous coverage, unique identity across storefronts and release approval still required."
+}
