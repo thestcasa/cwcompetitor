@@ -1,3 +1,7 @@
+## December 20 product-first presentation
+
+The [portfolio homepage](https://cwcompetitor.onrender.com/#portfolio/all/both) leads with scope-aware product signals, proposed validation and a measurable outcome for each product. Retake's cross-store gap uses the selected markets; Cleanup's archived UK iOS billing evidence appears only when UK and iOS are included; Learna's feedback evaluation is explicitly a hypothesis. The detailed product opportunities remain available. Research navigation and secondary tables are collapsed by default, with competitor and review evidence expanded on their dedicated tabs. No datasets, eligibility gates, exports or methodology changed. The automated route test also checks all 189 homepage market/platform selections and their disclosure defaults.
+
 ## December 20 unified market analysis
 
 [Open unified dashboard](https://cwcompetitor.onrender.com/#portfolio/all/both). Select all six tracked markets, a country, a regional preset or any custom market subset, then choose iOS, Android or both. The portfolio and product views share the same selection; previous explorer URLs remain valid. Multi-market listing gaps are equal-country averages with identical peer sets and complete selected-market coverage required. Approved historical written reviews remain dated and country/platform-scoped within the same views, while fresh candidate data stays quarantined. See [V4 audit](AUDIT_V4.md) for collection probe, scope semantics and validation.

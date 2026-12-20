@@ -84,6 +84,42 @@ for(const market of scopes)for(const platform of platforms){
  }
 }
 console.log("Validated "+checked+" cross-market product/portfolio route and export combinations.");
+// Product-first homepage disclosures and evidence must respect every active market/store scope.
+const shell=readFileSync("dist/index.html","utf8");
+assert(shell.includes('<details class="nav-research" id="research-nav">'));
+for(const market of scopes)for(const platform of platforms){
+ const selected=market==="all"?markets:market.split(",");
+ const html=routeCheck(`portfolio/${market}/${platform}`);
+ assert(html.includes("<h2>Product insights</h2>"));
+ assert.equal((html.match(/class="card-insight"/g)||[]).length,3);
+ assert.equal((html.match(/<details class="panel evidence-disclosure">/g)||[]).length,4);
+ assert(!html.includes('<details class="panel evidence-disclosure" open>'));
+ const cleanup=vm.runInContext('productInsight("Cleanup")',sandbox);
+ const retake=vm.runInContext('productInsight("Retake")',sandbox);
+ const hasUK=platform!=="android"&&selected.includes("gb");
+ assert.equal(cleanup.source,hasUK?"uk-ios-archive":"listing");
+ assert.equal(html.includes("UK iOS archive (Dec 18):"),hasUK);
+ if(hasUK){
+  const g=d.groups.find(g=>g.name==="Cleanup"&&g.country==="gb"),m=g.members.find(m=>m.codeway).matched;
+  assert(cleanup.signal.includes((g.gap*100).toFixed(1)+" pp"));
+  assert(cleanup.signal.includes(m.themes["Billing / subscription"]+"/"+m.negative));
+  assert.equal(cleanup.country,"gb");assert.equal(cleanup.platform,"ios");
+ }
+ if(platform!=="both")assert(!retake.signal.includes("weaker than iOS"));
+ if(platform==="both"){
+  const rows=expansion.listing_benchmarks.filter(b=>b.name==="Retake"&&selected.includes(b.country));
+  const worse=rows.filter(b=>b.android.gap<b.ios.gap).length;
+  if(retake.signal.includes("weaker than iOS"))assert(retake.signal.includes(worse+"/"+selected.length));
+ }
+}
+let opened=routeCheck("Retake/all/competitors/both");
+assert(opened.includes('<details class="panel evidence-disclosure" open><summary class="panel-head"><div><h2>Peer-relative listing ratings'));
+opened=routeCheck("Cleanup/gb/reviews/ios");
+assert(opened.includes('<details class="panel evidence-disclosure" open><summary class="panel-head"><div><h2>Written-review benchmark'));
+nodes.get("#research-nav").open=false;routeCheck("monitor/all/both");
+assert.equal(nodes.get("#research-nav").open,true);
+console.log("Validated 189 scoped homepage insight sets, disclosure defaults and research navigation.");
+
 const legacy=["all",...markets].flatMap(m=>platforms.flatMap(p=>["all",...products].map(a=>`markets/${m}/${p}/${a}`)));
 for(const route of legacy){const html=routeCheck(route);assert(html.includes("Competitive landscape"),route)}
 console.log("Validated "+legacy.length+" legacy explorer routes.");

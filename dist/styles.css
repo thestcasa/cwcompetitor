@@ -105,3 +105,25 @@ main>.panel+ .panel,main>.metrics-grid+.panel,main>.exp-controls+.panel,main>.pa
 .scope-controls .exp-filter{flex:1;max-width:290px;min-width:145px}.scope-custom{position:relative;min-width:145px}.scope-custom summary{cursor:pointer;padding:10px 12px;border:1px solid var(--border);border-radius:6px;color:var(--green);font-size:13px;font-weight:650;list-style-position:inside}.scope-custom[open] .scope-options{position:absolute;top:calc(100% + 6px);right:0;z-index:5;min-width:220px;background:white;border:1px solid var(--border);border-radius:8px;box-shadow:0 6px 18px #19201f20;padding:12px;display:grid;gap:9px}.scope-options label{display:flex;align-items:center;gap:7px;font-size:13px}.scope-options small{color:var(--red)}.scope-options small:empty{display:none}
 .unified-cards{grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:0}.unified-cards .portfolio-card{border-right:1px solid var(--border);gap:10px}.unified-cards .portfolio-card:last-child{border-right:0;grid-column:auto}.unified-gap{display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px;padding-top:10px;border-top:1px solid var(--border)}.unified-gap strong{font-size:24px;letter-spacing:-.7px;font-variant-numeric:tabular-nums}.unified-gap span{font-size:13px;color:var(--muted)}.unified-gap small{grid-column:1/-1;color:var(--muted);font-size:11px}.archive-heading{border-left:3px solid #809b68;padding:5px 12px;margin:0 0 16px}.archive-heading h2{font-size:20px}.archive-heading .sub{margin-top:3px}.heatmap .signal-cell{min-width:100px}
 @media(max-width:760px){.scope-controls{display:grid;grid-template-columns:1fr 1fr;padding:12px;gap:10px}.scope-controls .exp-filter{min-width:0;max-width:none;grid-column:auto}.scope-controls .exp-filter select{width:100%;font-size:13px}.scope-custom{grid-column:1/-1}.scope-custom[open] .scope-options{position:static;box-shadow:none;margin-top:6px}.unified-cards{grid-template-columns:1fr}.unified-cards .portfolio-card{border-right:0;border-bottom:1px solid var(--border)}.unified-cards .portfolio-card:last-child{border-bottom:0}}
+
+/* Product-first homepage, secondary information disclosed on demand. */
+.nav-research{margin:12px 0 4px;border-top:1px solid #3b4740;padding-top:8px}
+.nav-research>summary{cursor:pointer;color:#b8c5bb;font-size:12px;font-weight:650;padding:9px 5px 9px 9px;list-style-position:inside}
+.nav-research>summary:hover{color:#fff}.nav-research nav{padding-left:6px}
+.nav-research>summary:focus-visible,.evidence-disclosure>summary:focus-visible{outline:3px solid #6b9d36;outline-offset:-3px;border-radius:6px}
+.evidence-disclosure{overflow:hidden}.evidence-disclosure>summary{cursor:pointer;list-style:none;align-items:center;border-bottom:0}
+.evidence-disclosure>summary::-webkit-details-marker{display:none}
+.evidence-disclosure>summary:hover{background:#f7f9f6}
+.evidence-disclosure[open]>summary{border-bottom:1px solid var(--border)}
+.disclosure-chevron{width:9px;height:9px;flex-shrink:0;border-bottom:2px solid #6d7f70;border-right:2px solid #6d7f70;transform:rotate(45deg);margin:0 5px 4px 12px}
+.evidence-disclosure[open] .disclosure-chevron{transform:rotate(225deg);margin-bottom:0}
+.actionable-card .unified-gap{padding-top:7px;gap:2px}.actionable-card .unified-gap strong{font-size:23px}
+.card-insight{display:flex;flex-direction:column;flex:1;gap:9px;padding-top:11px;border-top:1px solid var(--border)}
+.card-insight h3{margin:0;font-size:16px;line-height:1.3;letter-spacing:-.25px}
+.card-insight p{font-size:13px;line-height:1.48;margin:0}
+.signal-observed{color:#47574f}
+.insight-action{display:grid;gap:5px;background:#f3f6f1;border-radius:6px;padding:10px 11px;margin-top:auto}
+.insight-label{font-size:11px;font-weight:700;color:var(--green)}
+.insight-action small{font-size:11px;color:#526454;line-height:1.4}
+.actionable-card .insight-link{margin-top:3px}
+@media(max-width:760px){.nav-research{grid-column:1/-1;margin:2px 0 0;padding-top:3px}.nav-research nav{display:grid;grid-template-columns:1fr 1fr;padding-left:0}.nav-research>summary{padding:7px 5px}.card-insight{gap:7px}.actionable-card .unified-gap strong{font-size:21px}}
