@@ -24,9 +24,10 @@ console.log("Validated deployable research snapshot and static assets.");
 import vm from "node:vm";
 const nodes=new Map();
 const eventHandlers={};
+const checkboxes=["us","gb","de","fr","es","it"].map(value=>({value,checked:false}));
 const doc={
   querySelector(id){if(!nodes.has(id))nodes.set(id,{});return nodes.get(id);},
-  querySelectorAll(){return []},
+  querySelectorAll(selector){return selector==='input[name="scope-country"]'?checkboxes:selector==='input[name="scope-country"]:checked'?checkboxes.filter(c=>c.checked):[]},
   addEventListener(name,fn){eventHandlers[name]=fn},
 };
 const sandbox={document:doc,window:{addEventListener(){},scrollTo(){}},location:{hash:""},URL,console};
@@ -65,7 +66,10 @@ for(const market of scopes)for(const platform of platforms){
  const scopeRoutes=[`portfolio/${market}/${platform}`,...products.flatMap(app=>["overview","competitors","reviews","experiments"].map(tab=>`${app}/${market}/${tab}/${platform}`))];
  for(const route of scopeRoutes){
   const html=routeCheck(route);checked++;
-  assert(html.includes('id="scope-market"')&&html.includes('id="scope-platform"'),route);
+  assert.equal((html.match(/id="scope-market"/g)||[]).length,1,route);
+  assert(html.includes('id="scope-platform"')&&html.includes('value="custom"'),route);
+  assert(html.includes('aria-label="Custom market selection" hidden'),route);
+  assert(!html.includes("<summary>Custom markets</summary>"),route);
   if(!route.includes("/experiments/")){
    assert(html.includes("Review ingestion health"),route);
    const archive=html.includes("Archived written-review evidence");
@@ -144,6 +148,26 @@ assert.equal(vm.runInContext("state.country",sandbox),"it");
 eventHandlers.change({target:{id:"scope-platform",dataset:{},value:"android"}});
 assert.equal(sandbox.location.hash,"#Retake/it/overview/android");
 assert.equal(vm.runInContext("state.platform",sandbox),"android");
+// Custom selection is a mode of the same drop-down, not an independent country filter.
+const clickId=id=>eventHandlers.click({target:{closest:selector=>selector==="button"?{id,dataset:{}}:null}});
+eventHandlers.change({target:{id:"scope-market",dataset:{},value:"custom"}});
+assert.equal(nodes.get("#scope-custom-panel").hidden,false);
+assert.equal(sandbox.location.hash,"#Retake/it/overview/android");
+assert.deepEqual(checkboxes.filter(c=>c.checked).map(c=>c.value),["it"]);
+clickId("scope-clear");
+clickId("scope-apply");assert.equal(nodes.get("#scope-error").textContent,"Select at least one market.");
+checkboxes.find(c=>c.value==="us").checked=true;
+checkboxes.find(c=>c.value==="de").checked=true;
+clickId("scope-apply");
+assert.equal(sandbox.location.hash,"#Retake/us,de/overview/android");
+eventHandlers.change({target:{id:"scope-market",dataset:{},value:"custom"}});
+clickId("scope-cancel");
+assert.equal(nodes.get("#scope-custom-panel").hidden,true);
+assert.equal(nodes.get("#scope-market").value,"us,de");
+assert.equal(sandbox.location.hash,"#Retake/us,de/overview/android");
+eventHandlers.change({target:{id:"scope-market",dataset:{},value:"all"}});
+assert.equal(sandbox.location.hash,"#Retake/all/overview/android");
+console.log("Validated single country selector, custom selection, empty selection, cancel and preserved platform.");
 const labRoutes=["lab/Learna","lab/Retake","lab/Cleanup"];
 for(const route of labRoutes)routeCheck(route);
 assert(nodes.get("#content").innerHTML.includes("0 / 16"));

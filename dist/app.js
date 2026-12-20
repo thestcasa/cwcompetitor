@@ -220,8 +220,22 @@ function routeFor(page=state.page,market=state.country,platform=state.platform,a
 function scopeControls(){
  const options=[["all","All 6 markets"],["us,gb","US + UK"],["de,fr,es,it","EU (4 tracked markets)"],...EXP_MARKETS.map(c=>[c,EXP_LABELS[c]])];
  if(!options.some(([k])=>k===state.country))options.push([state.country,scopeName(state.country)]);
- return '<div class="scope-controls">'+expSelect("scope-market","Market",options,state.country)+expSelect("scope-platform","Platform",[["both","Both stores"],["ios","App Store"],["android","Google Play"]],state.platform)+
- '<details class="scope-custom"><summary>Custom markets</summary><div class="scope-options">'+EXP_MARKETS.map(c=>'<label><input type="checkbox" name="scope-country" value="'+c+'" '+(selectedMarkets().includes(c)?"checked":"")+'> '+e(EXP_LABELS[c])+'</label>').join("")+'<button class="secondary" id="scope-apply">Apply selection</button><small id="scope-error" role="status"></small></div></details></div>';
+ options.push(["custom","Custom selection…"]);
+ return '<div class="scope-controls"><div class="scope-market-field">'+expSelect("scope-market","Market",options,state.country)+
+ '<div id="scope-custom-panel" class="scope-options" role="group" aria-label="Custom market selection" hidden><div class="scope-options-head"><strong>Select markets</strong><button class="scope-clear" type="button" id="scope-clear">Clear</button></div>'+EXP_MARKETS.map(c=>'<label><input type="checkbox" name="scope-country" value="'+c+'" '+(selectedMarkets().includes(c)?"checked":"")+'> '+e(EXP_LABELS[c])+'</label>').join("")+'<div class="scope-options-actions"><button class="secondary" type="button" id="scope-cancel">Cancel</button><button class="secondary" type="button" id="scope-apply">Apply selection</button></div><small id="scope-error" role="status"></small></div></div>'+
+ expSelect("scope-platform","Platform",[["both","Both stores"],["ios","App Store"],["android","Google Play"]],state.platform)+'</div>';
+}
+function showCustomMarkets(){
+ const current=selectedMarkets();
+ for(const checkbox of document.querySelectorAll('input[name="scope-country"]'))checkbox.checked=current.includes(checkbox.value);
+ $("#scope-error").textContent="";
+ $("#scope-custom-panel").hidden=false;
+ document.querySelector('input[name="scope-country"]')?.focus?.();
+}
+function cancelCustomMarkets(){
+ $("#scope-custom-panel").hidden=true;
+ $("#scope-market").value=state.country;
+ $("#scope-market").focus?.();
 }
 function expSelect(id,label,opts,value){return `<label class="exp-filter" for="${id}"><span>${e(label)}</span><select id="${id}">${opts.map(([k,v])=>`<option value="${e(k)}" ${k===value?"selected":""}>${e(v)}</option>`).join("")}</select></label>`;}
 function expCell(app,market,platform){return state.expansion?.cells.find(x=>x.app===app&&x.country===market&&x.platform===platform);}
@@ -460,13 +474,16 @@ document.addEventListener("click",ev=>{
   else if(b.dataset.app){navigate(b.dataset.app,b.dataset.country||state.country,b.dataset.reviewTab||"overview",b.dataset.platform||state.platform);}
   else if(b.dataset.market){goRoute(routeFor(state.page,b.dataset.market));}
   else if(b.dataset.tab){navigate(state.app,state.country,b.dataset.tab);}
+  else if(b.id==="scope-cancel"){cancelCustomMarkets();}
+  else if(b.id==="scope-clear"){for(const checkbox of document.querySelectorAll('input[name="scope-country"]'))checkbox.checked=false;$("#scope-error").textContent="";}
   else if(b.id==="scope-apply"){const chosen=Array.from(document.querySelectorAll('input[name="scope-country"]:checked')).map(x=>x.value);if(!chosen.length){$("#scope-error").textContent="Select at least one market.";return;}goRoute(routeFor(state.page,chosen.join(",")));}
   else if(b.id==="lab-export"){downloadJson(getLab(),"quality-intelligence-device-tests.json");}
   else if(b.id==="export"){exportCsv();}
 });
 document.addEventListener("change",ev=>{
   const t=ev.target;
-  if(t.id==="scope-market"){goRoute(routeFor(state.page,t.value));return;}
+  if(t.id==="scope-market"){if(t.value==="custom"){showCustomMarkets();return;}goRoute(routeFor(state.page,t.value));return;}
+  if(t.name==="scope-country"){$("#scope-error").textContent="";return;}
   if(t.id==="scope-platform"){state.semanticApp="all";goRoute(routeFor(state.page,state.country,t.value));return;}
   if(t.id==="hist-app"){state.histApp=t.value;goRoute(routeFor("monitor"));return;}
   if(t.id==="sem-app"){state.semanticApp=t.value;goRoute(routeFor("classification"));return;}
@@ -480,6 +497,7 @@ document.addEventListener("change",ev=>{
   if(ev.target.id==="review-app"){state.reviewApp=ev.target.value;state.theme="all";state.search="";render();}
   if(ev.target.id==="theme"){state.theme=ev.target.value;const current=state.reviewApp==="target"?target(group()):group().members.find(m=>m.id===state.reviewApp);$("#review-results").innerHTML=reviewResults(current);}
 });
+document.addEventListener("keydown",ev=>{if(ev.key==="Escape"&&$("#scope-custom-panel")?.hidden===false){ev.preventDefault();cancelCustomMarkets();}});
 document.addEventListener("input",ev=>{if(ev.target.id==="review-search"){state.search=ev.target.value;const current=state.reviewApp==="target"?target(group()):group().members.find(m=>m.id===state.reviewApp);$("#review-results").innerHTML=reviewResults(current);}});
 window.addEventListener("hashchange",()=>{if(!state.data||location.hash===renderedHash)return;setRoute();render();renderedHash=location.hash;window.scrollTo({top:0});});
 async function init(){
