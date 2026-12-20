@@ -31,3 +31,4 @@ Sources:
 - 2,457 combinations (63 nonempty market sets × 3 platform scopes × 13 portfolio/product routes), including scope-aligned export assertions and evidence withholding.
 - 84 legacy explorer bookmarks checked, plus 72 scoped research views, methodology and device-test persistence.
 - Equal-market aggregate formula and missing-cell withholding checked. No baseline research dataset changed.
+- Live desktop check: verified scope persistence between portfolio, product and review views, custom US + Germany selection, Android withheld review status and visible scoped archive. Rapid consecutive filter events now route synchronously; latest probe diagnostics are visible in the selected scope. The local headless Chromium binary was unavailable, so mobile visual verification was not performed.

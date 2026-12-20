@@ -9,3 +9,7 @@ pilot=load('dist/analysis.json');exp=load('dist/expansion.json');semantic=load('
 dump('dist/research.json',health|{'semantic':semantic})
 dump('dist/history.json',build(from_pilot(pilot)+from_expansion(exp)))
 (ROOT/'dist/opportunities.json').write_text(json.dumps(opportunities(pilot,exp,semantic),ensure_ascii=False,indent=2)+'\n')
+# Publish the latest aggregate-only source probe if present, separately from benchmark data.
+probes=sorted((ROOT/'data').glob('coverage_probe_*.json'))
+if probes:
+    dump('dist/coverage_probe.json',json.loads(probes[-1].read_text()))

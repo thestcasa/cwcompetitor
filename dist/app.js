@@ -73,7 +73,7 @@ const marketWeights=g=>g.market_windows.map(w=>marketName(w.country)+" "+pct(w.w
 const listingValue=(m,g,key)=>isOverall(g)?m.markets.map(x=>marketName(x.country)+" "+(key==="rating"?x.listing?.rating?.toFixed(2)??"—":num(x.listing?.rating_count))).join(" / "):key==="rating"?m.listing?.rating?.toFixed(2)??"—":num(m.listing?.rating_count);
 const listingLinks=(m,g)=>isOverall(g)?m.markets.map(x=>x.listing?.url?link(x.listing.url,marketName(x.country)):"").join(" · "):m.listing?.url?link(m.listing.url,"App Store"):"—";
 const target=g=>g.members.find(m=>m.codeway);
-const state={data:null, expansion:null, platform:"both", research:null, history:null, opportunities:null, histApp:"all", semanticApp:"all", labApp:"Learna", page:"portfolio", app:"Learna", country:"all", tab:"overview", reviewApp:"target", theme:"all", search:""};
+const state={data:null, expansion:null, platform:"both", research:null, history:null, opportunities:null, histApp:"all", semanticApp:"all", labApp:"Learna", coverageProbe:null, page:"portfolio", app:"Learna", country:"all", tab:"overview", reviewApp:"target", theme:"all", search:""};
 const groups=()=>state.data.groups;
 const group=()=>{const scope=pilotScope();return scope?groups().find(g=>g.name===state.app&&g.country===scope):null;};
 const icon=m=>ICONS.has(m.id)?`<img class="app-icon" src="assets/icons/${e(m.id)}.jpg" alt="" width="38" height="38">`:`<span class="app-icon icon-fallback" aria-hidden="true">${e(m.name.slice(0,1))}</span>`;
@@ -261,7 +261,7 @@ function reviewPortfolio(products){
   const g=platform==="ios"&&scope?groups().find(g=>g.name===app&&g.country===scope):null;
   return `<tr><th>${e(app)}<small>${e(EXP_PLATFORM[platform])}</small></th>${markets.map(c=>{
    const part=platform==="ios"?groups().find(g=>g.name===app&&g.country===c):null;
-   return `<td data-review-market="${c}" data-review-platform="${platform}"><button class="signal-cell ${part?.sufficient?(part.gap>0?"negative":"positive"):"neutral"}" data-app="${app}" data-country="${c}" data-platform="${platform}" data-review-tab="reviews"><strong>${pp(part?.gap)}</strong><small>${part?"Dec 18 · n = "+target(part).matched.n+(part.sufficient?"":" · low sample"):"No approved sample"}</small></button></td>`;
+   return `<td data-review-market="${c}" data-review-platform="${platform}"><button class="signal-cell ${part?.sufficient?(part.gap>0?"negative":"positive"):"neutral"}" data-app="${app}" data-country="${c}" data-platform="${platform}" data-review-tab="reviews"><strong>${pp(part?.gap)}</strong><small>${part?"Dec 18 · n = "+target(part).matched.n+(part.sufficient?"":" · peer gate failed"):"No approved sample"}</small></button></td>`;
   }).join("")}${scope&&markets.length>1?`<td data-archive-subset>${g?`<strong>${pp(g.gap)}</strong><small>${e(pilotLabel())} · iOS only · n = ${target(g).matched.n}</small>`:"<small>Not available</small>"}</td>`:""}</tr>`;
  })).join("");
  return '<div class="section-gap">'+panel("Written-review benchmark","Gap in 1–2 star written reviews against selected peers · approved historical samples only",`<div class="matrix-wrap"><table class="matrix heatmap" style="min-width:${Math.max(420,125+markets.length*122+(scope&&markets.length>1?150:0))}px"><thead><tr><th>Product / store</th>${markets.map(c=>`<th>${e(EXP_LABELS[c])}</th>`).join("")}${scope&&markets.length>1?"<th>Archived iOS subset</th>":""}</tr></thead><tbody>${base}</tbody></table></div><div class="meta-note">${scope?`Approved archived evidence covers ${e(pilotLabel())} on iOS${pilotComplete()?".":", not the entire selected scope."} Combined archived rates use the target's observed market mix. `:"No approved written reviews for this scope. "}The Dec 19 expanded reviews failed eligibility; unobserved values are withheld, not zero. Each cell has its own matched dates and sample gate.</div>`)+'</div>';
@@ -269,8 +269,10 @@ function reviewPortfolio(products){
 function coveragePanel(products){
  if(!state.expansion)return unavailable();
  const rows=selectedCells(products),ios=rows.filter(r=>r.platform==="ios"),play=rows.filter(r=>r.platform==="android");
+ const probe=state.coverageProbe, probeGroups=probe?.groups.filter(g=>products.includes(g.product)&&selectedMarkets().includes(g.market))||[], probeCells=probeGroups.flatMap(g=>g.cells);
+ const probeText=ios.length&&probeCells.length?`<div class="meta-note"><strong>Latest probe · ${e(probe.date.slice(0,10))}:</strong> ${probeCells.filter(c=>c.unique_reviews>0).length}/${probeCells.length} selected first-page feeds returned reviews; ${probeGroups.filter(g=>g.first_page_complete).length}/${probeGroups.length} complete peer groups. Counts are diagnostic, not benchmark evidence. ${link("https://github.com/thestcasa/cwcompetitor/blob/main/AUDIT_V4.md","Acquisition audit")}</div>`:"";
  return panel("Review ingestion health","Dec 19 candidate · coverage is a quality gate, not a product metric",
- `<div class="meta-note">${ios.length?`${ios.filter(c=>c.prefix_pages>0).length} of ${ios.length} selected iOS feeds have a nonempty first page. Fresh candidate remains quarantined; no fresh rates are published. `:""}${play.length?"Google Play listing cards lack representative country-level review coverage. No Android negative-share estimate is shown.":""}</div>`+
+ probeText+`<div class="meta-note">${ios.length?`${ios.filter(c=>c.prefix_pages>0).length} of ${ios.length} selected iOS feeds have a nonempty first page. Fresh candidate remains quarantined; no fresh rates are published. `:""}${play.length?"Google Play listing cards lack representative country-level review coverage. No Android negative-share estimate is shown.":""}</div>`+
  (ios.length?`<div class="table-scroll"><table class="exp-table"><thead><tr><th>Application</th><th>Market</th><th>Captured n</th><th>Contiguous pages</th><th>Coverage</th></tr></thead><tbody>${ios.map(c=>`<tr><td>${e(c.app)}</td><td>${e(EXP_LABELS[c.country])}</td><td>${num(c.captured_n)}</td><td>${c.prefix_pages} / ${c.pages_requested}</td><td><span class="status limited">${c.hole?"Page gap":c.review_coverage==="missing"?"No first page":c.review_coverage==="partial"?"Partial":"Complete"}</span></td></tr>`).join("")}</tbody></table></div>`:"")+
  '<div class="meta-note">'+link("https://github.com/thestcasa/cwcompetitor","Collection audit and authorized data import")+'</div>');
 }
@@ -293,6 +295,9 @@ function exportRows(){
   const g=platform==="ios"?groups().find(x=>x.name===app&&x.country===market):null;
   if(!g){rows.push({metric_type:"written_review",product:app,app,market,platform,status:"no_approved_sample"});continue;}
   for(const m of g.members)rows.push({metric_type:"written_review",source:"apple_rss_pilot",snapshot_date:state.data.run.started_at.slice(0,10),product:app,app:m.name,market,platform,status:g.sufficient?"eligible":"withheld",matched_n:m.matched.n,negative_share:g.sufficient||m.codeway?m.matched.rate:null,peer_gap:m.codeway?g.gap:null,window_start:g.window_start,window_end:g.window_end});
+ }
+ for(const b of selectedBenchmarks(products))for(const platform of selectedPlatforms()){
+  rows.push({metric_type:"market_listing_gap",source:"dec19_listing_snapshot",snapshot_date:state.expansion.apple_run.started_at.slice(0,10),product:b.name,app:b.name,market:b.country,platform,status:b[platform].gap==null?"withheld":"eligible",peer_gap:b[platform].gap});
  }
  for(const app of products)for(const platform of selectedPlatforms()){
   const b=listingSummary(app,platform);
@@ -397,7 +402,13 @@ function render(){
  $("#content").innerHTML=p==="portfolio"?portfolio():p==="methodology"?methodology():p==="opportunities"?opportunityPage():p==="monitor"?monitorPage():p==="classification"?classifyPage():p==="lab"?labPage():product();
  $("#export").disabled=!(p==="portfolio"||p==="product");
 }
-function navigate(app,country=state.country,tab="overview",platform=state.platform){location.hash=routeFor("product",country,platform,app,tab);}
+let renderedHash=null;
+function goRoute(route){
+ const hash="#"+route;
+ if(location.hash!==hash)location.hash=hash;
+ setRoute();render();renderedHash=location.hash;window.scrollTo({top:0});
+}
+function navigate(app,country=state.country,tab="overview",platform=state.platform){goRoute(routeFor("product",country,platform,app,tab));}
 function exportCsv(){
  const cols=["metric_type","source","snapshot_date","product","app","market","platform","status","rating","rating_count","matched_n","negative_share","peer_gap","markets_covered","window_start","window_end","source_url"];
  const csv=[cols,...exportRows().map(r=>cols.map(k=>r[k]??""))].map(row=>row.map(v=>'"'+String(v??"").replaceAll('"','""')+'"').join(",")).join("\n");
@@ -405,24 +416,24 @@ function exportCsv(){
  const a=document.createElement("a");a.href=url;a.download=`quality-intelligence-${state.page==="product"?state.app.toLowerCase():"portfolio"}-${state.country}-${state.platform}.csv`;a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);
 }
 document.addEventListener("click",ev=>{
-  if(ev.target.closest("#brand-home")){ev.preventDefault();location.hash=routeFor("portfolio");return;}
+  if(ev.target.closest("#brand-home")){ev.preventDefault();goRoute(routeFor("portfolio"));return;}
   if(ev.target.closest(".skip")){ev.preventDefault();$("#content").focus();return;}
   const b=ev.target.closest("button");if(!b||!state.data)return;
-  if(b.dataset.page){location.hash=routeFor(b.dataset.page);}
+  if(b.dataset.page){goRoute(routeFor(b.dataset.page));}
   else if(b.dataset.app){navigate(b.dataset.app,b.dataset.country||state.country,b.dataset.reviewTab||"overview",b.dataset.platform||state.platform);}
-  else if(b.dataset.market){location.hash=routeFor(state.page,b.dataset.market);}
+  else if(b.dataset.market){goRoute(routeFor(state.page,b.dataset.market));}
   else if(b.dataset.tab){navigate(state.app,state.country,b.dataset.tab);}
-  else if(b.id==="scope-apply"){const chosen=Array.from(document.querySelectorAll('input[name="scope-country"]:checked')).map(x=>x.value);if(!chosen.length){$("#scope-error").textContent="Select at least one market.";return;}location.hash=routeFor(state.page,chosen.join(","));}
+  else if(b.id==="scope-apply"){const chosen=Array.from(document.querySelectorAll('input[name="scope-country"]:checked')).map(x=>x.value);if(!chosen.length){$("#scope-error").textContent="Select at least one market.";return;}goRoute(routeFor(state.page,chosen.join(",")));}
   else if(b.id==="lab-export"){downloadJson(getLab(),"quality-intelligence-device-tests.json");}
   else if(b.id==="export"){exportCsv();}
 });
 document.addEventListener("change",ev=>{
   const t=ev.target;
-  if(t.id==="scope-market"){location.hash=routeFor(state.page,t.value);return;}
-  if(t.id==="scope-platform"){state.semanticApp="all";location.hash=routeFor(state.page,state.country,t.value);return;}
-  if(t.id==="hist-app"){state.histApp=t.value;location.hash=routeFor("monitor");return;}
-  if(t.id==="sem-app"){state.semanticApp=t.value;location.hash=routeFor("classification");return;}
-  if(t.id==="lab-app"){state.labApp=t.value;location.hash=routeFor("lab");return;}
+  if(t.id==="scope-market"){goRoute(routeFor(state.page,t.value));return;}
+  if(t.id==="scope-platform"){state.semanticApp="all";goRoute(routeFor(state.page,state.country,t.value));return;}
+  if(t.id==="hist-app"){state.histApp=t.value;goRoute(routeFor("monitor"));return;}
+  if(t.id==="sem-app"){state.semanticApp=t.value;goRoute(routeFor("classification"));return;}
+  if(t.id==="lab-app"){state.labApp=t.value;goRoute(routeFor("lab"));return;}
   if(t.dataset.labKey||t.dataset.labMeta){
     const d=getLab(),k=t.dataset.labKey||state.labApp+"|meta";d[k]=d[k]||{};
     d[k][t.dataset.labField||t.dataset.labMeta]=t.value;
@@ -433,9 +444,9 @@ document.addEventListener("change",ev=>{
   if(ev.target.id==="theme"){state.theme=ev.target.value;const current=state.reviewApp==="target"?target(group()):group().members.find(m=>m.id===state.reviewApp);$("#review-results").innerHTML=reviewResults(current);}
 });
 document.addEventListener("input",ev=>{if(ev.target.id==="review-search"){state.search=ev.target.value;const current=state.reviewApp==="target"?target(group()):group().members.find(m=>m.id===state.reviewApp);$("#review-results").innerHTML=reviewResults(current);}});
-window.addEventListener("hashchange",()=>{if(!state.data)return;setRoute();render();window.scrollTo({top:0});});
+window.addEventListener("hashchange",()=>{if(!state.data||location.hash===renderedHash)return;setRoute();render();renderedHash=location.hash;window.scrollTo({top:0});});
 async function init(){
-  try{const response=await fetch("analysis.json");if(!response.ok)throw Error("HTTP "+response.status);state.data=await response.json();try{const expanded=await fetch("expansion.json");if(expanded.ok)state.expansion=await expanded.json();}catch{}await Promise.all([["research","research.json"],["history","history.json"],["opportunities","opportunities.json"]].map(async([key,url])=>{try{const response=await fetch(url);if(response.ok)state[key]=await response.json();}catch{}}));setRoute();render();}
+  try{const response=await fetch("analysis.json");if(!response.ok)throw Error("HTTP "+response.status);state.data=await response.json();try{const expanded=await fetch("expansion.json");if(expanded.ok)state.expansion=await expanded.json();}catch{}await Promise.all([["research","research.json"],["history","history.json"],["opportunities","opportunities.json"],["coverageProbe","coverage_probe.json"]].map(async([key,url])=>{try{const response=await fetch(url);if(response.ok)state[key]=await response.json();}catch{}}));setRoute();render();renderedHash=location.hash;}
   catch(error){$("#content").innerHTML=`<h1>Snapshot unavailable</h1><p class="sub">${e(error.message)}. Serve the dist directory over HTTP and verify analysis.json is present.</p>`;}
 }
 init();

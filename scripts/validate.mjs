@@ -46,8 +46,9 @@ assert(research.apple_probe.cells.length===6&&research.apple_probe.recovered_cel
 assert(history.distinct_days.length===2&&history.matched_series===24&&history.alert_count===0);
 assert(opportunities.items.length===3&&opportunities.items[0].app==="Retake");
 sandbox.research=research;sandbox.history=history;sandbox.opportunities=opportunities;
+const probe=JSON.parse(readFileSync("dist/coverage_probe.json","utf8"));assert.equal(probe.groups.length,18);assert.equal(probe.groups_with_all_first_pages,0);assert(!probe.published_benchmark);sandbox.probe=probe;
 const local=new Map();sandbox.localStorage={getItem:k=>local.get(k)||null,setItem:(k,v)=>local.set(k,v)};
-vm.runInContext("state.research=research;state.history=history;state.opportunities=opportunities",sandbox);
+vm.runInContext("state.research=research;state.history=history;state.opportunities=opportunities;state.coverageProbe=probe",sandbox);
 const markets=expansion.markets;
 const scopes=Array.from({length:63},(_,i)=>markets.filter((_,bit)=>(i+1)&(1<<bit)).join(",")).map(s=>s.split(",").length===6?"all":s);
 const products=["Learna","Retake","Cleanup"],platforms=["both","ios","android"];
@@ -70,6 +71,7 @@ for(const market of scopes)for(const platform of platforms){
    const archive=html.includes("Archived written-review evidence");
    if(!route.startsWith("portfolio/"))assert.equal(archive,platform!=="android"&&selected.some(c=>["us","gb"].includes(c)),route);
    if(platform==="android")assert(!html.includes("<th>Contiguous pages</th>"),route);
+   else assert(html.includes("Latest probe"),route);
    if(!route.includes("/reviews/")){
     assert(html.includes("Peer-relative listing ratings")&&html.includes("Competitive landscape"),route);
    }
@@ -99,7 +101,11 @@ routeCheck("Retake/de,fr/reviews/ios");assert.equal(vm.runInContext("group()",sa
 routeCheck("Retake/us,de/overview/both");assert.equal(vm.runInContext("group().country",sandbox),"us");
 assert(nodes.get("#content").innerHTML.includes("Historical subset only"));
 eventHandlers.change({target:{id:"scope-market",dataset:{},value:"it"}});
-assert.equal(sandbox.location.hash,"Retake/it/overview/both");
+assert.equal(sandbox.location.hash,"#Retake/it/overview/both");
+assert.equal(vm.runInContext("state.country",sandbox),"it");
+eventHandlers.change({target:{id:"scope-platform",dataset:{},value:"android"}});
+assert.equal(sandbox.location.hash,"#Retake/it/overview/android");
+assert.equal(vm.runInContext("state.platform",sandbox),"android");
 const labRoutes=["lab/Learna","lab/Retake","lab/Cleanup"];
 for(const route of labRoutes)routeCheck(route);
 assert(nodes.get("#content").innerHTML.includes("0 / 16"));
