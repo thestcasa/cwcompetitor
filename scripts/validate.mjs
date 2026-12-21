@@ -90,7 +90,12 @@ for(const market of scopes)for(const platform of platforms){
 console.log("Validated "+checked+" cross-market product/portfolio route and export combinations.");
 // Product-first homepage disclosures and evidence must respect every active market/store scope.
 const shell=readFileSync("dist/index.html","utf8");
-assert(shell.includes('<details class="nav-research" id="research-nav">'));
+assert(shell.includes('data-page="research"'));
+assert(!shell.includes("Research &amp; methodology"));
+assert(!shell.includes("Source health &amp; history"));
+assert(!shell.includes("Review intelligence"));
+assert(!shell.includes("Competitor test lab"));
+assert(!shell.includes("Reviews Dec 18"));
 assert(!shell.includes('data-page="opportunities"'));
 for(const market of scopes)for(const platform of platforms){
  const selected=market==="all"?markets:market.split(",");
@@ -124,9 +129,11 @@ let opened=routeCheck("Retake/all/competitors/both");
 assert(opened.includes('<details class="panel evidence-disclosure" open><summary class="panel-head"><div><h2>Peer-relative listing ratings'));
 opened=routeCheck("Cleanup/gb/reviews/ios");
 assert(opened.includes('<details class="panel evidence-disclosure" open><summary class="panel-head"><div><h2>Written-review benchmark'));
-nodes.get("#research-nav").open=false;routeCheck("monitor/all/both");
-assert.equal(nodes.get("#research-nav").open,true);
-console.log("Validated 189 scoped homepage insight sets, disclosure defaults and research navigation.");
+const researchHtml=routeCheck("research");
+assert(researchHtml.includes("<h1>Research notes</h1>"));
+assert(researchHtml.includes("<h2>Evidence used</h2>"));
+assert(!researchHtml.includes("Competitor test lab"));
+console.log("Validated 189 scoped homepage insight sets, disclosure defaults and compact research page.");
 
 const legacy=["all",...markets].flatMap(m=>platforms.flatMap(p=>["all",...products].map(a=>`markets/${m}/${p}/${a}`)));
 for(const route of legacy){const html=routeCheck(route);assert(html.includes("Competitive landscape"),route)}
@@ -170,16 +177,12 @@ assert.equal(sandbox.location.hash,"#Retake/us,de/overview/android");
 eventHandlers.change({target:{id:"scope-market",dataset:{},value:"all"}});
 assert.equal(sandbox.location.hash,"#Retake/all/overview/android");
 console.log("Validated single country selector, custom selection, empty selection, cancel and preserved platform.");
-const labRoutes=["lab/Learna","lab/Retake","lab/Cleanup"];
-for(const route of labRoutes)routeCheck(route);
-assert(nodes.get("#content").innerHTML.includes("0 / 16"));
-eventHandlers.change({target:{id:"",dataset:{labKey:"Cleanup|Cleanup|0",labField:"status"},value:"pass"}});
-assert(nodes.get("#content").innerHTML.includes("1 / 16"));
-assert(JSON.parse(local.get("qi-lab-v1"))["Cleanup|Cleanup|0"].status==="pass");
+for(const legacyResearch of ["monitor/all/both","classification/all/both/all","lab/Learna","methodology"]){
+ const compact=routeCheck(legacyResearch);
+ assert(compact.includes("<h1>Research notes</h1>"),legacyResearch);
+ assert(!compact.includes("Scenario matrix"),legacyResearch);
+}
 for(const m of ["all",...markets,"de,fr"])for(const p of platforms){
- const h=routeCheck(`classification/${m}/${p}/all`);
- if(p==="android"&&m!=="all"){assert(h.includes("Android country attribution unavailable"));assert(h.includes("0 selected annotations"))}
- routeCheck(`monitor/${m}/${p}/all`);
  const merged=routeCheck(`opportunities/${m}/${p}`);
  assert(merged.includes("<h2>Product opportunities</h2>"));
  assert.equal((merged.match(/class="merged-opportunity"[^>]* open/g)||[]).length,3);
@@ -187,5 +190,4 @@ for(const m of ["all",...markets,"de,fr"])for(const p of platforms){
 const focusedOpportunity=routeCheck("opportunities/all/both/Retake");
 assert(focusedOpportunity.includes('id="opportunity-Retake" open'));
 assert.equal((focusedOpportunity.match(/class="merged-opportunity"[^>]* open/g)||[]).length,1);
-routeCheck("methodology");
-console.log("Validated scoped research pages, lab persistence and benchmark eligibility.");
+console.log("Validated legacy research redirects and merged opportunity routes.");

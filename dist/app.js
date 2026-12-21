@@ -190,6 +190,17 @@ function methodology(){
   <div class="grid-even section-gap">${panel("Comparison rules","Conservative by design",`<div class="product-profile"><ul class="plain-list"><li>Only the same storefront and common date range; last full UTC day before collection.</li><li>Exclude potentially partial first fetched day and cap the comparison at 30 days.</li><li>At least 20 matched reviews for every app and complete page fetches; otherwise withhold peer rates and gap.</li><li>Negative review = rating of 1 or 2 stars. Peer mean = arithmetic mean of three peer proportions.</li><li>Overall combines US and UK matched counts, with 20 pooled reviews per app, complete fetches and at least one matched review per app in each market. Sparse market strata are flagged.</li><li>Adjusted peer share = US share × target US weight + UK share × target UK weight. Each weight is the target’s share of pooled matched observations. Peer mean gives each peer equal weight; listing ratings stay separate.</li><li>Single-market Wilson intervals and overall weighted bounds describe approximate sampling uncertainty, not reviewer selection. The reliability panel combines simultaneous bounds across all app-market cells and shows leave-one-peer-out sensitivity. Same-date market sensitivity uses the shared calendar intersection.</li></ul></div>`)}${panel("What we cannot infer","Important for decision-making",`<div class="product-profile"><ul class="plain-list"><li>Reviews are self-selected and are not estimates of retention, satisfaction, churn or revenue.</li><li>Review-date coverage may be affected by feed pagination, edits and sorting behavior.</li><li>Matched dates do not align acquisition cohorts, pricing, countries outside US/UK or release exposure.</li><li>Themes are multi-label keyword matches, not a validated sentiment or root-cause model. Only billing has a small, AI-assisted quality check, with no human gold-standard labels.</li><li>The outputs propose hypotheses. Validate them with internal events and experiments.</li></ul></div>`)}</div>
   <div class="section-gap">${validationAudit()}</div><div class="section-gap">${panel("Research sources","Company and partner claims are separated from the pilot measurements.",`<div class="source-list">${SOURCES.map(([title,url,detail])=>`<div>${link(url,title)}<p>${e(detail)}</p></div>`).join("")}</div>`)}</div>`;
 }
+function researchPage(){
+ const d=state.data,x=state.expansion,r=state.research,h=state.history;
+ if(!d||!x||!r||!h)return pageHead("Research notes","Scope, sources and limitations")+unavailable();
+ const verified=x.stats.apple_listing_count+x.stats.play_listing_count;
+ return pageHead("Research notes","What is included in the dashboard, how it was assembled, and where the evidence stops.")+
+ `<div class="metrics-grid">${metric("Products","3 + 9 peers","Learna, Retake and Cleanup")}${metric("Listing cells",verified+" / "+x.cells.length,"Six requested markets · two stores")}${metric("Written-review archive","US + UK","App Store only")}${metric("Published snapshots",num(h.distinct_days.length),"Dated, reviewed releases")}</div>`+
+ panel("Evidence used","The dashboard keeps store listings, written reviews and product context separate.",`<div class="research-summary"><div><h3>Store listings</h3><p>Public App Store and Google Play ratings, rating counts and listing links for the three products and selected peers. Comparisons stay within the same requested market and store.</p></div><div><h3>Written reviews</h3><p>A frozen App Store archive supports the US and UK review comparisons. Broader review collection did not pass the coverage checks, so those results are withheld.</p></div><div><h3>Product context</h3><p>Public Codeway and partner pages provide background for the proposed investigations. They are cited as company or partner claims, not treated as measured outcomes.</p></div></div>`)+
+ `<div class="grid-even section-gap">${panel("How to read the results","Useful signals, not causal conclusions",`<div class="product-profile"><ul class="plain-list"><li>Store ratings are historical aggregates, not controlled samples.</li><li>Written reviews are self-selected and do not estimate retention, revenue or overall satisfaction.</li><li>Google Play request geography does not establish reviewer residence.</li><li>Review themes and opportunity cards suggest what to investigate next; they do not prove a cause.</li></ul></div>`)}${panel("Coverage decisions","Missing or weak evidence is left visible",`<div class="product-profile"><ul class="plain-list"><li>A rating gap is shown only when the same peer set is available across the selected scope.</li><li>Written-review comparisons require complete feeds and enough matched reviews for every product.</li><li>Unavailable cells are withheld rather than filled or inferred.</li><li>Dates and source links remain attached to the relevant evidence.</li></ul></div>`)}</div>`+
+ `<div class="section-gap">${panel("Build","Small static application backed by reviewed data files",`<div class="product-profile"><p>Python scripts collect and prepare public source data. The deployed site is dependency-free HTML, CSS and JavaScript reading versioned JSON snapshots. It contains no runtime credentials and does not update published results automatically.</p><p>${link("https://github.com/thestcasa/cwcompetitor","Source code and reproducibility notes")}</p></div>`)}</div>`+
+ `<div class="section-gap">${panel("Main sources","Public pages used for data and product context",`<div class="source-list">${SOURCES.slice(0,5).map(([title,url,detail])=>`<div>${link(url,title)}<p>${e(detail)}</p></div>`).join("")}</div>`)}</div>`;
+}
 const EXP_MARKETS=["us","gb","de","fr","es","it"];
 const EXP_LABELS={us:"US",gb:"UK",de:"Germany",fr:"France",es:"Spain",it:"Italy",all:"All 6 markets"};
 const EXP_PLATFORM={ios:"App Store",android:"Google Play",both:"Both stores"};
@@ -289,7 +300,7 @@ function opportunityItem(app,platforms){
  const evidenceLabel=x.source==="uk-ios-archive"?"View UK iOS evidence":x.tab==="competitors"?"Explore comparison":"View proposed experiment";
  return `<details class="merged-opportunity" id="opportunity-${e(app)}"${open?" open":""}>
   <summary><div class="opportunity-summary-title">${nameCell({name:app,id:APP_META[app].id,codeway:true})}<div><span class="eyebrow">${e(app)} · ${e(o?.scope||"Selected market and store scope")}</span><h3>${e(x.title)}</h3></div></div><div class="opportunity-gaps">${platforms.map(p=>{const b=listingSummary(app,p);return `<span><small>${e(EXP_PLATFORM[p])}</small><strong class="${b.gap==null?"withheld":b.gap<0?"bad":"good"}">${starGap(b.gap)}</strong></span>`;}).join("")}</div><span class="status limited">${e(o?.confidence||"Proposed validation")}</span><span class="disclosure-chevron" aria-hidden="true"></span></summary>
-  <div class="merged-opportunity-body"><div class="opp-evidence"><h3>Observed signal</h3><p>${e(x.signal)}</p><button class="text-button" data-app="${e(app)}" data-review-tab="${e(x.tab)}"${x.country?` data-country="${e(x.country)}" data-platform="${e(x.platform)}"`:""}>${e(evidenceLabel)} →</button></div><div class="opp-grid"><div><h3>Hypothesis</h3><p>${e(o?.hypothesis||APP_META[app].hypothesis)}</p></div><div><h3>Next validation</h3><p>${e(x.action)}</p></div><div><h3>Success metric</h3><p>${e(x.metric)}</p></div><div><h3>Guardrails</h3><p>${e(o?.guardrail||APP_META[app].guardrail)}</p></div></div><div class="opp-footer"><span>Suggested owner: ${e(o?.owner||"Product + data")}</span><a class="text-link" href="#lab/${e(app)}">Open test lab →</a></div></div>
+  <div class="merged-opportunity-body"><div class="opp-evidence"><h3>Observed signal</h3><p>${e(x.signal)}</p><button class="text-button" data-app="${e(app)}" data-review-tab="${e(x.tab)}"${x.country?` data-country="${e(x.country)}" data-platform="${e(x.platform)}"`:""}>${e(evidenceLabel)} →</button></div><div class="opp-grid"><div><h3>Hypothesis</h3><p>${e(o?.hypothesis||APP_META[app].hypothesis)}</p></div><div><h3>Next validation</h3><p>${e(x.action)}</p></div><div><h3>Success metric</h3><p>${e(x.metric)}</p></div><div><h3>Guardrails</h3><p>${e(o?.guardrail||APP_META[app].guardrail)}</p></div></div><div class="opp-footer"><span>Suggested owner: ${e(o?.owner||"Product + data")}</span></div></div>
  </details>`;
 }
 function listingOverview(products,actionable=false){
@@ -367,7 +378,7 @@ function exportRows(){
  }
  return rows;
 }
-const RESEARCH_PAGES={monitor:"Source health & history",classification:"Review intelligence",lab:"Competitor test lab"};
+const RESEARCH_PAGES={research:"Research notes"};
 function pageHead(title,sub){return `<div class="page-head"><div><h1>${e(title)}</h1><p class="sub">${e(sub)}</p></div></div>`;}
 function unavailable(){return '<div class="empty">Research artifact unavailable. The dated pilot remains accessible.</div>';}
 function monitorPage(){
@@ -432,19 +443,16 @@ function setRoute(){
  let hash;try{hash=decodeURIComponent(location.hash.slice(1)||"portfolio").split("/");}catch{hash=["portfolio"];}
  // Older explorer URLs remain valid bookmarks; they now open the same analytical views.
  if(hash[0]==="markets"){hash=Object.hasOwn(APP_META,hash[3])?[hash[3],hash[1],"competitors",hash[2]]:["portfolio",hash[1],hash[2]];}
+ if(["monitor","classification","lab","methodology"].includes(hash[0]))hash=["research"];
  state.opportunityAnchor=null;
  if(hash[0]==="opportunities"){
   state.page="portfolio";state.country=canonicalMarket(hash[1]);state.platform=validPlatform(hash[2]);state.opportunityAnchor=Object.hasOwn(APP_META,hash[3])?hash[3]:"all";
  } else {
-  state.page=Object.hasOwn(APP_META,hash[0])?"product":Object.hasOwn(RESEARCH_PAGES,hash[0])||hash[0]==="methodology"?hash[0]:"portfolio";
+  state.page=Object.hasOwn(APP_META,hash[0])?"product":Object.hasOwn(RESEARCH_PAGES,hash[0])?hash[0]:"portfolio";
   if(state.page==="product"){
   state.app=hash[0];state.country=canonicalMarket(hash[1]);state.platform=validPlatform(hash[3]);state.tab=["overview","competitors","reviews","experiments"].includes(hash[2])?hash[2]:"overview";
-  } else if(state.page==="lab"){
-  if(Object.hasOwn(APP_META,hash[1]))state.labApp=hash[1];state.country=canonicalMarket(hash[2]);state.platform=validPlatform(hash[3]);
   } else {
   state.country=canonicalMarket(hash[1]);state.platform=validPlatform(hash[2]);
-  if(state.page==="classification")state.semanticApp=state.research?.semantic?.records.some(x=>x.app===hash[3]&&selectedPlatforms().includes(x.platform))?hash[3]:"all";
-  if(state.page==="monitor")state.histApp=Object.hasOwn(APP_META,hash[3])?hash[3]:"all";
   }
  }
  state.reviewApp="target";state.theme="all";state.search="";
@@ -452,11 +460,10 @@ function setRoute(){
 function render(){
  const p=state.page;
  const count=selectedMarkets().length;$("#scope-summary").textContent=`${state.platform==="both"?"iOS + Android":state.platform==="ios"?"iOS":"Android"} · ${count} market${count===1?"":"s"}`;
- $("#breadcrumb").textContent=p==="product"?`Products / ${state.app} / ${scopeName(state.country)}`:p==="methodology"?"Data & methodology":RESEARCH_PAGES[p]?RESEARCH_PAGES[p]:state.opportunityAnchor?`Product opportunities / ${scopeName(state.country)}`:`Portfolio / ${scopeName(state.country)}`;
+ $("#breadcrumb").textContent=p==="product"?`Products / ${state.app} / ${scopeName(state.country)}`:RESEARCH_PAGES[p]?RESEARCH_PAGES[p]:state.opportunityAnchor?`Product opportunities / ${scopeName(state.country)}`:`Portfolio / ${scopeName(state.country)}`;
  $("#products").innerHTML=Object.entries(APP_META).map(([name,a])=>`<button class="nav-link ${p==="product"&&state.app===name?"active":""}" data-app="${name}" aria-current="${p==="product"&&state.app===name?"page":"false"}">${icon({id:a.id,name})}<span>${e(name)}<small class="nav-meta">${e(name==="Learna"?"Language learning":a.vertical.split(" · ")[0])}</small></span></button>`).join("");
- const researchNav=$("#research-nav");if(["monitor","classification","lab","methodology"].includes(p))researchNav.open=true;
  document.querySelectorAll("[data-page]").forEach(b=>{b.classList.toggle("active",b.dataset.page===p);b.setAttribute("aria-current",b.dataset.page===p?"page":"false");});
- $("#content").innerHTML=p==="portfolio"?portfolio():p==="methodology"?methodology():p==="monitor"?monitorPage():p==="classification"?classifyPage():p==="lab"?labPage():product();
+ $("#content").innerHTML=p==="portfolio"?portfolio():p==="research"?researchPage():product();
  $("#export").disabled=!(p==="portfolio"||p==="product");
 }
 let renderedHash=null;
