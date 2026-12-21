@@ -91,13 +91,15 @@ console.log("Validated "+checked+" cross-market product/portfolio route and expo
 // Product-first homepage disclosures and evidence must respect every active market/store scope.
 const shell=readFileSync("dist/index.html","utf8");
 assert(shell.includes('<details class="nav-research" id="research-nav">'));
+assert(!shell.includes('data-page="opportunities"'));
 for(const market of scopes)for(const platform of platforms){
  const selected=market==="all"?markets:market.split(",");
  const html=routeCheck(`portfolio/${market}/${platform}`);
- assert(html.includes("<h2>Product insights</h2>"));
- assert(html.indexOf("<h2>Product insights</h2>")<html.indexOf("Verified listing cells"));
+ assert(html.includes("<h2>Product opportunities</h2>"));
+ assert(html.indexOf("<h2>Product opportunities</h2>")<html.indexOf("Verified listing cells"));
  assert.equal(nodes.get("#scope-summary").textContent,`${platform==="both"?"iOS + Android":platform==="ios"?"iOS":"Android"} · ${selected.length} market${selected.length===1?"":"s"}`);
- assert.equal((html.match(/class="card-insight"/g)||[]).length,3);
+ assert.equal((html.match(/class="merged-opportunity"/g)||[]).length,3);
+ assert.equal((html.match(/class="merged-opportunity"[^>]* open/g)||[]).length,0);
  assert.equal((html.match(/<details class="panel evidence-disclosure">/g)||[]).length,4);
  assert(!html.includes('<details class="panel evidence-disclosure" open>'));
  const cleanup=vm.runInContext('productInsight("Cleanup")',sandbox);
@@ -177,7 +179,13 @@ assert(JSON.parse(local.get("qi-lab-v1"))["Cleanup|Cleanup|0"].status==="pass");
 for(const m of ["all",...markets,"de,fr"])for(const p of platforms){
  const h=routeCheck(`classification/${m}/${p}/all`);
  if(p==="android"&&m!=="all"){assert(h.includes("Android country attribution unavailable"));assert(h.includes("0 selected annotations"))}
- routeCheck(`monitor/${m}/${p}/all`);routeCheck(`opportunities/${m}/${p}`);
+ routeCheck(`monitor/${m}/${p}/all`);
+ const merged=routeCheck(`opportunities/${m}/${p}`);
+ assert(merged.includes("<h2>Product opportunities</h2>"));
+ assert.equal((merged.match(/class="merged-opportunity"[^>]* open/g)||[]).length,3);
 }
+const focusedOpportunity=routeCheck("opportunities/all/both/Retake");
+assert(focusedOpportunity.includes('id="opportunity-Retake" open'));
+assert.equal((focusedOpportunity.match(/class="merged-opportunity"[^>]* open/g)||[]).length,1);
 routeCheck("methodology");
 console.log("Validated scoped research pages, lab persistence and benchmark eligibility.");

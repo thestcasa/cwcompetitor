@@ -73,7 +73,7 @@ const marketWeights=g=>g.market_windows.map(w=>marketName(w.country)+" "+pct(w.w
 const listingValue=(m,g,key)=>isOverall(g)?m.markets.map(x=>marketName(x.country)+" "+(key==="rating"?x.listing?.rating?.toFixed(2)??"—":num(x.listing?.rating_count))).join(" / "):key==="rating"?m.listing?.rating?.toFixed(2)??"—":num(m.listing?.rating_count);
 const listingLinks=(m,g)=>isOverall(g)?m.markets.map(x=>x.listing?.url?link(x.listing.url,marketName(x.country)):"").join(" · "):m.listing?.url?link(m.listing.url,"App Store"):"—";
 const target=g=>g.members.find(m=>m.codeway);
-const state={data:null, expansion:null, platform:"both", research:null, history:null, opportunities:null, histApp:"all", semanticApp:"all", labApp:"Learna", coverageProbe:null, page:"portfolio", app:"Learna", country:"all", tab:"overview", reviewApp:"target", theme:"all", search:""};
+const state={data:null, expansion:null, platform:"both", research:null, history:null, opportunities:null, opportunityAnchor:null, histApp:"all", semanticApp:"all", labApp:"Learna", coverageProbe:null, page:"portfolio", app:"Learna", country:"all", tab:"overview", reviewApp:"target", theme:"all", search:""};
 const groups=()=>state.data.groups;
 const group=()=>{const scope=pilotScope();return scope?groups().find(g=>g.name===state.app&&g.country===scope):null;};
 const icon=m=>ICONS.has(m.id)?`<img class="app-icon" src="assets/icons/${e(m.id)}.jpg" alt="" width="38" height="38">`:`<span class="app-icon icon-fallback" aria-hidden="true">${e(m.name.slice(0,1))}</span>`;
@@ -283,9 +283,14 @@ function productInsight(app){
  }
  return {title:"Validate tutor feedback",signal:listingSignal+" Listing ratings do not identify a learning-quality cause.",action:"Evaluate correction accuracy on silence, errors and valid speech; monitor response time.",metric:"Incorrect praise per invalid turn",tab:"experiments",source:"listing"};
 }
-function insightCard(app){
- const x=productInsight(app);
- return `<div class="card-insight" data-insight="${e(x.source)}"><h3>${e(x.title)}</h3><p class="signal-observed">${e(x.signal)}</p><div class="insight-action"><span class="insight-label">Validate next</span><p>${e(x.action)}</p><small><b>Measure:</b> ${e(x.metric)}</small></div></div><button class="secondary insight-link" data-app="${e(app)}" data-review-tab="${e(x.tab)}"${x.country?` data-country="${e(x.country)}" data-platform="${e(x.platform)}"`:""}>${x.source==="uk-ios-archive"?"View UK iOS evidence":x.tab==="competitors"?"Explore comparison":"View proposed experiment"} ›</button>`;
+function opportunityItem(app,platforms){
+ const x=productInsight(app),o=state.opportunities?.items.find(item=>item.app===app);
+ const open=state.opportunityAnchor==="all"||state.opportunityAnchor===app;
+ const evidenceLabel=x.source==="uk-ios-archive"?"View UK iOS evidence":x.tab==="competitors"?"Explore comparison":"View proposed experiment";
+ return `<details class="merged-opportunity" id="opportunity-${e(app)}"${open?" open":""}>
+  <summary><div class="opportunity-summary-title">${nameCell({name:app,id:APP_META[app].id,codeway:true})}<div><span class="eyebrow">${e(app)} · ${e(o?.scope||"Selected market and store scope")}</span><h3>${e(x.title)}</h3></div></div><div class="opportunity-gaps">${platforms.map(p=>{const b=listingSummary(app,p);return `<span><small>${e(EXP_PLATFORM[p])}</small><strong class="${b.gap==null?"withheld":b.gap<0?"bad":"good"}">${starGap(b.gap)}</strong></span>`;}).join("")}</div><span class="status limited">${e(o?.confidence||"Proposed validation")}</span><span class="disclosure-chevron" aria-hidden="true"></span></summary>
+  <div class="merged-opportunity-body"><div class="opp-evidence"><h3>Observed signal</h3><p>${e(x.signal)}</p><button class="text-button" data-app="${e(app)}" data-review-tab="${e(x.tab)}"${x.country?` data-country="${e(x.country)}" data-platform="${e(x.platform)}"`:""}>${e(evidenceLabel)} →</button></div><div class="opp-grid"><div><h3>Hypothesis</h3><p>${e(o?.hypothesis||APP_META[app].hypothesis)}</p></div><div><h3>Next validation</h3><p>${e(x.action)}</p></div><div><h3>Success metric</h3><p>${e(x.metric)}</p></div><div><h3>Guardrails</h3><p>${e(o?.guardrail||APP_META[app].guardrail)}</p></div></div><div class="opp-footer"><span>Suggested owner: ${e(o?.owner||"Product + data")}</span><a class="text-link" href="#lab/${e(app)}">Open test lab →</a></div></div>
+ </details>`;
 }
 function listingOverview(products,actionable=false){
  if(!state.expansion)return unavailable();
@@ -293,7 +298,10 @@ function listingOverview(products,actionable=false){
  const valid=rows.filter(r=>r.status==="ok"&&Number.isFinite(r.rating));
  const matrix=products.map(app=>`<tr><th>${nameCell({name:app,id:APP_META[app].id,codeway:true})}</th>${markets.map(c=>`<td><div class="exp-rating-pair">${platforms.map(p=>{const cell=expCell(app,c,p);return `<div class="exp-score ${p}"><span>${p==="ios"?"iOS":"Android"}</span><strong>${rating(cell?.rating)}</strong><div class="mini-track"><b style="width:${stylePct((cell?.rating??0)*20)}%"></b></div></div>`;}).join("")}</div></td>`).join("")}</tr>`).join("");
  const metrics=`<div class="portfolio-metrics">${metric("Verified listing cells",num(valid.length)+" / "+rows.length,"Dec 19 snapshot · selected scope")}${metric("Markets",num(markets.length),scopeName(state.country))}${metric("Platforms",num(platforms.length),platforms.map(p=>EXP_PLATFORM[p]).join(" + "))}${metric("Archived review coverage",pilotMarkets().length+" / "+markets.length,pilotMarkets().length?"iOS only · Dec 18":"No approved written-review sample","small")}</div>`;
- const cards=panel(actionable?"Product insights":"Competitive rating gaps",actionable?"Observed rating gaps and proposed product investigations · selected market and store scope":"Target listing rating minus the same peer mean · equal weight per selected market and store",`<div class="portfolio-cards unified-cards">${(actionable?["Retake","Cleanup","Learna"].filter(app=>products.includes(app)):products).map(app=>`<section class="portfolio-card ${actionable?"actionable-card":""}"><header>${nameCell({name:app,id:APP_META[app].id,codeway:true})}</header>${platforms.map(p=>{const b=listingSummary(app,p);return `<div class="unified-gap"><span>${e(EXP_PLATFORM[p])}</span><strong class="${b.gap==null?"withheld":b.gap<0?"bad":"good"}">${starGap(b.gap)}</strong><small>${b.covered}/${b.total} market cells eligible${b.gap==null?" · aggregate withheld":""}</small></div>`;}).join("")}${actionable?insightCard(app):products.length>1?`<button class="secondary" data-app="${e(app)}">Investigate ${e(app)} ›</button>`:""}</section>`).join("")}</div><div class="meta-note">Gaps compare a product with its common-peer mean, equally weighting selected markets. Stores are not pooled. Incomplete comparisons are withheld. Proposed investigations are hypotheses, not established causes.</div>`);
+ const ordered=["Retake","Cleanup","Learna"].filter(app=>products.includes(app));
+ const cards=actionable?
+  panel("Product opportunities","Observed signals, hypotheses and validation plans · expand an opportunity for the complete decision path",`<div id="product-opportunities" class="opportunity-list merged-opportunities">${ordered.map(app=>opportunityItem(app,platforms)).join("")}</div><div class="meta-note">Gaps compare a product with its common-peer mean, equally weighting selected markets. Stores are not pooled. Incomplete comparisons are withheld. Opportunity details adapt to the selected scope; published evidence may cover a broader dated scope. Proposed investigations are hypotheses, not established causes.</div>`):
+  panel("Competitive rating gaps","Target listing rating minus the same peer mean · equal weight per selected market and store",`<div class="portfolio-cards unified-cards">${products.map(app=>`<section class="portfolio-card"><header>${nameCell({name:app,id:APP_META[app].id,codeway:true})}</header>${platforms.map(p=>{const b=listingSummary(app,p);return `<div class="unified-gap"><span>${e(EXP_PLATFORM[p])}</span><strong class="${b.gap==null?"withheld":b.gap<0?"bad":"good"}">${starGap(b.gap)}</strong><small>${b.covered}/${b.total} market cells eligible${b.gap==null?" · aggregate withheld":""}</small></div>`;}).join("")}${products.length>1?`<button class="secondary" data-app="${e(app)}">Investigate ${e(app)} ›</button>`:""}</section>`).join("")}</div><div class="meta-note">Gaps compare a product with its common-peer mean, equally weighting selected markets. Stores are not pooled. Incomplete comparisons are withheld.</div>`);
  return (actionable?cards+'<div class="section-gap">'+metrics+'</div>':metrics+cards)+`
  <div class="section-gap">${panel("Store rating matrix","Displayed store rating out of 5 · no pooling or population weighting",`<div class="matrix-wrap"><table class="matrix exp-matrix" style="min-width:${Math.max(420,135+markets.length*110)}px"><thead><tr><th>Codeway product</th>${markets.map(c=>`<th>${e(EXP_LABELS[c])}</th>`).join("")}</tr></thead><tbody>${matrix}</tbody></table></div><div class="meta-note">Each cell is an independent requested storefront observation. Google Play request geography does not establish reviewer residence. Rating counts can repeat across regions and must not be summed.</div>`)}</div>`;
 }
@@ -359,16 +367,9 @@ function exportRows(){
  }
  return rows;
 }
-const RESEARCH_PAGES={opportunities:"Product opportunities",monitor:"Source health & history",classification:"Review intelligence",lab:"Competitor test lab"};
+const RESEARCH_PAGES={monitor:"Source health & history",classification:"Review intelligence",lab:"Competitor test lab"};
 function pageHead(title,sub){return `<div class="page-head"><div><h1>${e(title)}</h1><p class="sub">${e(sub)}</p></div></div>`;}
 function unavailable(){return '<div class="empty">Research artifact unavailable. The dated pilot remains accessible.</div>';}
-function opportunityPage(){
- const x=state.opportunities;if(!x)return pageHead("Product opportunities","Prioritized validation backlog")+unavailable();
- const markets=selectedMarkets(), platforms=selectedPlatforms();
- const items=x.items.filter(o=>o.app==="Retake"&&platforms.includes("android")||o.app==="Cleanup"&&markets.includes("gb")&&platforms.includes("ios")||o.app==="Learna"&&(platforms.includes("android")||platforms.includes("ios")&&markets.some(c=>["us","gb"].includes(c))));
- return pageHead("Product opportunities","Published investigations relevant to the selected scope; evidence remains explicitly dated and may cover a broader market set.")+scopeControls()+(!items.length?'<div class="empty">No published investigations for this scope.</div>':"")+
- `<div class="opportunity-list">${items.map(o=>`<section class="panel opportunity"><div class="opp-header"><div class="name-cell">${icon({id:APP_META[o.app].id,name:o.app})}<div><span class="eyebrow">${e(o.app)} · ${e(o.scope)}</span><h2>${e(o.title)}</h2></div></div><span class="status limited">${e(o.confidence)}</span></div><div class="opp-evidence"><h3>Observed signal</h3><p>${e(o.evidence)}</p><a class="text-link" href="${e(o.href)}">Inspect supporting data →</a></div><div class="opp-grid"><div><h3>Hypothesis</h3><p>${e(o.hypothesis)}</p></div><div><h3>Next validation</h3><p>${e(o.next)}</p></div><div><h3>Success metric</h3><p>${e(o.metric)}</p></div><div><h3>Guardrails</h3><p>${e(o.guardrail)}</p></div></div><div class="opp-footer"><span>Suggested owner: ${e(o.owner)}</span><a class="text-link" href="#lab/${e(o.app)}">Open test lab →</a></div></section>`).join("")}</div><p class="meta-note">${e(x.prioritization)} All actions are proposals, not confirmed causes or internal Codeway decisions.</p>`;
-}
 function monitorPage(){
  const h=state.history,r=state.research,x=state.expansion;if(!h||!r||!x)return pageHead("Source health & history","Collection observability")+unavailable();
  const selection=h.series.filter(s=>s.codeway&&(state.histApp==="all"||s.app===state.histApp)&&selectedMarkets().includes(s.country)&&selectedPlatforms().includes(s.platform));
@@ -431,33 +432,39 @@ function setRoute(){
  let hash;try{hash=decodeURIComponent(location.hash.slice(1)||"portfolio").split("/");}catch{hash=["portfolio"];}
  // Older explorer URLs remain valid bookmarks; they now open the same analytical views.
  if(hash[0]==="markets"){hash=Object.hasOwn(APP_META,hash[3])?[hash[3],hash[1],"competitors",hash[2]]:["portfolio",hash[1],hash[2]];}
- state.page=Object.hasOwn(APP_META,hash[0])?"product":Object.hasOwn(RESEARCH_PAGES,hash[0])||hash[0]==="methodology"?hash[0]:"portfolio";
- if(state.page==="product"){
-  state.app=hash[0];state.country=canonicalMarket(hash[1]);state.platform=validPlatform(hash[3]);state.tab=["overview","competitors","reviews","experiments"].includes(hash[2])?hash[2]:"overview";
- } else if(state.page==="lab"){
-  if(Object.hasOwn(APP_META,hash[1]))state.labApp=hash[1];state.country=canonicalMarket(hash[2]);state.platform=validPlatform(hash[3]);
+ state.opportunityAnchor=null;
+ if(hash[0]==="opportunities"){
+  state.page="portfolio";state.country=canonicalMarket(hash[1]);state.platform=validPlatform(hash[2]);state.opportunityAnchor=Object.hasOwn(APP_META,hash[3])?hash[3]:"all";
  } else {
+  state.page=Object.hasOwn(APP_META,hash[0])?"product":Object.hasOwn(RESEARCH_PAGES,hash[0])||hash[0]==="methodology"?hash[0]:"portfolio";
+  if(state.page==="product"){
+  state.app=hash[0];state.country=canonicalMarket(hash[1]);state.platform=validPlatform(hash[3]);state.tab=["overview","competitors","reviews","experiments"].includes(hash[2])?hash[2]:"overview";
+  } else if(state.page==="lab"){
+  if(Object.hasOwn(APP_META,hash[1]))state.labApp=hash[1];state.country=canonicalMarket(hash[2]);state.platform=validPlatform(hash[3]);
+  } else {
   state.country=canonicalMarket(hash[1]);state.platform=validPlatform(hash[2]);
   if(state.page==="classification")state.semanticApp=state.research?.semantic?.records.some(x=>x.app===hash[3]&&selectedPlatforms().includes(x.platform))?hash[3]:"all";
   if(state.page==="monitor")state.histApp=Object.hasOwn(APP_META,hash[3])?hash[3]:"all";
+  }
  }
  state.reviewApp="target";state.theme="all";state.search="";
 }
 function render(){
  const p=state.page;
  const count=selectedMarkets().length;$("#scope-summary").textContent=`${state.platform==="both"?"iOS + Android":state.platform==="ios"?"iOS":"Android"} · ${count} market${count===1?"":"s"}`;
- $("#breadcrumb").textContent=p==="product"?`Products / ${state.app} / ${scopeName(state.country)}`:p==="methodology"?"Data & methodology":RESEARCH_PAGES[p]?RESEARCH_PAGES[p]:`Portfolio / ${scopeName(state.country)}`;
+ $("#breadcrumb").textContent=p==="product"?`Products / ${state.app} / ${scopeName(state.country)}`:p==="methodology"?"Data & methodology":RESEARCH_PAGES[p]?RESEARCH_PAGES[p]:state.opportunityAnchor?`Product opportunities / ${scopeName(state.country)}`:`Portfolio / ${scopeName(state.country)}`;
  $("#products").innerHTML=Object.entries(APP_META).map(([name,a])=>`<button class="nav-link ${p==="product"&&state.app===name?"active":""}" data-app="${name}" aria-current="${p==="product"&&state.app===name?"page":"false"}">${icon({id:a.id,name})}<span>${e(name)}<small class="nav-meta">${e(name==="Learna"?"Language learning":a.vertical.split(" · ")[0])}</small></span></button>`).join("");
  const researchNav=$("#research-nav");if(["monitor","classification","lab","methodology"].includes(p))researchNav.open=true;
  document.querySelectorAll("[data-page]").forEach(b=>{b.classList.toggle("active",b.dataset.page===p);b.setAttribute("aria-current",b.dataset.page===p?"page":"false");});
- $("#content").innerHTML=p==="portfolio"?portfolio():p==="methodology"?methodology():p==="opportunities"?opportunityPage():p==="monitor"?monitorPage():p==="classification"?classifyPage():p==="lab"?labPage():product();
+ $("#content").innerHTML=p==="portfolio"?portfolio():p==="methodology"?methodology():p==="monitor"?monitorPage():p==="classification"?classifyPage():p==="lab"?labPage():product();
  $("#export").disabled=!(p==="portfolio"||p==="product");
 }
 let renderedHash=null;
+function scrollToRouteTarget(){window.scrollTo({top:0});if(state.opportunityAnchor)$("#product-opportunities")?.scrollIntoView?.({block:"start"});}
 function goRoute(route){
  const hash="#"+route;
  if(location.hash!==hash)location.hash=hash;
- setRoute();render();renderedHash=location.hash;window.scrollTo({top:0});
+ setRoute();render();renderedHash=location.hash;scrollToRouteTarget();
 }
 function navigate(app,country=state.country,tab="overview",platform=state.platform){goRoute(routeFor("product",country,platform,app,tab));}
 function exportCsv(){
@@ -499,9 +506,9 @@ document.addEventListener("change",ev=>{
 });
 document.addEventListener("keydown",ev=>{if(ev.key==="Escape"&&$("#scope-custom-panel")?.hidden===false){ev.preventDefault();cancelCustomMarkets();}});
 document.addEventListener("input",ev=>{if(ev.target.id==="review-search"){state.search=ev.target.value;const current=state.reviewApp==="target"?target(group()):group().members.find(m=>m.id===state.reviewApp);$("#review-results").innerHTML=reviewResults(current);}});
-window.addEventListener("hashchange",()=>{if(!state.data||location.hash===renderedHash)return;setRoute();render();renderedHash=location.hash;window.scrollTo({top:0});});
+window.addEventListener("hashchange",()=>{if(!state.data||location.hash===renderedHash)return;setRoute();render();renderedHash=location.hash;scrollToRouteTarget();});
 async function init(){
-  try{const response=await fetch("analysis.json");if(!response.ok)throw Error("HTTP "+response.status);state.data=await response.json();try{const expanded=await fetch("expansion.json");if(expanded.ok)state.expansion=await expanded.json();}catch{}await Promise.all([["research","research.json"],["history","history.json"],["opportunities","opportunities.json"],["coverageProbe","coverage_probe.json"]].map(async([key,url])=>{try{const response=await fetch(url);if(response.ok)state[key]=await response.json();}catch{}}));setRoute();render();renderedHash=location.hash;}
+  try{const response=await fetch("analysis.json");if(!response.ok)throw Error("HTTP "+response.status);state.data=await response.json();try{const expanded=await fetch("expansion.json");if(expanded.ok)state.expansion=await expanded.json();}catch{}await Promise.all([["research","research.json"],["history","history.json"],["opportunities","opportunities.json"],["coverageProbe","coverage_probe.json"]].map(async([key,url])=>{try{const response=await fetch(url);if(response.ok)state[key]=await response.json();}catch{}}));setRoute();render();renderedHash=location.hash;scrollToRouteTarget();}
   catch(error){$("#content").innerHTML=`<h1>Snapshot unavailable</h1><p class="sub">${e(error.message)}. Serve the dist directory over HTTP and verify analysis.json is present.</p>`;}
 }
 init();

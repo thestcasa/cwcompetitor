@@ -85,7 +85,7 @@ The runner persists incremental raw observations, archives a candidate and run m
 - `data/pilot.sqlite.gz`: public, derived run observations with hashed IDs, ratings, version/date, precomputed keyword flags, and bounded, manually reviewed excerpts. Full original review text and original review IDs are not included. Decompress with the restore script. The original source database is retained in the private pilot project.
 - The collector can build a separate private raw database; raw databases are ignored by Git. Classification can be rerun on private raw text, while the public derivative reproduces aggregation from retained theme flags.
 - `quality_intel/analyze.py`: date-aligned comparisons, negative share and counts, Wilson intervals, theme counts, release-level summaries and selected bounded evidence.
-- `dist/`: responsive dependency-free dashboard with portfolio matrix, product/storefront navigation (overall, US and UK), peer profiles, competitive friction, gap uncertainty, peer-selection sensitivity, review-date timeline, review evidence filters, and CSV export. No database or credentials are served publicly.
+- `dist/`: responsive dependency-free dashboard with a unified portfolio and product-opportunity view, product/storefront navigation (overall, US and UK), peer profiles, competitive friction, gap uncertainty, peer-selection sensitivity, review-date timeline, review evidence filters, and CSV export. No database or credentials are served publicly.
 - `tests/`: deterministic metric tests, SQLite integrity and snapshot consistency tests. `scripts/validate.mjs`: deploy-time asset validation.
 
 ## Render deployment
@@ -127,7 +127,7 @@ Peer product positioning is based on public App Store listings, linked in the in
 
 ## V3 research workflows (19 December 2026)
 
-The public dashboard now includes **Product opportunities**, **Source health & history**, **Review intelligence**, and **Competitor test lab**. These extend, rather than replace, the Dec 18 review pilot and Dec 19 listing snapshot. The UK/US pilot remains separate from the six-market expanded discovery dataset. See [final audit](AUDIT_V3.md).
+The public dashboard now integrates **Product opportunities** into the portfolio overview, alongside **Source health & history**, **Review intelligence**, and **Competitor test lab**. Opportunity details use progressive disclosure and legacy opportunity URLs continue to open the merged section. These extend, rather than replace, the Dec 18 review pilot and Dec 19 listing snapshot. The UK/US pilot remains separate from the six-market expanded discovery dataset. See [final audit](AUDIT_V3.md).
 
 ### Authorized review import
 
